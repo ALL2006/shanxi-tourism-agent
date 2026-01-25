@@ -1,0 +1,153 @@
+{
+  "basic_info": {
+    "total_records": 67487,
+    "total_columns": 13,
+    "unique_users": 5003,
+    "unique_stations": 22115,
+    "date_range": {
+      "start": "2025-11-01 00:00:00",
+      "end": "2025-11-30 00:00:00",
+      "days": 30
+    }
+  },
+  "user_distribution": {
+    "mean_records": 13.48930641615031,
+    "median_records": 1.0,
+    "max_records": 398,
+    "min_records": 1,
+    "users_with_1_record": 2575,
+    "percentage_users_1_record": 51.469118528882674
+  },
+  "missing_values": {
+    "building_area": {
+      "count": 5419,
+      "percentage": 8.0296946078504
+    },
+    "call_subs_id": {
+      "count": 2225,
+      "percentage": 3.29693126083542
+    },
+    "posite_id": {
+      "count": 2225,
+      "percentage": 3.29693126083542
+    },
+    "statis_ymd": {
+      "count": 2226,
+      "percentage": 3.2984130276942225
+    }
+  },
+  "user_stratification": {
+    "1": {
+      "user_count": 5003,
+      "user_percentage": 100.0,
+      "data_volume": 67487,
+      "data_percentage": 100.0
+    },
+    "2": {
+      "user_count": 2428,
+      "user_percentage": 48.53088147111733,
+      "data_volume": 64912,
+      "data_percentage": 96.18445033858373
+    },
+    "3": {
+      "user_count": 2232,
+      "user_percentage": 44.61323206076354,
+      "data_volume": 64520,
+      "data_percentage": 95.60359772993317
+    },
+    "5": {
+      "user_count": 1937,
+      "user_percentage": 38.716769938037174,
+      "data_volume": 63499,
+      "data_percentage": 94.09071376709589
+    },
+    "10": {
+      "user_count": 1457,
+      "user_percentage": 29.122526484109535,
+      "data_volume": 60237,
+      "data_percentage": 89.25719027368234
+    },
+    "20": {
+      "user_count": 979,
+      "user_percentage": 19.568259044573256,
+      "data_volume": 53717,
+      "data_percentage": 79.59607035429046
+    }
+  },
+  "core_users": {
+    "count": 2232,
+    "percentage_of_total_users": 44.61323206076354,
+    "records": 64520,
+    "percentage_of_total_data": 95.60359772993317
+  },
+  "station_clustering": {
+    "total_areas": 2042,
+    "areas_distribution": {
+      "54508C": 1305,
+      "540033": 1212,
+      "546032": 1043,
+      "544000": 955,
+      "54A000": 802,
+      "547050": 799,
+      "54906E": 779,
+      "547000": 765,
+      "54706E": 666,
+      "54B014": 654,
+      "545028": 648,
+      "5450DC": 646,
+      "478264": 637,
+      "547082": 617,
+      "5450A0": 590,
+      "548032": 568,
+      "547078": 549,
+      "5490B4": 545,
+      "546028": 518,
+      "54203C": 502
+    }
+  },
+  "trajectory_analysis": {
+    "stats": {
+      "total_users": 2232,
+      "users_with_stays": 0,
+      "total_stay_points": 0,
+      "stay_counts_distribution": [],
+      "avg_stays_per_user": 0,
+      "median_stays_per_user": 0,
+      "max_stays": 0,
+      "min_stays": 0
+    },
+    "trajectory_count": 0,
+    "percentage_users_with_trajectories": 0.0
+  },
+  "single_point_users": {
+    "count": 2575,
+    "percentage_of_total_users": 51.469118528882674,
+    "unique_stations_covered": 343,
+    "top_stations": {
+      "54A00016A016006": 2,
+      "47896416B83": 2,
+      "47F34E0600B": 2,
+      "549078169A84048": 2,
+      "47542C35B67": 2,
+      "54806E168099001": 2,
+      "4740646F48E": 2,
+      "基站标识": 1,
+      "47F7600ECAB": 1,
+      "47C64C1A533": 1,
+      "47054D3A234": 1,
+      "75608279DCC": 1,
+      "4720607F798": 1,
+      "477A2B22A6F": 1,
+      "541050160EA6002": 1,
+      "476DD22E6E7": 1,
+      "5450461656EF001": 1,
+      "5450DC165A3E003": 1,
+      "5450AA165A61001": 1,
+      "477B4E6DC0B": 1
+    },
+    "hour_distribution": {
+      "0": 349
+    },
+    "peak_hour": 0
+  }
+}

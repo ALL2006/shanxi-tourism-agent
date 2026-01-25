@@ -1,0 +1,28 @@
+{
+  "scenic_areas": {},
+  "transportation": {
+    "airports": {},
+    "railway_stations": {},
+    "bus_stations": {}
+  },
+  "administrative_divisions": {},
+  "cultural_sites": {},
+  "tourism_statistics": {},
+  "fetch_metadata": {
+    "fetch_time": "2025-12-13T14:53:07.666560",
+    "sources_attempted": [],
+    "sources_succeeded": [
+      "transport",
+      "culture_tourism",
+      "tourism_info",
+      "cultural_cloud"
+    ],
+    "sources_failed": [
+      {
+        "site": "public_data",
+        "error": "name 'site_key' is not defined",
+        "time": "2025-12-13T14:53:11.183085"
+      }
+    ]
+  }
+}

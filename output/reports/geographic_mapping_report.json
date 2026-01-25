@@ -1,0 +1,27 @@
+{
+  "timestamp": "2025-12-13 14:30:51",
+  "data_overview": {
+    "total_records": 67487,
+    "unique_users": 5004,
+    "date_range": {
+      "start": "2025-11-01",
+      "end": "2025-11-30"
+    }
+  },
+  "location_mapping_stats": {
+    "total_base_stations": 22115,
+    "mapped_base_stations": 11810,
+    "records_with_location": 37878,
+    "avg_confidence_score": 0.42962051950746066
+  },
+  "scenic_area_coverage": {
+    "total_scenic_areas": 15,
+    "records_near_scenic": 37878,
+    "avg_distance_to_scenic": 57.55723803425966
+  },
+  "data_quality_distribution": {
+    "high_quality (>80)": 33516,
+    "medium_quality (50-80)": 4362,
+    "low_quality (<50)": 29609
+  }
+}

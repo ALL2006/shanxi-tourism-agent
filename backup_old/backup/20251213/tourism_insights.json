@@ -1,0 +1,56 @@
+{
+  "overview": {
+    "total_users": 2120,
+    "analysis_period": "2025-11-01 到 2025-11-30",
+    "total_user_days": 29029
+  },
+  "user_behavior": {
+    "avg_active_days": 13.692924528301887,
+    "avg_areas_visited": 2.5400943396226414,
+    "user_type_distribution": {
+      "多日休闲游客": 1400,
+      "本地居民/固定工作人员": 469,
+      "其他模式": 129,
+      "频繁移动游客": 122
+    }
+  },
+  "hot_areas": [
+    {
+      "area_id": "5470",
+      "total_visits": 2165,
+      "active_days": 30,
+      "avg_daily_visits": 72.16666666666667
+    },
+    {
+      "area_id": "5450",
+      "total_visits": 2148,
+      "active_days": 30,
+      "avg_daily_visits": 71.6
+    },
+    {
+      "area_id": "5490",
+      "total_visits": 1681,
+      "active_days": 30,
+      "avg_daily_visits": 56.03333333333333
+    },
+    {
+      "area_id": "5430",
+      "total_visits": 1323,
+      "active_days": 30,
+      "avg_daily_visits": 44.1
+    },
+    {
+      "area_id": "54A0",
+      "total_visits": 1203,
+      "active_days": 30,
+      "avg_daily_visits": 40.1
+    }
+  ],
+  "recommendations": [
+    {
+      "target_group": "频繁移动游客",
+      "count": 122,
+      "suggestion": "这些用户在不同区域间频繁移动，可能是跟团游或商务考察，建议提供定制化的多日深度游路线"
+    }
+  ]
+}

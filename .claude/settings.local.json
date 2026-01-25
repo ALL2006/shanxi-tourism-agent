@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir d:Shanxi_Tourism_Agent_DataEngine)",
+      "Bash(ls:*)",
+      "Bash(chmod:*)",
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "Bash(tree:*)",
+      "Bash(del:*)",
+      "Bash(dir:*)",
+      "Bash(findstr:*)",
+      "Bash(powershell:*)",
+      "Bash(find:*)",
+      "Bash(more:*)",
+      "Bash(cat:*)",
+      "Bash(streamlit run:*)",
+      "Bash(set PYTHONPATH=\"d:\\\\Shanxi_Tourism_Agent_DataEngine:*)",
+      "Bash(start_tourist_app.bat:*)",
+      "Bash(cmd /c \"cd /d d:\\\\Shanxi_Tourism_Agent_DataEngine && start_tourist_app.bat\")",
+      "Bash(cmd:*)"
+    ]
+  }
+}

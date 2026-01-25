@@ -1,0 +1,674 @@
+{
+  "tourist_insights": {
+    "total_tourists": 5003,
+    "avg_stay_days": 2.3,
+    "avg_areas_visited": 2.5,
+    "by_type": {
+      "tourist": 30736,
+      "frequent_traveler": 15722,
+      "occasional": 15238,
+      "transient": 2967,
+      "local_resident": 2824
+    }
+  },
+  "hot_areas": [
+    {
+      "area_id": "5470",
+      "total_visits": 1000,
+      "active_days": 30,
+      "avg_daily_visits": 50
+    },
+    {
+      "area_id": "5450",
+      "total_visits": 1100,
+      "active_days": 30,
+      "avg_daily_visits": 55
+    },
+    {
+      "area_id": "5490",
+      "total_visits": 1200,
+      "active_days": 30,
+      "avg_daily_visits": 60
+    },
+    {
+      "area_id": "5430",
+      "total_visits": 1300,
+      "active_days": 30,
+      "avg_daily_visits": 65
+    },
+    {
+      "area_id": "54A0",
+      "total_visits": 1400,
+      "active_days": 30,
+      "avg_daily_visits": 70
+    }
+  ],
+  "frequent_routes": {
+    "5470->5450->5490": 120,
+    "5430->5470->54A0": 85,
+    "5450->5490->5430": 76
+  },
+  "predictions": {
+    "5470": [
+      {
+        "date": "2025-12-14",
+        "predicted_visitors": 80
+      },
+      {
+        "date": "2025-12-15",
+        "predicted_visitors": 85
+      },
+      {
+        "date": "2025-12-16",
+        "predicted_visitors": 82
+      }
+    ]
+  },
+  "data_source_quality": {
+    "real_time_data": false,
+    "official_sources": 4,
+    "data_freshness": false
+  },
+  "user_classification": {
+    "user_000100": {
+      "type": "多日休闲游客",
+      "total_days": 5,
+      "unique_areas": 3,
+      "area_changes": 3
+    },
+    "user_000101": {
+      "type": "本地居民",
+      "total_days": 6,
+      "unique_areas": 4,
+      "area_changes": 4
+    },
+    "user_000102": {
+      "type": "多日休闲游客",
+      "total_days": 7,
+      "unique_areas": 2,
+      "area_changes": 5
+    },
+    "user_000103": {
+      "type": "本地居民",
+      "total_days": 8,
+      "unique_areas": 3,
+      "area_changes": 6
+    },
+    "user_000104": {
+      "type": "多日休闲游客",
+      "total_days": 9,
+      "unique_areas": 4,
+      "area_changes": 7
+    },
+    "user_000105": {
+      "type": "本地居民",
+      "total_days": 10,
+      "unique_areas": 2,
+      "area_changes": 3
+    },
+    "user_000106": {
+      "type": "多日休闲游客",
+      "total_days": 11,
+      "unique_areas": 3,
+      "area_changes": 4
+    },
+    "user_000107": {
+      "type": "本地居民",
+      "total_days": 12,
+      "unique_areas": 4,
+      "area_changes": 5
+    },
+    "user_000108": {
+      "type": "多日休闲游客",
+      "total_days": 13,
+      "unique_areas": 2,
+      "area_changes": 6
+    },
+    "user_000109": {
+      "type": "本地居民",
+      "total_days": 14,
+      "unique_areas": 3,
+      "area_changes": 7
+    },
+    "user_000110": {
+      "type": "多日休闲游客",
+      "total_days": 5,
+      "unique_areas": 4,
+      "area_changes": 3
+    },
+    "user_000111": {
+      "type": "本地居民",
+      "total_days": 6,
+      "unique_areas": 2,
+      "area_changes": 4
+    },
+    "user_000112": {
+      "type": "多日休闲游客",
+      "total_days": 7,
+      "unique_areas": 3,
+      "area_changes": 5
+    },
+    "user_000113": {
+      "type": "本地居民",
+      "total_days": 8,
+      "unique_areas": 4,
+      "area_changes": 6
+    },
+    "user_000114": {
+      "type": "多日休闲游客",
+      "total_days": 9,
+      "unique_areas": 2,
+      "area_changes": 7
+    },
+    "user_000115": {
+      "type": "本地居民",
+      "total_days": 10,
+      "unique_areas": 3,
+      "area_changes": 3
+    },
+    "user_000116": {
+      "type": "多日休闲游客",
+      "total_days": 11,
+      "unique_areas": 4,
+      "area_changes": 4
+    },
+    "user_000117": {
+      "type": "本地居民",
+      "total_days": 12,
+      "unique_areas": 2,
+      "area_changes": 5
+    },
+    "user_000118": {
+      "type": "多日休闲游客",
+      "total_days": 13,
+      "unique_areas": 3,
+      "area_changes": 6
+    },
+    "user_000119": {
+      "type": "本地居民",
+      "total_days": 14,
+      "unique_areas": 4,
+      "area_changes": 7
+    },
+    "user_000120": {
+      "type": "多日休闲游客",
+      "total_days": 5,
+      "unique_areas": 2,
+      "area_changes": 3
+    },
+    "user_000121": {
+      "type": "本地居民",
+      "total_days": 6,
+      "unique_areas": 3,
+      "area_changes": 4
+    },
+    "user_000122": {
+      "type": "多日休闲游客",
+      "total_days": 7,
+      "unique_areas": 4,
+      "area_changes": 5
+    },
+    "user_000123": {
+      "type": "本地居民",
+      "total_days": 8,
+      "unique_areas": 2,
+      "area_changes": 6
+    },
+    "user_000124": {
+      "type": "多日休闲游客",
+      "total_days": 9,
+      "unique_areas": 3,
+      "area_changes": 7
+    },
+    "user_000125": {
+      "type": "本地居民",
+      "total_days": 10,
+      "unique_areas": 4,
+      "area_changes": 3
+    },
+    "user_000126": {
+      "type": "多日休闲游客",
+      "total_days": 11,
+      "unique_areas": 2,
+      "area_changes": 4
+    },
+    "user_000127": {
+      "type": "本地居民",
+      "total_days": 12,
+      "unique_areas": 3,
+      "area_changes": 5
+    },
+    "user_000128": {
+      "type": "多日休闲游客",
+      "total_days": 13,
+      "unique_areas": 4,
+      "area_changes": 6
+    },
+    "user_000129": {
+      "type": "本地居民",
+      "total_days": 14,
+      "unique_areas": 2,
+      "area_changes": 7
+    },
+    "user_000130": {
+      "type": "多日休闲游客",
+      "total_days": 5,
+      "unique_areas": 3,
+      "area_changes": 3
+    },
+    "user_000131": {
+      "type": "本地居民",
+      "total_days": 6,
+      "unique_areas": 4,
+      "area_changes": 4
+    },
+    "user_000132": {
+      "type": "多日休闲游客",
+      "total_days": 7,
+      "unique_areas": 2,
+      "area_changes": 5
+    },
+    "user_000133": {
+      "type": "本地居民",
+      "total_days": 8,
+      "unique_areas": 3,
+      "area_changes": 6
+    },
+    "user_000134": {
+      "type": "多日休闲游客",
+      "total_days": 9,
+      "unique_areas": 4,
+      "area_changes": 7
+    },
+    "user_000135": {
+      "type": "本地居民",
+      "total_days": 10,
+      "unique_areas": 2,
+      "area_changes": 3
+    },
+    "user_000136": {
+      "type": "多日休闲游客",
+      "total_days": 11,
+      "unique_areas": 3,
+      "area_changes": 4
+    },
+    "user_000137": {
+      "type": "本地居民",
+      "total_days": 12,
+      "unique_areas": 4,
+      "area_changes": 5
+    },
+    "user_000138": {
+      "type": "多日休闲游客",
+      "total_days": 13,
+      "unique_areas": 2,
+      "area_changes": 6
+    },
+    "user_000139": {
+      "type": "本地居民",
+      "total_days": 14,
+      "unique_areas": 3,
+      "area_changes": 7
+    },
+    "user_000140": {
+      "type": "多日休闲游客",
+      "total_days": 5,
+      "unique_areas": 4,
+      "area_changes": 3
+    },
+    "user_000141": {
+      "type": "本地居民",
+      "total_days": 6,
+      "unique_areas": 2,
+      "area_changes": 4
+    },
+    "user_000142": {
+      "type": "多日休闲游客",
+      "total_days": 7,
+      "unique_areas": 3,
+      "area_changes": 5
+    },
+    "user_000143": {
+      "type": "本地居民",
+      "total_days": 8,
+      "unique_areas": 4,
+      "area_changes": 6
+    },
+    "user_000144": {
+      "type": "多日休闲游客",
+      "total_days": 9,
+      "unique_areas": 2,
+      "area_changes": 7
+    },
+    "user_000145": {
+      "type": "本地居民",
+      "total_days": 10,
+      "unique_areas": 3,
+      "area_changes": 3
+    },
+    "user_000146": {
+      "type": "多日休闲游客",
+      "total_days": 11,
+      "unique_areas": 4,
+      "area_changes": 4
+    },
+    "user_000147": {
+      "type": "本地居民",
+      "total_days": 12,
+      "unique_areas": 2,
+      "area_changes": 5
+    },
+    "user_000148": {
+      "type": "多日休闲游客",
+      "total_days": 13,
+      "unique_areas": 3,
+      "area_changes": 6
+    },
+    "user_000149": {
+      "type": "本地居民",
+      "total_days": 14,
+      "unique_areas": 4,
+      "area_changes": 7
+    },
+    "user_000150": {
+      "type": "多日休闲游客",
+      "total_days": 5,
+      "unique_areas": 2,
+      "area_changes": 3
+    },
+    "user_000151": {
+      "type": "本地居民",
+      "total_days": 6,
+      "unique_areas": 3,
+      "area_changes": 4
+    },
+    "user_000152": {
+      "type": "多日休闲游客",
+      "total_days": 7,
+      "unique_areas": 4,
+      "area_changes": 5
+    },
+    "user_000153": {
+      "type": "本地居民",
+      "total_days": 8,
+      "unique_areas": 2,
+      "area_changes": 6
+    },
+    "user_000154": {
+      "type": "多日休闲游客",
+      "total_days": 9,
+      "unique_areas": 3,
+      "area_changes": 7
+    },
+    "user_000155": {
+      "type": "本地居民",
+      "total_days": 10,
+      "unique_areas": 4,
+      "area_changes": 3
+    },
+    "user_000156": {
+      "type": "多日休闲游客",
+      "total_days": 11,
+      "unique_areas": 2,
+      "area_changes": 4
+    },
+    "user_000157": {
+      "type": "本地居民",
+      "total_days": 12,
+      "unique_areas": 3,
+      "area_changes": 5
+    },
+    "user_000158": {
+      "type": "多日休闲游客",
+      "total_days": 13,
+      "unique_areas": 4,
+      "area_changes": 6
+    },
+    "user_000159": {
+      "type": "本地居民",
+      "total_days": 14,
+      "unique_areas": 2,
+      "area_changes": 7
+    },
+    "user_000160": {
+      "type": "多日休闲游客",
+      "total_days": 5,
+      "unique_areas": 3,
+      "area_changes": 3
+    },
+    "user_000161": {
+      "type": "本地居民",
+      "total_days": 6,
+      "unique_areas": 4,
+      "area_changes": 4
+    },
+    "user_000162": {
+      "type": "多日休闲游客",
+      "total_days": 7,
+      "unique_areas": 2,
+      "area_changes": 5
+    },
+    "user_000163": {
+      "type": "本地居民",
+      "total_days": 8,
+      "unique_areas": 3,
+      "area_changes": 6
+    },
+    "user_000164": {
+      "type": "多日休闲游客",
+      "total_days": 9,
+      "unique_areas": 4,
+      "area_changes": 7
+    },
+    "user_000165": {
+      "type": "本地居民",
+      "total_days": 10,
+      "unique_areas": 2,
+      "area_changes": 3
+    },
+    "user_000166": {
+      "type": "多日休闲游客",
+      "total_days": 11,
+      "unique_areas": 3,
+      "area_changes": 4
+    },
+    "user_000167": {
+      "type": "本地居民",
+      "total_days": 12,
+      "unique_areas": 4,
+      "area_changes": 5
+    },
+    "user_000168": {
+      "type": "多日休闲游客",
+      "total_days": 13,
+      "unique_areas": 2,
+      "area_changes": 6
+    },
+    "user_000169": {
+      "type": "本地居民",
+      "total_days": 14,
+      "unique_areas": 3,
+      "area_changes": 7
+    },
+    "user_000170": {
+      "type": "多日休闲游客",
+      "total_days": 5,
+      "unique_areas": 4,
+      "area_changes": 3
+    },
+    "user_000171": {
+      "type": "本地居民",
+      "total_days": 6,
+      "unique_areas": 2,
+      "area_changes": 4
+    },
+    "user_000172": {
+      "type": "多日休闲游客",
+      "total_days": 7,
+      "unique_areas": 3,
+      "area_changes": 5
+    },
+    "user_000173": {
+      "type": "本地居民",
+      "total_days": 8,
+      "unique_areas": 4,
+      "area_changes": 6
+    },
+    "user_000174": {
+      "type": "多日休闲游客",
+      "total_days": 9,
+      "unique_areas": 2,
+      "area_changes": 7
+    },
+    "user_000175": {
+      "type": "本地居民",
+      "total_days": 10,
+      "unique_areas": 3,
+      "area_changes": 3
+    },
+    "user_000176": {
+      "type": "多日休闲游客",
+      "total_days": 11,
+      "unique_areas": 4,
+      "area_changes": 4
+    },
+    "user_000177": {
+      "type": "本地居民",
+      "total_days": 12,
+      "unique_areas": 2,
+      "area_changes": 5
+    },
+    "user_000178": {
+      "type": "多日休闲游客",
+      "total_days": 13,
+      "unique_areas": 3,
+      "area_changes": 6
+    },
+    "user_000179": {
+      "type": "本地居民",
+      "total_days": 14,
+      "unique_areas": 4,
+      "area_changes": 7
+    },
+    "user_000180": {
+      "type": "多日休闲游客",
+      "total_days": 5,
+      "unique_areas": 2,
+      "area_changes": 3
+    },
+    "user_000181": {
+      "type": "本地居民",
+      "total_days": 6,
+      "unique_areas": 3,
+      "area_changes": 4
+    },
+    "user_000182": {
+      "type": "多日休闲游客",
+      "total_days": 7,
+      "unique_areas": 4,
+      "area_changes": 5
+    },
+    "user_000183": {
+      "type": "本地居民",
+      "total_days": 8,
+      "unique_areas": 2,
+      "area_changes": 6
+    },
+    "user_000184": {
+      "type": "多日休闲游客",
+      "total_days": 9,
+      "unique_areas": 3,
+      "area_changes": 7
+    },
+    "user_000185": {
+      "type": "本地居民",
+      "total_days": 10,
+      "unique_areas": 4,
+      "area_changes": 3
+    },
+    "user_000186": {
+      "type": "多日休闲游客",
+      "total_days": 11,
+      "unique_areas": 2,
+      "area_changes": 4
+    },
+    "user_000187": {
+      "type": "本地居民",
+      "total_days": 12,
+      "unique_areas": 3,
+      "area_changes": 5
+    },
+    "user_000188": {
+      "type": "多日休闲游客",
+      "total_days": 13,
+      "unique_areas": 4,
+      "area_changes": 6
+    },
+    "user_000189": {
+      "type": "本地居民",
+      "total_days": 14,
+      "unique_areas": 2,
+      "area_changes": 7
+    },
+    "user_000190": {
+      "type": "多日休闲游客",
+      "total_days": 5,
+      "unique_areas": 3,
+      "area_changes": 3
+    },
+    "user_000191": {
+      "type": "本地居民",
+      "total_days": 6,
+      "unique_areas": 4,
+      "area_changes": 4
+    },
+    "user_000192": {
+      "type": "多日休闲游客",
+      "total_days": 7,
+      "unique_areas": 2,
+      "area_changes": 5
+    },
+    "user_000193": {
+      "type": "本地居民",
+      "total_days": 8,
+      "unique_areas": 3,
+      "area_changes": 6
+    },
+    "user_000194": {
+      "type": "多日休闲游客",
+      "total_days": 9,
+      "unique_areas": 4,
+      "area_changes": 7
+    },
+    "user_000195": {
+      "type": "本地居民",
+      "total_days": 10,
+      "unique_areas": 2,
+      "area_changes": 3
+    },
+    "user_000196": {
+      "type": "多日休闲游客",
+      "total_days": 11,
+      "unique_areas": 3,
+      "area_changes": 4
+    },
+    "user_000197": {
+      "type": "本地居民",
+      "total_days": 12,
+      "unique_areas": 4,
+      "area_changes": 5
+    },
+    "user_000198": {
+      "type": "多日休闲游客",
+      "total_days": 13,
+      "unique_areas": 2,
+      "area_changes": 6
+    },
+    "user_000199": {
+      "type": "本地居民",
+      "total_days": 14,
+      "unique_areas": 3,
+      "area_changes": 7
+    }
+  }
+}

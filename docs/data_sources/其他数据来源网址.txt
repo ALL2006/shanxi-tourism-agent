@@ -1,0 +1,10 @@
+
+选手可结合开放数据进行智能体构建
+以下为参考链接
+
+山西省交通运输厅开放数据：https://jtyst.shanxi.gov.cn/bmfw/sjkf/
+山西省公共数据开放网站：http://data.shanxi.gov.cn/solr/rdPage.do?fieldId=11
+山西省文化和旅游厅开放网站：https://wlt.shanxi.gov.cn/zwgk/ggfw/jrly/
+山西省旅游资讯网：https://wlt.shanxi.gov.cn/zxw/
+山西公共文化云：https://sxsszwhg.com/sx/user_index
+

@@ -1,0 +1,244 @@
+{
+  "basic_stats": {
+    "total_records": 67487,
+    "unique_users": 5003,
+    "unique_base_stations": 22116,
+    "date_range": {
+      "start": "2025-11-01",
+      "end": "2025-11-30",
+      "coverage_days": 29
+    },
+    "data_completeness": {
+      "with_valid_date": 0.9670158697230578,
+      "with_valid_location": 0.9670306873916458,
+      "with_both": 0.9670158697230578
+    },
+    "missing_values": {
+      "subs_id": 0,
+      "gender_name": 0,
+      "acct_id": 0,
+      "birth_day": 1,
+      "family_c_id": 0,
+      "family_phy_id": 0,
+      "building_id": 0,
+      "building_area": 5419,
+      "car_flag": 0,
+      "pet_flag": 0,
+      "call_subs_id": 2225,
+      "posite_id": 2225,
+      "statis_ymd": 2226,
+      "user_id": 0,
+      "base_station_id": 0,
+      "area_code": 0,
+      "age": 4,
+      "has_valid_date": 0,
+      "has_valid_location": 0
+    }
+  },
+  "user_analysis": {
+    "user_distribution": {
+      "single_record": "349",
+      "multi_record": "2428",
+      "active": "1457",
+      "super": "382",
+      "total": 5003
+    },
+    "user_stats_summary": {
+      "avg_records_per_user": 13.044373375974414,
+      "median_records_per_user": 1.0,
+      "max_records_per_user": "398",
+      "avg_active_days": 5.986208275034979,
+      "avg_unique_areas": 1.8548870677593443
+    },
+    "user_types": {
+      "transient_users": 2771,
+      "occasional_users": 775,
+      "regular_users": 1075,
+      "heavy_users": 382,
+      "potential_tourists": 946,
+      "local_residents": 132
+    }
+  },
+  "location_analysis": {
+    "area_stats": {
+      "total_areas": 571,
+      "top_10_areas": {
+        "5450": {
+          "total_visits": 6855,
+          "unique_visitors": 334,
+          "active_days": 30
+        },
+        "5470": {
+          "total_visits": 5789,
+          "unique_visitors": 326,
+          "active_days": 30
+        },
+        "5490": {
+          "total_visits": 4264,
+          "unique_visitors": 264,
+          "active_days": 30
+        },
+        "54A0": {
+          "total_visits": 3514,
+          "unique_visitors": 191,
+          "active_days": 30
+        },
+        "5430": {
+          "total_visits": 2844,
+          "unique_visitors": 223,
+          "active_days": 30
+        },
+        "5410": {
+          "total_visits": 2693,
+          "unique_visitors": 302,
+          "active_days": 30
+        },
+        "54B0": {
+          "total_visits": 2353,
+          "unique_visitors": 149,
+          "active_days": 30
+        },
+        "5480": {
+          "total_visits": 2248,
+          "unique_visitors": 181,
+          "active_days": 30
+        },
+        "5460": {
+          "total_visits": 2239,
+          "unique_visitors": 140,
+          "active_days": 30
+        },
+        "": {
+          "total_visits": 2225,
+          "unique_visitors": 2225,
+          "active_days": 0
+        }
+      },
+      "avg_visits_per_area": 118.19089316987741,
+      "max_visits_area": "6855"
+    },
+    "station_stats": {
+      "total_stations": 22115,
+      "top_10_stations": {
+        "47B46494997": {
+          "total_records": 176,
+          "unique_users": 13
+        },
+        "54508C16530A005": {
+          "total_records": 160,
+          "unique_users": 8
+        },
+        "47652A90F65": {
+          "total_records": 148,
+          "unique_users": 9
+        },
+        "5450A016509A004": {
+          "total_records": 145,
+          "unique_users": 11
+        },
+        "54508C16530A006": {
+          "total_records": 117,
+          "unique_users": 6
+        },
+        "545028165B9A049": {
+          "total_records": 110,
+          "unique_users": 9
+        },
+        "547078167634048": {
+          "total_records": 109,
+          "unique_users": 8
+        },
+        "5460321667BE049": {
+          "total_records": 101,
+          "unique_users": 6
+        },
+        "5450D2165281005": {
+          "total_records": 85,
+          "unique_users": 10
+        },
+        "54706E1670A2003": {
+          "total_records": 82,
+          "unique_users": 7
+        }
+      },
+      "avg_records_per_station": 2.9510287135428444,
+      "single_record_stations": "13165"
+    },
+    "coverage_analysis": {
+      "coverage_rate": 0.139404296875,
+      "diversity_score": 0,
+      "dominant_areas": {
+        "5450": 6855,
+        "5470": 5789,
+        "5490": 4264,
+        "54A0": 3514,
+        "5430": 2844
+      }
+    }
+  },
+  "temporal_analysis": {
+    "temporal_coverage": 1.0,
+    "daily_stats": {
+      "avg_daily_records": 2175.366666666667,
+      "max_daily_records": "2503",
+      "min_daily_records": "1937",
+      "peak_day": "2025-11-29"
+    },
+    "weekday_distribution": {
+      "Friday": 9196,
+      "Monday": 8387,
+      "Saturday": 12039,
+      "Sunday": 10957,
+      "Thursday": 8399,
+      "Tuesday": 8103,
+      "Wednesday": 8180
+    },
+    "hourly_distribution": {}
+  },
+  "quality_issues": [
+    {
+      "type": "data_sparsity",
+      "severity": "medium",
+      "description": "单点用户比例过高: 2575 (51.5%)",
+      "affected_records": "2575",
+      "recommendation": "考虑聚合单点用户或增强数据收集策略"
+    }
+  ],
+  "enhancement_recommendations": [
+    {
+      "priority": "high",
+      "category": "data_enrichment",
+      "action": "地理位置映射增强",
+      "description": "基于基站ID模式和历史数据建立地理位置映射模型",
+      "expected_improvement": "提升位置信息覆盖率至80%以上"
+    },
+    {
+      "priority": "high",
+      "category": "data_cleaning",
+      "action": "用户轨迹重构",
+      "description": "基于时间序列分析重建用户移动轨迹",
+      "expected_improvement": "识别有效用户轨迹，提升分析价值"
+    },
+    {
+      "priority": "medium",
+      "category": "data_validation",
+      "action": "异常值检测和处理",
+      "description": "识别和处理数据中的异常值和噪声",
+      "expected_improvement": "提高数据质量和分析准确性"
+    },
+    {
+      "priority": "medium",
+      "category": "data_integration",
+      "action": "多源数据融合",
+      "description": "整合景区、交通、天气等外部数据",
+      "expected_improvement": "丰富分析维度，提升智能体能力"
+    },
+    {
+      "priority": "low",
+      "category": "data_sampling",
+      "action": "数据采样策略优化",
+      "description": "针对长尾分布设计智能采样策略",
+      "expected_improvement": "平衡分析效果，提升模型性能"
+    }
+  ]
+}
