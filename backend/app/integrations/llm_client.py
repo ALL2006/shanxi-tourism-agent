@@ -288,7 +288,7 @@ class LLMClient:
 {
   "days": 天数,
   "overview": "行程概览（一句话总结）",
-  "plans": [
+  "itinerary": [
     {
       "day": 第几天,
       "city": "当天主要城市",
@@ -390,10 +390,13 @@ class LLMClient:
                 json_str = reply[json_start:json_end]
                 itinerary_data = json.loads(json_str)
 
+                # 兼容 plans 和 itinerary 两种字段名
+                daily_plans = itinerary_data.get("itinerary") or itinerary_data.get("plans", [])
+
                 return {
                     "days": itinerary_data.get("days", days),
                     "overview": itinerary_data.get("overview"),
-                    "plans": itinerary_data.get("plans", []),
+                    "itinerary": daily_plans,  # 统一使用 itinerary 字段
                     "tips": itinerary_data.get("tips", []),
                     "budget": itinerary_data.get("budget")
                 }
@@ -449,7 +452,7 @@ class LLMClient:
         return {
             "days": days,
             "overview": f"从{city}出发的{days}天山西文化之旅，体验古建筑、历史文化和美食。",
-            "plans": plans,
+            "itinerary": plans,  # 修复：统一为 itinerary 字段
             "tips": [
                 "建议提前预订门票和住宿",
                 "山西气候干燥，注意补水",

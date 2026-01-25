@@ -911,7 +911,7 @@ class MockDataService(DataServiceBase):
         return {
             "days": days,
             "overview": f"从{city}出发的{days}天山西文化之旅，体验{', '.join(preferences[:3])}等特色。",
-            "plans": plans,
+            "itinerary": plans,  # 修复：统一为 itinerary 字段
             "tips": [
                 "建议提前预订门票和住宿",
                 "山西气候干燥，注意补水",
@@ -1430,7 +1430,7 @@ class MockDataService(DataServiceBase):
             weather_for_visitors = weather.get("condition", "晴")
 
         # 使用天气数据计算客流量（主要城市的天气状况）
-        visitor_data = self.dynamic_gen.get_visitor_count(10000, weather_for_visitors)
+        total_visitor_count = self.dynamic_gen.get_visitor_count(10000, weather_for_visitors)
 
         # 获取客流信息
         crowd_info = {}
@@ -1449,8 +1449,43 @@ class MockDataService(DataServiceBase):
             },
             "crowd_level": crowd_info,
             "alerts": alerts,
-            "update_time": f"今天 {update_time}"
+            "update_time": f"今天 {update_time}",
+            # 修复：添加完整的时间感知字段
+            "visitor_today": total_visitor_count,  # 今日游客总数
+            "peak_hours": ["10:00-12:00", "14:00-16:00"],  # 高峰时段
+            "is_peak_hour": self.time_gen.is_peak_hour(),
+            "is_weekend": self.time_gen.is_weekend(),
+            "is_holiday_season": self.time_gen.is_holiday_season(),
+            "current_hour_factor": self.time_gen.get_hour_factor(),
+            "current_weekend_factor": self.time_gen.get_weekend_factor(),
+            "current_season_factor": self.time_gen.get_season_factor(),
+            "time_tips": self._generate_time_tips()
         }
+
+    def _generate_time_tips(self) -> list:
+        """生成时间相关的旅游建议"""
+        tips = []
+
+        if self.time_gen.is_peak_hour():
+            tips.append("当前为旅游高峰时段，景点可能较拥挤，建议提前预约")
+
+        if self.time_gen.is_weekend():
+            tips.append("今天是周末，游客较多，请注意错峰出行")
+
+        if self.time_gen.is_holiday_season():
+            tips.append("当前为旅游旺季，建议提前预订门票和住宿")
+
+        hour = self.time_gen.now.hour
+        if 6 <= hour < 9:
+            tips.append("早晨空气清新，适合户外游览")
+        elif 12 <= hour < 14:
+            tips.append("午间较热，建议在室内景点或餐厅休息")
+        elif 17 <= hour < 19:
+            tips.append("傍晚时分光线柔和，适合拍照留念")
+        elif hour >= 19 or hour < 6:
+            tips.append("当前为夜间时段，多数景点已关闭，建议安排次日游览")
+
+        return tips
 
     def _generate_weather_alerts(self, cities_weather: dict) -> list:
         """根据天气情况生成预警信息"""

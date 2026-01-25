@@ -85,8 +85,8 @@ def test_get_government_alerts(client: TestClient, government_headers):
 
 def test_get_decision_report(client: TestClient, government_headers):
     """测试获取决策报告"""
-    # 修复：使用POST方法而不是GET
-    response = client.post(
+    # 修复：使用GET方法访问报告接口
+    response = client.get(
         "/api/v1/government/reports/decision?report_type=daily",
         headers=government_headers
     )

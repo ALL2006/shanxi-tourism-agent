@@ -197,6 +197,11 @@ class RealDataService(DataServiceBase):
             from datetime import datetime
             update_time = datetime.now().strftime("%H:%M")
 
+            # 计算今日游客总数（从所有城市汇总）
+            total_visitor_count = sum(
+                int(info.split('人')[0]) for info in crowd_info.values()
+            )
+
             return {
                 "weather": {
                     "condition": cities_weather.get("太原", {}).get("condition", "晴"),
@@ -208,7 +213,10 @@ class RealDataService(DataServiceBase):
                 },
                 "crowd_level": crowd_info,
                 "alerts": alerts,
-                "update_time": f"今天 {update_time}"
+                "update_time": f"今天 {update_time}",
+                # 修复：添加时间感知字段
+                "visitor_today": total_visitor_count,  # 今日游客总数
+                "peak_hours": ["10:00-12:00", "14:00-16:00"]  # 高峰时段
             }
 
         except Exception as e:
