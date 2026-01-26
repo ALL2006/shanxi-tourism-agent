@@ -81,6 +81,42 @@ class ItineraryRequest(BaseModel):
         }
 
 
+class HotelSearchRequest(BaseModel):
+    """酒店搜索请求"""
+    city: Optional[str] = Field(None, description="城市名称")
+    check_in: Optional[str] = Field(None, description="入住日期 (YYYY-MM-DD)")
+    check_out: Optional[str] = Field(None, description="退房日期 (YYYY-MM-DD)")
+    guests: int = Field(2, ge=1, le=10, description="客人数")
+    price_min: Optional[int] = Field(None, ge=0, description="最低价格")
+    price_max: Optional[int] = Field(None, ge=0, description="最高价格")
+    hotel_type: Optional[str] = Field(None, description="酒店类型")
+    limit: int = Field(20, ge=1, le=100, description="返回数量限制")
+
+
+class BookingRequest(BaseModel):
+    """酒店预订请求"""
+    check_in: str = Field(..., description="入住日期 (YYYY-MM-DD)")
+    check_out: str = Field(..., description="退房日期 (YYYY-MM-DD)")
+    guest_name: str = Field(..., min_length=1, description="客人姓名")
+    guest_phone: str = Field(..., min_length=1, description="客人电话")
+    room_type: str = Field(..., min_length=1, description="房型")
+    guests: int = Field(2, ge=1, le=10, description="客人数")
+    special_requests: Optional[str] = Field(None, description="特殊要求")
+
+    class Config:
+        json_schema_extra = {
+            "example": {
+                "check_in": "2026-02-01",
+                "check_out": "2026-02-03",
+                "guest_name": "张三",
+                "guest_phone": "13800138000",
+                "room_type": "标准间",
+                "guests": 2,
+                "special_requests": "希望安静一些的房间"
+            }
+        }
+
+
 class DashboardStats(BaseModel):
     """仪表板统计数据"""
     total_visitors: int = Field(..., description="总游客数")

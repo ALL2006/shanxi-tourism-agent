@@ -55,6 +55,54 @@ class DataServiceBase(ABC):
         """获取实时信息（天气、客流等）"""
         pass
 
+    # ========== 酒店预订接口 ==========
+
+    @abstractmethod
+    async def get_hotels(
+        self,
+        city: Optional[str] = None,
+        check_in: Optional[str] = None,
+        check_out: Optional[str] = None,
+        guests: int = 2,
+        price_min: Optional[int] = None,
+        price_max: Optional[int] = None,
+        hotel_type: Optional[str] = None,
+        limit: int = 20
+    ) -> list:
+        """获取酒店列表"""
+        pass
+
+    @abstractmethod
+    async def get_hotel_detail(self, hotel_id: str) -> Optional[dict]:
+        """获取酒店详情"""
+        pass
+
+    @abstractmethod
+    async def check_hotel_availability(
+        self,
+        hotel_id: str,
+        check_in: str,
+        check_out: str,
+        guests: int = 2
+    ) -> dict:
+        """检查酒店可用性"""
+        pass
+
+    @abstractmethod
+    async def book_hotel(
+        self,
+        hotel_id: str,
+        check_in: str,
+        check_out: str,
+        guest_name: str,
+        guest_phone: str,
+        room_type: str,
+        guests: int = 2,
+        special_requests: Optional[str] = None
+    ) -> dict:
+        """预订酒店"""
+        pass
+
     # ========== 企业端接口 ==========
 
     @abstractmethod

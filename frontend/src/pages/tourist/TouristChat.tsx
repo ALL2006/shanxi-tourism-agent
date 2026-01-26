@@ -29,7 +29,8 @@ import {
 import { useQuery } from '@tanstack/react-query';
 import { touristChat, getRealtimeInfo } from '../../services/touristApi';
 import { useAppStore } from '../../stores/appStore';
-import type { ChatMessage } from '../../types';
+import type { ChatMessage, WeatherAlert } from '../../types';
+import WeatherAlertCard from '../../components/WeatherAlertCard';
 
 const { TextArea } = Input;
 const { Text, Paragraph } = Typography;
@@ -310,8 +311,11 @@ export default function TouristChat() {
       '霾': '😷'
     };
 
-    // 确保 alerts 是字符串数组
+    // 确保 alerts 是字符串数组（向后兼容）
     const alerts = realtimeData.data.alerts as string[];
+
+    // 获取结构化预警数据
+    const structuredAlerts = realtimeData.data.structured_alerts as WeatherAlert[] | undefined;
 
     // 获取下次刷新时间
     const getNextRefreshDisplay = () => {
@@ -374,7 +378,15 @@ export default function TouristChat() {
             </Col>
           ))}
         </Row>
-        {alerts && alerts.length > 0 && (
+
+        {/* 天气预警 - 使用结构化预警组件 */}
+        {structuredAlerts && structuredAlerts.length > 0 ? (
+          <>
+            <Divider style={{ margin: '8px 0' }} />
+            <WeatherAlertCard alerts={structuredAlerts} />
+          </>
+        ) : alerts && alerts.length > 0 ? (
+          /* 向后兼容：如果没有结构化数据，显示旧的字符串格式 */
           <>
             <Divider style={{ margin: '8px 0' }} />
             <Space wrap size={4}>
@@ -390,7 +402,7 @@ export default function TouristChat() {
               ))}
             </Space>
           </>
-        )}
+        ) : null}
       </Card>
     );
   };

@@ -131,3 +131,134 @@ export interface RouteConfig {
   title: string;
   icon?: string;
 }
+
+// 酒店类型
+export interface Hotel {
+  id: string;
+  name: string;
+  city: string;
+  district: string;
+  address: string;
+  star_rating: number;
+  hotel_type: string;
+  description: string;
+  price_per_night: number;
+  price_range: string;
+  amenities: string[];
+  room_types: Array<{
+    type: string;
+    price: number;
+    area: string;
+  }>;
+  check_in_time: string;
+  check_out_time: string;
+  rating: number;
+  review_count: number;
+  cleanliness?: number;
+  service?: number;
+  location_score?: number;
+  image_url: string;
+  images?: string[];
+  phone: string;
+  tags: string[];
+  recommendation?: string;
+  distance_to_attraction?: number;
+}
+
+// 酒店详情
+export interface HotelDetail extends Hotel {
+  nearby_attractions?: Array<{
+    name: string;
+    distance: string;
+    driving_time?: string;
+  }>;
+  policies?: {
+    check_in_policy: string;
+    check_out_policy: string;
+    cancellation_policy: string;
+    payment_policy: string;
+  };
+  reviews?: Array<{
+    user: string;
+    rating: number;
+    date: string;
+    content: string;
+  }>;
+}
+
+// 酒店搜索参数
+export interface HotelSearchParams {
+  city?: string;
+  check_in?: string;
+  check_out?: string;
+  guests?: number;
+  price_min?: number;
+  price_max?: number;
+  hotel_type?: string;
+  limit?: number;
+}
+
+// 预订参数
+export interface BookingParams {
+  check_in: string;
+  check_out: string;
+  guest_name: string;
+  guest_phone: string;
+  room_type: string;
+  guests?: number;
+  special_requests?: string;
+}
+
+// 预订结果
+export interface BookingResult {
+  success: boolean;
+  booking_id?: string;
+  hotel_name?: string;
+  hotel_address?: string;
+  hotel_phone?: string;
+  room_type?: string;
+  check_in?: string;
+  check_out?: string;
+  nights?: number;
+  guest_name?: string;
+  guest_phone?: string;
+  total_price?: number;
+  status?: string;
+  message?: string;
+  booking_time?: string;
+  special_requests?: string;
+}
+
+// 可用性检查结果
+export interface AvailabilityResult {
+  available: boolean;
+  hotel_id?: string;
+  hotel_name?: string;
+  check_in?: string;
+  check_out?: string;
+  nights?: number;
+  available_rooms?: Array<{
+    type: string;
+    price: number;
+    area: string;
+    available: boolean;
+    total_price: number;
+  }>;
+  message?: string;
+}
+
+// 天气预警
+export interface WeatherAlert {
+  id: string;
+  severity: 'info' | 'warning' | 'severe' | 'critical';
+  category: string;
+  title: string;
+  message: string;
+  affected_cities: string[];
+  tourism_impact: string;
+  actionable_advice: string[];
+  valid_from: string;
+  valid_until?: string;
+  source: string;
+  metadata: Record<string, unknown>;
+}

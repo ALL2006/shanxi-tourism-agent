@@ -170,3 +170,4 @@ site/
 # CI/CD
 # ------------------------------------------
 .github/workflows/*.log
+/frontend/nul

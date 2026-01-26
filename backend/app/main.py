@@ -23,7 +23,13 @@ sys.path.insert(0, str(project_root))
 from app.config.logging_config import setup_logging
 
 # 导入API路由
-from app.api.v1 import tourist, enterprise, government
+from app.api.v1 import tourist, enterprise, government, knowledge, websocket
+
+# 导入中间件
+from app.middleware import PerformanceMonitorMiddleware, RequestCounterMiddleware, set_request_counter
+
+# 导入异常处理
+from app.exceptions import register_exception_handlers
 
 
 @asynccontextmanager
@@ -34,6 +40,60 @@ async def lifespan(app: FastAPI):
 
     # 初始化日志系统
     setup_logging(level="DEBUG")
+
+    # 初始化数据库
+    try:
+        print("初始化数据库...")
+        from app.database.database import init_database
+        await init_database()
+        print("数据库初始化完成")
+    except Exception as e:
+        print(f"数据库初始化失败: {str(e)}")
+
+    # 初始化RAG知识库
+    try:
+        print("初始化RAG知识库...")
+        from app.services.rag_service import initialize_knowledge_base
+        await initialize_knowledge_base()
+        print("RAG知识库初始化完成")
+    except Exception as e:
+        print(f"RAG知识库初始化失败: {str(e)}")
+
+    # ========== 阶段二：初始化知识图谱 ==========
+    try:
+        print("初始化知识图谱...")
+        from app.config.settings import settings
+        if settings.KNOWLEDGE_GRAPH_ENABLED and settings.KNOWLEDGE_GRAPH_AUTO_LOAD:
+            from app.services.knowledge_graph_service import get_knowledge_graph_service
+            kg_service = get_knowledge_graph_service()
+            stats = kg_service.get_statistics()
+            print(f"知识图谱初始化完成: {stats['entity_count']} 个实体, {stats['relationship_count']} 个关系")
+    except Exception as e:
+        print(f"知识图谱初始化失败: {str(e)}")
+
+    # ========== 阶段三：初始化智能推荐引擎 ==========
+    try:
+        print("初始化智能推荐引擎...")
+        from app.config.settings import settings
+        if settings.RECOMMENDATION_ENABLED:
+            from app.services.recommendation_service import get_recommendation_service
+            rec_service = get_recommendation_service()
+            rec_stats = rec_service.get_statistics()
+            print(f"推荐引擎初始化完成: {rec_stats['total_users']} 用户, {rec_stats['total_items']} 物品")
+    except Exception as e:
+        print(f"推荐引擎初始化失败: {str(e)}")
+
+    # ========== 阶段三：初始化预测分析系统 ==========
+    try:
+        print("初始化预测分析系统...")
+        from app.config.settings import settings
+        if settings.PREDICTION_ENABLED:
+            from app.services.prediction_service import get_prediction_service
+            pred_service = get_prediction_service()
+            pred_stats = pred_service.get_statistics()
+            print(f"预测系统初始化完成: {pred_stats['total_models']} 个模型, {pred_stats['data_points']} 个数据点")
+    except Exception as e:
+        print(f"预测系统初始化失败: {str(e)}")
 
     yield
     # 关闭时执行
@@ -69,6 +129,9 @@ app = FastAPI(
     default_response_class=UTF8JSONResponse
 )
 
+# ========== 阶段五：统一异常处理 ==========
+register_exception_handlers(app)
+
 # 配置CORS - 动态允许localhost的任何端口
 is_dev = os.getenv("ENV", "dev") == "dev"
 
@@ -92,6 +155,20 @@ app.add_middleware(
     expose_headers=["*"],
 )
 
+# ========== 阶段五：性能监控中间件 ==========
+# 请求计数中间件
+request_counter = RequestCounterMiddleware(app)
+set_request_counter(request_counter)
+app.add_middleware(RequestCounterMiddleware)
+
+# 性能监控中间件
+app.add_middleware(
+    PerformanceMonitorMiddleware,
+    enable_logging=True,
+    slow_request_threshold=1.0,
+    log_level="INFO"
+)
+
 
 # 添加中间件来设置 UTF-8 编码响应头
 @app.middleware("http")
@@ -107,6 +184,8 @@ async def set_utf8_charset(request: Request, call_next):
 app.include_router(tourist.router, prefix="/api/v1/tourist", tags=["游客端"])
 app.include_router(enterprise.router, prefix="/api/v1/enterprise", tags=["企业端"])
 app.include_router(government.router, prefix="/api/v1/government", tags=["政府端"])
+app.include_router(knowledge.router, prefix="/api/v1", tags=["知识库管理"])
+app.include_router(websocket.router, prefix="/api/v1", tags=["WebSocket实时数据"])
 
 # 挂载静态文件目录
 data_dir = project_root / "data"

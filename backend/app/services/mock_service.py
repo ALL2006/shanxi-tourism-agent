@@ -1509,6 +1509,165 @@ class MockDataService(DataServiceBase):
 
         return alerts[:5]  # 最多返回5条预警
 
+    # ========== 酒店预订接口 ==========
+
+    async def get_hotels(
+        self,
+        city: Optional[str] = None,
+        check_in: Optional[str] = None,
+        check_out: Optional[str] = None,
+        guests: int = 2,
+        price_min: Optional[int] = None,
+        price_max: Optional[int] = None,
+        hotel_type: Optional[str] = None,
+        limit: int = 20
+    ) -> list:
+        """获取酒店列表"""
+        from datetime import datetime
+
+        # 转换日期字符串
+        check_in_date = None
+        check_out_date = None
+        if check_in:
+            check_in_date = datetime.fromisoformat(check_in).date()
+        if check_out:
+            check_out_date = datetime.fromisoformat(check_out).date()
+
+        # 创建模拟酒店数据（简化版）
+        hotels = [
+            {
+                "id": f"hotel_{i}",
+                "name": f"{city or '山西'}酒店{i}",
+                "city": city or "太原",
+                "district": "市中心",
+                "address": f"{city or '太原'}市某街道{i}号",
+                "star_rating": (i % 5) + 1,
+                "hotel_type": ["经济型", "舒适型", "高档型", "豪华型", "民俗客栈"][i % 5],
+                "description": f"一家位于{city or '太原'}的{'高档' if i % 5 >= 3 else '经济'}酒店",
+                "price_per_night": 200 + i * 100,
+                "price_range": f"{200 + i * 100}-{300 + i * 100}元/晚",
+                "rating": 3.5 + (i % 10) * 0.1,
+                "review_count": 100 + i * 50,
+                "amenities": ["免费WiFi", "停车场"],
+                "room_types": [
+                    {"type": "标准间", "price": 200 + i * 100, "area": "30㎡"},
+                    {"type": "大床房", "price": 230 + i * 100, "area": "32㎡"}
+                ],
+                "check_in_time": "14:00",
+                "check_out_time": "12:00",
+                "image_url": f"/pictures/hotels/hotel_{i}.jpg",
+                "phone": f"0351-{12340000 + i}",
+                "tags": ["性价比高", "交通便利"]
+            }
+            for i in range(1, min(limit + 1, 21))
+        ]
+
+        # 价格筛选
+        if price_min:
+            hotels = [h for h in hotels if h["price_per_night"] >= price_min]
+        if price_max:
+            hotels = [h for h in hotels if h["price_per_night"] <= price_max]
+
+        # 类型筛选
+        if hotel_type:
+            hotels = [h for h in hotels if h["hotel_type"] == hotel_type]
+
+        return hotels[:limit]
+
+    async def get_hotel_detail(self, hotel_id: str) -> Optional[dict]:
+        """获取酒店详情"""
+        # 返回模拟详情
+        return {
+            "id": hotel_id,
+            "name": "示例酒店",
+            "city": "太原",
+            "district": "市中心",
+            "address": "太原市某街道1号",
+            "star_rating": 4,
+            "hotel_type": "高档型",
+            "description": "这是一家位于市中心的舒适酒店",
+            "price_per_night": 388,
+            "price_range": "300-500元/晚",
+            "amenities": ["免费WiFi", "停车场", "餐厅", "健身房"],
+            "room_types": [
+                {"type": "标准间", "price": 388, "area": "30㎡"},
+                {"type": "大床房", "price": 428, "area": "32㎡"}
+            ],
+            "check_in_time": "14:00",
+            "check_out_time": "12:00",
+            "rating": 4.5,
+            "review_count": 1234,
+            "cleanliness": 4.6,
+            "service": 4.4,
+            "location_score": 4.8,
+            "image_url": "/pictures/hotels/sample.jpg",
+            "phone": "0351-1234567",
+            "tags": ["商务", "交通便利"],
+            "nearby_attractions": [
+                {"name": "晋祠", "distance": "15km"}
+            ],
+            "policies": {
+                "check_in_policy": "14:00后入住",
+                "cancellation_policy": "入住前18:00前可免费取消"
+            }
+        }
+
+    async def check_hotel_availability(
+        self,
+        hotel_id: str,
+        check_in: str,
+        check_out: str,
+        guests: int = 2
+    ) -> dict:
+        """检查酒店可用性"""
+        from datetime import datetime
+
+        check_in_date = datetime.fromisoformat(check_in).date()
+        check_out_date = datetime.fromisoformat(check_out).date()
+        nights = (check_out_date - check_in_date).days
+
+        return {
+            "available": True,
+            "hotel_id": hotel_id,
+            "check_in": check_in,
+            "check_out": check_out,
+            "nights": nights,
+            "available_rooms": [
+                {"type": "标准间", "price": 388, "available": True, "total_price": 388 * nights}
+            ],
+            "message": "有房"
+        }
+
+    async def book_hotel(
+        self,
+        hotel_id: str,
+        check_in: str,
+        check_out: str,
+        guest_name: str,
+        guest_phone: str,
+        room_type: str,
+        guests: int = 2,
+        special_requests: Optional[str] = None
+    ) -> dict:
+        """预订酒店（模拟）"""
+        from datetime import datetime
+        import uuid
+
+        booking_id = f"BKG{datetime.now().strftime('%Y%m%d')}{uuid.uuid4().hex[:8].upper()}"
+
+        return {
+            "success": True,
+            "booking_id": booking_id,
+            "hotel_name": "示例酒店",
+            "room_type": room_type,
+            "check_in": check_in,
+            "check_out": check_out,
+            "guest_name": guest_name,
+            "total_price": 388,
+            "status": "confirmed",
+            "message": "预订成功！"
+        }
+
     def _get_time_tips(self) -> str:
         """获取时间相关提示"""
         hour = datetime.now().hour

@@ -64,3 +64,38 @@ export const getDecisionReport = async (params?: {
     params,
   });
 };
+
+// ========== 阶段四：3D可视化API ==========
+
+// 获取3D热力图数据
+export const get3DHeatmapData = async (params?: {
+  date?: string;
+  level?: 'city' | 'spot';
+}): Promise<ApiResponse<Record<string, unknown>>> => {
+  return request({
+    method: 'GET',
+    url: '/api/v1/government/heatmap-3d',
+    params,
+  });
+};
+
+// 获取热力图时间序列数据
+export const getHeatmapTimeSeries = async (params?: {
+  start_date: string;
+  end_date: string;
+  interval?: 'day' | 'hour';
+}): Promise<ApiResponse<Record<string, unknown>>> => {
+  return request({
+    method: 'GET',
+    url: '/api/v1/government/heatmap-timeseries',
+    params,
+  });
+};
+
+// 获取WebSocket连接统计
+export const getWebSocketStats = async (): Promise<ApiResponse<Record<string, unknown>>> => {
+  return request({
+    method: 'GET',
+    url: '/api/v1/ws/stats',
+  });
+};

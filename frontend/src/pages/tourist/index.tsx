@@ -7,10 +7,14 @@ import {
   MessageOutlined,
   AppstoreOutlined,
   CalendarOutlined,
+  HotelOutlined,
+  ThunderboltOutlined,
 } from '@ant-design/icons';
 import TouristChat from './TouristChat';
 import TouristAttractions from './TouristAttractions';
 import TouristItinerary from './TouristItinerary';
+import TouristHotels from './TouristHotels';
+import TouristRecommendations from './TouristRecommendations';
 
 export default function TouristPage() {
   const [activeTab, setActiveTab] = useState('chat');
@@ -45,6 +49,26 @@ export default function TouristPage() {
         </span>
       ),
       children: <TouristItinerary />,
+    },
+    {
+      key: 'hotels',
+      label: (
+        <span>
+          <HotelOutlined />
+          酒店预订
+        </span>
+      ),
+      children: <TouristHotels />,
+    },
+    {
+      key: 'recommendations',
+      label: (
+        <span>
+          <ThunderboltOutlined />
+          智能推荐
+        </span>
+      ),
+      children: <TouristRecommendations />,
     },
   ];
 

@@ -16,6 +16,7 @@ import { useAppStore } from './stores/appStore';
 import { useDataSourceStore } from './stores/dataSourceStore';
 import type { UserRole } from './types';
 import DataSourceSwitcher from './components/DataSourceSwitcher';
+import PerformanceMonitorPanel from './components/PerformanceMonitor';
 
 // 页面组件
 import TouristPage from './pages/tourist';
@@ -247,6 +248,9 @@ function App() {
             </Content>
           </Layout>
         </Layout>
+
+        {/* 性能监控面板 - 仅开发模式 */}
+        <PerformanceMonitorPanel devOnly={true} defaultExpanded={false} />
       </ConfigProvider>
     </QueryClientProvider>
   );

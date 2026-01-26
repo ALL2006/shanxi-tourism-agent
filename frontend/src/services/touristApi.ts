@@ -3,7 +3,10 @@
  */
 import { request } from './api';
 import type { ApiResponse } from './api';
-import type { Attraction, ChatRequest, ChatResponse, ItineraryRequest } from '../types';
+import type {
+  Attraction, ChatRequest, ChatResponse, ItineraryRequest,
+  Hotel, HotelDetail, HotelSearchParams, BookingParams, BookingResult, AvailabilityResult
+} from '../types';
 
 // 获取景点列表
 export const getAttractions = async (params?: {
@@ -73,5 +76,56 @@ export const getRealtimeInfo = async (): Promise<
   return request({
     method: 'GET',
     url: '/api/v1/tourist/realtime',
+  });
+};
+
+// ========== 酒店预订API ==========
+
+// 搜索酒店
+export const getHotels = async (
+  params?: HotelSearchParams
+): Promise<ApiResponse<Hotel[]>> => {
+  return request<Hotel[]>({
+    method: 'GET',
+    url: '/api/v1/tourist/hotels',
+    params,
+  });
+};
+
+// 获取酒店详情
+export const getHotelDetail = async (
+  id: string
+): Promise<ApiResponse<HotelDetail>> => {
+  return request<HotelDetail>({
+    method: 'GET',
+    url: `/api/v1/tourist/hotels/${id}`,
+  });
+};
+
+// 检查酒店可用性
+export const checkHotelAvailability = async (
+  id: string,
+  params: {
+    check_in: string;
+    check_out: string;
+    guests?: number;
+  }
+): Promise<ApiResponse<AvailabilityResult>> => {
+  return request<AvailabilityResult>({
+    method: 'POST',
+    url: `/api/v1/tourist/hotels/${id}/check`,
+    params,
+  });
+};
+
+// 预订酒店
+export const bookHotel = async (
+  id: string,
+  data: BookingParams
+): Promise<ApiResponse<BookingResult>> => {
+  return request<BookingResult>({
+    method: 'POST',
+    url: `/api/v1/tourist/hotels/${id}/book`,
+    data,
   });
 };
