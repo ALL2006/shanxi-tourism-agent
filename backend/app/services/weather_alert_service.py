@@ -8,6 +8,7 @@ import uuid
 from datetime import datetime
 from typing import List, Dict, Any, Optional
 from enum import Enum
+from pydantic import BaseModel
 from app.config.settings import settings
 
 logger = logging.getLogger(__name__)

@@ -29,17 +29,19 @@ class RouteTool(BaseTool):
 
     def __init__(self):
         super().__init__()
-        self._data_service = None
-        self._init_data_service()
+        self._data_service = None  # 延迟初始化，避免循环依赖
 
-    def _init_data_service(self):
-        """初始化数据服务"""
-        try:
-            from app.services.factory import get_data_service
-            self._data_service = get_data_service()
-            self.logger.info("数据服务初始化成功")
-        except ImportError:
-            self.logger.warning("数据服务不可用")
+    def _get_data_service(self):
+        """延迟获取数据服务"""
+        if self._data_service is None:
+            try:
+                from app.services.factory import get_data_service
+                # 使用mock数据源避免循环依赖
+                self._data_service = get_data_service("mock")
+                self.logger.info("数据服务初始化成功（使用mock）")
+            except ImportError:
+                self.logger.warning("数据服务不可用")
+        return self._data_service
 
     async def execute(self, input_data: RouteToolInput) -> ToolOutput:
         """执行行程规划"""
@@ -47,8 +49,9 @@ class RouteTool(BaseTool):
 
         try:
             # 从数据服务获取行程
-            if self._data_service:
-                itinerary = await self._data_service.plan_itinerary(
+            data_service = self._get_data_service()
+            if data_service:
+                itinerary = await data_service.plan_itinerary(
                     days=input_data.days,
                     city=input_data.city,
                     preferences=input_data.preferences,

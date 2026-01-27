@@ -2,6 +2,7 @@
 行程规划提示词模板
 用于生成旅游行程规划
 """
+import logging
 from typing import List, Optional
 from .base import PromptTemplate, PromptVariables
 

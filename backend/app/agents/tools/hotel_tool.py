@@ -33,17 +33,19 @@ class HotelTool(BaseTool):
 
     def __init__(self):
         super().__init__()
-        self._data_service = None
-        self._init_data_service()
+        self._data_service = None  # 延迟初始化，避免循环依赖
 
-    def _init_data_service(self):
-        """初始化数据服务"""
-        try:
-            from app.services.factory import get_data_service
-            self._data_service = get_data_service()
-            self.logger.info("数据服务初始化成功")
-        except ImportError:
-            self.logger.warning("数据服务不可用")
+    def _get_data_service(self):
+        """延迟获取数据服务"""
+        if self._data_service is None:
+            try:
+                from app.services.factory import get_data_service
+                # 使用mock数据源避免循环依赖
+                self._data_service = get_data_service("mock")
+                self.logger.info("数据服务初始化成功（使用mock）")
+            except ImportError:
+                self.logger.warning("数据服务不可用")
+        return self._data_service
 
     async def execute(self, input_data: HotelToolInput) -> ToolOutput:
         """执行酒店搜索"""
@@ -51,8 +53,9 @@ class HotelTool(BaseTool):
 
         try:
             # 从数据服务获取酒店
-            if self._data_service:
-                hotels = await self._data_service.get_hotels(
+            data_service = self._get_data_service()
+            if data_service:
+                hotels = await data_service.get_hotels(
                     city=input_data.city,
                     check_in=input_data.check_in,
                     check_out=input_data.check_out,

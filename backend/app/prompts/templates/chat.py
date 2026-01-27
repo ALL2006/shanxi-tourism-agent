@@ -2,6 +2,7 @@
 聊天对话提示词模板
 用于智能对话场景
 """
+import logging
 from typing import Optional
 from .base import PromptTemplate, PromptVariables
 

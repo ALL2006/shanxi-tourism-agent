@@ -35,7 +35,7 @@ xgboost==2.0.2
 
 # Vector Database & RAG
 chromadb==0.4.18
-faiss-cpu==1.7.4
+faiss-cpu==1.13.2
 sentence-transformers==2.2.2
 
 # Database

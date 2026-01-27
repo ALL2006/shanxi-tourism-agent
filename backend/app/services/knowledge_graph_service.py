@@ -154,7 +154,7 @@ class KnowledgeGraphService:
             {"id": "fojiao_culture", "type": "Culture", "attributes": {"name": "佛教文化", "period": "北魏至今", "description": "五台山是中国佛教四大名山之首", "related_attractions": ["wutai_mountain", "foguang_si", "yungang_shiku"]}},
             {"id": "gongju_culture", "type": "Culture", "attributes": {"name": "关公文化", "period": "三国至今", "description": "关公是忠义仁勇的化身", "related_attractions": ["guandi_miao"]}},
             {"id": "yao_culture", "type": "Culture", "attributes": {"name": "尧文化", "period": "上古", "description": "尧都平阳，文明源头", "related_attractions": ["yaodian_miao"]}},
-            {"id": "loess_culture", "type": "Culture", "attributes": {"name": "黄土文化", "period": "古代至今", "description": "黄土高原独特的民俗文化", "related_attractions": ["hukou_pubu", "yaodian_miao"]}],
+            {"id": "loess_culture", "type": "Culture", "attributes": {"name": "黄土文化", "period": "古代至今", "description": "黄土高原独特的民俗文化", "related_attractions": ["hukou_pubu", "yaodian_miao"]}},
 
             # 活动
             {"id": "pingyao_photo_festival", "type": "Event", "attributes": {"name": "平遥国际摄影大展", "date": "每年9月", "location": "平遥古城", "description": "世界知名的摄影艺术盛会"}},

@@ -2,6 +2,7 @@
 推荐提示词模板
 用于景点和美食推荐
 """
+import logging
 from typing import List, Optional
 from .base import PromptTemplate, PromptVariables
 
