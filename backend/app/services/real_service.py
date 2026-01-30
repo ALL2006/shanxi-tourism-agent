@@ -217,8 +217,8 @@ class RealDataService(DataServiceBase):
                     if session_id:
                         from app.services.session_manager import get_session_manager
                         session_mgr = get_session_manager()
-                        session_mgr.add_message(session_id, "user", message)
-                        session_mgr.add_message(
+                        await session_mgr.add_message(session_id, "user", message)
+                        await session_mgr.add_message(
                             session_id,
                             "assistant",
                             result.get("answer", "")
@@ -252,7 +252,7 @@ class RealDataService(DataServiceBase):
             if session_id:
                 from app.services.session_manager import get_session_manager
                 session_mgr = get_session_manager()
-                history = session_mgr.get_history(session_id)
+                history = await session_mgr.get_history(session_id)
                 logger.info(f"[DEBUG] Session ID: {session_id}")
                 logger.info(f"[DEBUG] History length: {len(history) if history else 0}")
 
@@ -276,8 +276,8 @@ class RealDataService(DataServiceBase):
                         if session_id:
                             from app.services.session_manager import get_session_manager
                             session_mgr = get_session_manager()
-                            session_mgr.add_message(session_id, "user", message)
-                            session_mgr.add_message(session_id, "assistant", rag_response.get("answer", ""))
+                            await session_mgr.add_message(session_id, "user", message)
+                            await session_mgr.add_message(session_id, "assistant", rag_response.get("answer", ""))
 
                         # 添加建议问题
                         suggestions = self._llm_client._generate_suggestions(message, rag_response.get("answer", ""))
@@ -306,10 +306,11 @@ class RealDataService(DataServiceBase):
             if session_id:
                 from app.services.session_manager import get_session_manager
                 session_mgr = get_session_manager()
-                session_mgr.add_message(session_id, "user", message)
-                session_mgr.add_message(session_id, "assistant", response.get("reply", ""))
+                await session_mgr.add_message(session_id, "user", message)
+                await session_mgr.add_message(session_id, "assistant", response.get("reply", ""))
                 logger.info(f"[DEBUG] Saved message to session {session_id}")
-                logger.info(f"[DEBUG] Session now has {len(session_mgr.get_history(session_id))} messages")
+                history_check = await session_mgr.get_history(session_id)
+                logger.info(f"[DEBUG] Session now has {len(history_check)} messages")
 
             return response
 

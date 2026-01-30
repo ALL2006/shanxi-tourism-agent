@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>测试真实聊天API</title>
+</head>
+<body>
+    <h1>测试真实聊天API</h1>
+    <div>
+        <input type="text" id="messageInput" placeholder="输入消息" style="width: 300px;" value="请介绍一下山西的平遥古城">
+        <button onclick="testChat()">发送</button>
+    </div>
+    <pre id="result"></pre>
+
+    <script>
+        async function testChat() {
+            const message = document.getElementById('messageInput').value;
+            const resultEl = document.getElementById('result');
+
+            resultEl.textContent = '发送中...';
+
+            try {
+                const response = await fetch('http://localhost:8000/api/v1/tourist/chat?source=real', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        role: 'tourist',
+                        session_id: 'test_page_' + Date.now()
+                    })
+                });
+
+                const data = await response.json();
+                resultEl.textContent = '返回结果:\n' + JSON.stringify(data, null, 2);
+
+                // 检查数据源
+                if (data.meta && data.meta.data_source) {
+                    resultEl.textContent += '\n\n=== 数据源验证 ===\n';
+                    resultEl.textContent += '实际数据源: ' + data.meta.data_source + '\n';
+                    resultEl.textContent += '预期数据源: real\n';
+                    resultEl.textContent += '验证状态: ' + (data.meta.data_source === 'real' ? '✅ 成功使用真实数据!' : '❌ 仍使用mock数据!');
+                }
+
+                // 检查回复内容
+                if (data.data && data.data.reply) {
+                    resultEl.textContent += '\n\n=== 回复内容 ===\n';
+                    resultEl.textContent += '回复长度: ' + data.data.reply.length + ' 字符\n';
+                    resultEl.textContent += '回复预览(前100字): ' + data.data.reply.substring(0, 100) + '...';
+                }
+
+            } catch (error) {
+                resultEl.textContent = '错误: ' + error.message;
+            }
+        }
+
+        // 页面加载时检查localStorage
+        window.addEventListener('load', () => {
+            const dataSource = localStorage.getItem('dataSource');
+            resultEl.textContent = '当前localStorage数据源: ' + (dataSource || '未设置') + '\n\n';
+            resultEl.textContent += '请点击"发送"按钮测试聊天API';
+        });
+    </script>
+</body>
+</html>

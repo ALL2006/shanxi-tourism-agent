@@ -1,7 +1,7 @@
 /**
  * 游客端 - 智能推荐页面
  */
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   Card,
   Row,
@@ -31,10 +31,10 @@ import {
   InfoCircleOutlined,
 } from '@ant-design/icons';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import axios from 'axios';
+import { request } from '../../services/api';
+import type { ApiResponse } from '../../services/api';
 
 const { Title, Text, Paragraph } = Typography;
-const { TabPane } = Tabs;
 
 // 类型定义
 interface RecommendationItem {
@@ -64,6 +64,39 @@ const getUserId = () => {
   return userId;
 };
 
+// API调用函数
+const getRecommendations = async (
+  type: 'attractions' | 'food' | 'hotels',
+  params: {
+    user_id: string;
+    preferences?: string;
+    location?: string | undefined;
+    budget?: string;
+    limit: number;
+  }
+): Promise<RecommendResponse> => {
+  return request<RecommendationItem[]>({
+    method: 'POST',
+    url: `/api/v1/tourist/recommendations/${type}`,
+    params,
+  });
+};
+
+const submitFeedback = async (
+  params: {
+    user_id: string;
+    item_id: string;
+    rating: number;
+    item_type: string;
+  }
+): Promise<{ success: boolean; message: string }> => {
+  return request({
+    method: 'POST',
+    url: '/api/v1/tourist/recommendations/feedback',
+    params,
+  });
+};
+
 export default function TouristRecommendations() {
   const userId = getUserId();
   const queryClient = useQueryClient();
@@ -83,20 +116,13 @@ export default function TouristRecommendations() {
   } = useQuery({
     queryKey: ['recommendations', 'attractions', userId, preferences, location, budget, limit],
     queryFn: async () => {
-      const response = await axios.post<RecommendResponse>(
-        `/api/v1/tourist/recommendations/attractions`,
-        null,
-        {
-          params: {
-            user_id: userId,
-            preferences: preferences.join(','),
-            location,
-            budget,
-            limit,
-          },
-        }
-      );
-      return response.data;
+      return getRecommendations('attractions', {
+        user_id: userId,
+        preferences: preferences.join(','),
+        location,
+        budget,
+        limit,
+      });
     },
     enabled: activeTab === 'attractions',
   });
@@ -109,19 +135,12 @@ export default function TouristRecommendations() {
   } = useQuery({
     queryKey: ['recommendations', 'food', userId, preferences, location, limit],
     queryFn: async () => {
-      const response = await axios.post<RecommendResponse>(
-        `/api/v1/tourist/recommendations/food`,
-        null,
-        {
-          params: {
-            user_id: userId,
-            preferences: preferences.join(','),
-            location,
-            limit,
-          },
-        }
-      );
-      return response.data;
+      return getRecommendations('food', {
+        user_id: userId,
+        preferences: preferences.join(','),
+        location,
+        limit,
+      });
     },
     enabled: activeTab === 'food',
   });
@@ -134,19 +153,12 @@ export default function TouristRecommendations() {
   } = useQuery({
     queryKey: ['recommendations', 'hotels', userId, location, budget, limit],
     queryFn: async () => {
-      const response = await axios.post<RecommendResponse>(
-        `/api/v1/tourist/recommendations/hotels`,
-        null,
-        {
-          params: {
-            user_id: userId,
-            location,
-            budget,
-            limit,
-          },
-        }
-      );
-      return response.data;
+      return getRecommendations('hotels', {
+        user_id: userId,
+        location,
+        budget,
+        limit,
+      });
     },
     enabled: activeTab === 'hotels',
   });
@@ -154,15 +166,12 @@ export default function TouristRecommendations() {
   // 提交反馈
   const feedbackMutation = useMutation({
     mutationFn: async ({ itemId, rating, itemType }: { itemId: string; rating: number; itemType: string }) => {
-      const response = await axios.post(`/api/v1/tourist/recommendations/feedback`, null, {
-        params: {
-          user_id: userId,
-          item_id: itemId,
-          rating,
-          item_type: itemType,
-        },
+      return submitFeedback({
+        user_id: userId,
+        item_id: itemId,
+        rating,
+        item_type: itemType,
       });
-      return response.data;
     },
     onSuccess: () => {
       message.success('感谢您的反馈！');
@@ -309,281 +318,295 @@ export default function TouristRecommendations() {
         </Card>
 
         {/* 推荐内容 */}
-        <Tabs activeKey={activeTab} onChange={setActiveTab}>
-          <TabPane tab="景点推荐" key="attractions">
-            <Spin spinning={loading}>
-              {items.length === 0 && !loading ? (
-                <Empty description="点击上方按钮获取个性化推荐" />
-              ) : (
-                <Row gutter={[16, 16]}>
-                  {items.map((item) => (
-                    <Col xs={24} sm={12} md={8} key={item.id}>
-                      <Card
-                        hoverable
-                        cover={
-                          <div
-                            style={{
-                              height: 180,
-                              background: `linear-gradient(135deg, #667eea 0%, #764ba2 100%)`,
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              color: 'white',
-                              fontSize: 32,
-                              fontWeight: 'bold',
-                            }}
+        <Tabs
+          activeKey={activeTab}
+          onChange={setActiveTab}
+          items={[
+            {
+              key: 'attractions',
+              label: '景点推荐',
+              children: (
+                <Spin spinning={loading}>
+                  {items.length === 0 && !loading ? (
+                    <Empty description="点击上方按钮获取个性化推荐" />
+                  ) : (
+                    <Row gutter={[16, 16]}>
+                      {items.map((item) => (
+                        <Col xs={24} sm={12} md={8} key={item.id}>
+                          <Card
+                            hoverable
+                            cover={
+                              <div
+                                style={{
+                                  height: 180,
+                                  background: `linear-gradient(135deg, #667eea 0%, #764ba2 100%)`,
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  color: 'white',
+                                  fontSize: 32,
+                                  fontWeight: 'bold',
+                                }}
+                              >
+                                {item.name}
+                              </div>
+                            }
                           >
-                            {item.name}
-                          </div>
-                        }
-                      >
-                        <div style={{ marginTop: 12 }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
-                            <Title level={4} style={{ margin: 0 }}>
-                              {item.name}
-                            </Title>
-                            <Tooltip title="推荐置信度">
-                              <Progress
-                                type="circle"
-                                percent={Math.round(item.confidence * 100)}
-                                width={50}
-                                strokeColor="#1890ff"
-                              />
-                            </Tooltip>
-                          </div>
+                            <div style={{ marginTop: 12 }}>
+                              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+                                <Title level={4} style={{ margin: 0 }}>
+                                  {item.name}
+                                </Title>
+                                <Tooltip title="推荐置信度">
+                                  <Progress
+                                    type="circle"
+                                    percent={Math.round(item.confidence * 100)}
+                                    width={50}
+                                    strokeColor="#1890ff"
+                                  />
+                                </Tooltip>
+                              </div>
 
-                          {item.rating > 0 && (
-                            <div style={{ marginBottom: 8 }}>
-                              <Rate disabled value={item.rating} allowHalf />
+                              {item.rating > 0 && (
+                                <div style={{ marginBottom: 8 }}>
+                                  <Rate disabled value={item.rating} allowHalf />
+                                </div>
+                              )}
+
+                              <div style={{ marginBottom: 12 }}>
+                                {item.tags.map((tag) => (
+                                  <Tag key={tag} color="blue">
+                                    {tag}
+                                  </Tag>
+                                ))}
+                              </div>
+
+                              <div
+                                style={{
+                                  background: '#f0f7ff',
+                                  padding: '8px 12px',
+                                  borderRadius: 4,
+                                  marginBottom: 12,
+                                }}
+                              >
+                                <InfoCircleOutlined style={{ color: '#1890ff', marginRight: 4 }} />
+                                <Text type="secondary" style={{ fontSize: 12 }}>
+                                  {item.reason}
+                                </Text>
+                              </div>
+
+                              {item.price !== undefined && (
+                                <div style={{ marginBottom: 12 }}>
+                                  <Text strong style={{ color: '#ff4d4f', fontSize: 18 }}>
+                                    ¥{item.price}
+                                  </Text>
+                                  <Text type="secondary"> /人</Text>
+                                </div>
+                              )}
+
+                              <Space style={{ width: '100%', justifyContent: 'space-between' }}>
+                                <Button
+                                  icon={<LikeOutlined />}
+                                  onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 5, itemType: getCurrentType() })}
+                                >
+                                  喜欢
+                                </Button>
+                                <Button
+                                  icon={<DislikeOutlined />}
+                                  onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 2, itemType: getCurrentType() })}
+                                >
+                                  不感兴趣
+                                </Button>
+                              </Space>
                             </div>
-                          )}
-
-                          <div style={{ marginBottom: 12 }}>
-                            {item.tags.map((tag) => (
-                              <Tag key={tag} color="blue">
-                                {tag}
-                              </Tag>
-                            ))}
-                          </div>
-
-                          <div
-                            style={{
-                              background: '#f0f7ff',
-                              padding: '8px 12px',
-                              borderRadius: 4,
-                              marginBottom: 12,
-                            }}
+                          </Card>
+                        </Col>
+                      ))}
+                    </Row>
+                  )}
+                </Spin>
+              ),
+            },
+            {
+              key: 'food',
+              label: '美食推荐',
+              children: (
+                <Spin spinning={loading}>
+                  {items.length === 0 && !loading ? (
+                    <Empty description="点击上方按钮获取个性化推荐" />
+                  ) : (
+                    <Row gutter={[16, 16]}>
+                      {items.map((item) => (
+                        <Col xs={24} sm={12} md={8} key={item.id}>
+                          <Card
+                            hoverable
+                            cover={
+                              <div
+                                style={{
+                                  height: 150,
+                                  background: `linear-gradient(135deg, #f093fb 0%, #f5576c 100%)`,
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  color: 'white',
+                                  fontSize: 24,
+                                  fontWeight: 'bold',
+                                }}
+                              >
+                                {item.name}
+                              </div>
+                            }
                           >
-                            <InfoCircleOutlined style={{ color: '#1890ff', marginRight: 4 }} />
-                            <Text type="secondary" style={{ fontSize: 12 }}>
-                              {item.reason}
-                            </Text>
-                          </div>
+                            <div style={{ marginTop: 12 }}>
+                              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+                                <Title level={4} style={{ margin: 0 }}>
+                                  {item.name}
+                                </Title>
+                                <Progress
+                                  type="circle"
+                                  percent={Math.round(item.confidence * 100)}
+                                  width={50}
+                                  strokeColor="#f5576c"
+                                />
+                              </div>
 
-                          {item.price !== undefined && (
-                            <div style={{ marginBottom: 12 }}>
-                              <Text strong style={{ color: '#ff4d4f', fontSize: 18 }}>
-                                ¥{item.price}
-                              </Text>
-                              <Text type="secondary"> /人</Text>
+                              <div style={{ marginBottom: 12 }}>
+                                {item.tags.map((tag) => (
+                                  <Tag key={tag} color="pink">
+                                    {tag}
+                                  </Tag>
+                                ))}
+                              </div>
+
+                              <div
+                                style={{
+                                  background: '#fff0f6',
+                                  padding: '8px 12px',
+                                  borderRadius: 4,
+                                  marginBottom: 12,
+                                }}
+                              >
+                                <InfoCircleOutlined style={{ color: '#f5576c', marginRight: 4 }} />
+                                <Text type="secondary" style={{ fontSize: 12 }}>
+                                  {item.reason}
+                                </Text>
+                              </div>
+
+                              <Space>
+                                <Button
+                                  type="primary"
+                                  icon={<LikeOutlined />}
+                                  onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 5, itemType: 'food' })}
+                                >
+                                  喜欢
+                                </Button>
+                                <Button
+                                  icon={<DislikeOutlined />}
+                                  onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 2, itemType: 'food' })}
+                                >
+                                  不感兴趣
+                                </Button>
+                              </Space>
                             </div>
-                          )}
-
-                          <Space style={{ width: '100%', justifyContent: 'space-between' }}>
-                            <Button
-                              icon={<LikeOutlined />}
-                              onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 5, itemType: getCurrentType() })}
-                            >
-                              喜欢
-                            </Button>
-                            <Button
-                              icon={<DislikeOutlined />}
-                              onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 2, itemType: getCurrentType() })}
-                            >
-                              不感兴趣
-                            </Button>
-                          </Space>
-                        </div>
-                      </Card>
-                    </Col>
-                  ))}
-                </Row>
-              )}
-            </Spin>
-          </TabPane>
-
-          <TabPane tab="美食推荐" key="food">
-            <Spin spinning={loading}>
-              {items.length === 0 && !loading ? (
-                <Empty description="点击上方按钮获取个性化推荐" />
-              ) : (
-                <Row gutter={[16, 16]}>
-                  {items.map((item) => (
-                    <Col xs={24} sm={12} md={8} key={item.id}>
-                      <Card
-                        hoverable
-                        cover={
-                          <div
-                            style={{
-                              height: 150,
-                              background: `linear-gradient(135deg, #f093fb 0%, #f5576c 100%)`,
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              color: 'white',
-                              fontSize: 24,
-                              fontWeight: 'bold',
-                            }}
+                          </Card>
+                        </Col>
+                      ))}
+                    </Row>
+                  )}
+                </Spin>
+              ),
+            },
+            {
+              key: 'hotels',
+              label: '酒店推荐',
+              children: (
+                <Spin spinning={loading}>
+                  {items.length === 0 && !loading ? (
+                    <Empty description="点击上方按钮获取个性化推荐" />
+                  ) : (
+                    <Row gutter={[16, 16]}>
+                      {items.map((item) => (
+                        <Col xs={24} sm={12} md={8} key={item.id}>
+                          <Card
+                            hoverable
+                            cover={
+                              <div
+                                style={{
+                                  height: 150,
+                                  background: `linear-gradient(135deg, #fa709a 0%, #fee140 100%)`,
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  color: 'white',
+                                  fontSize: 24,
+                                  fontWeight: 'bold',
+                                }}
+                              >
+                                {item.name}
+                              </div>
+                            }
                           >
-                            {item.name}
-                          </div>
-                        }
-                      >
-                        <div style={{ marginTop: 12 }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
-                            <Title level={4} style={{ margin: 0 }}>
-                              {item.name}
-                            </Title>
-                            <Progress
-                              type="circle"
-                              percent={Math.round(item.confidence * 100)}
-                              width={50}
-                              strokeColor="#f5576c"
-                            />
-                          </div>
+                            <div style={{ marginTop: 12 }}>
+                              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+                                <Title level={4} style={{ margin: 0 }}>
+                                  {item.name}
+                                </Title>
+                                <Progress
+                                  type="circle"
+                                  percent={Math.round(item.confidence * 100)}
+                                  width={50}
+                                  strokeColor="#fa709a"
+                                />
+                              </div>
 
-                          <div style={{ marginBottom: 12 }}>
-                            {item.tags.map((tag) => (
-                              <Tag key={tag} color="pink">
-                                {tag}
-                              </Tag>
-                            ))}
-                          </div>
+                              <div style={{ marginBottom: 12 }}>
+                                {item.tags.map((tag) => (
+                                  <Tag key={tag} color="orange">
+                                    {tag}
+                                  </Tag>
+                                ))}
+                              </div>
 
-                          <div
-                            style={{
-                              background: '#fff0f6',
-                              padding: '8px 12px',
-                              borderRadius: 4,
-                              marginBottom: 12,
-                            }}
-                          >
-                            <InfoCircleOutlined style={{ color: '#f5576c', marginRight: 4 }} />
-                            <Text type="secondary" style={{ fontSize: 12 }}>
-                              {item.reason}
-                            </Text>
-                          </div>
+                              <div
+                                style={{
+                                  background: '#fff7e6',
+                                  padding: '8px 12px',
+                                  borderRadius: 4,
+                                  marginBottom: 12,
+                                }}
+                              >
+                                <InfoCircleOutlined style={{ color: '#fa709a', marginRight: 4 }} />
+                                <Text type="secondary" style={{ fontSize: 12 }}>
+                                  {item.reason}
+                                </Text>
+                              </div>
 
-                          <Space>
-                            <Button
-                              type="primary"
-                              icon={<LikeOutlined />}
-                              onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 5, itemType: 'food' })}
-                            >
-                              喜欢
-                            </Button>
-                            <Button
-                              icon={<DislikeOutlined />}
-                              onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 2, itemType: 'food' })}
-                            >
-                              不感兴趣
-                            </Button>
-                          </Space>
-                        </div>
-                      </Card>
-                    </Col>
-                  ))}
-                </Row>
-              )}
-            </Spin>
-          </TabPane>
-
-          <TabPane tab="酒店推荐" key="hotels">
-            <Spin spinning={loading}>
-              {items.length === 0 && !loading ? (
-                <Empty description="点击上方按钮获取个性化推荐" />
-              ) : (
-                <Row gutter={[16, 16]}>
-                  {items.map((item) => (
-                    <Col xs={24} sm={12} md={8} key={item.id}>
-                      <Card
-                        hoverable
-                        cover={
-                          <div
-                            style={{
-                              height: 150,
-                              background: `linear-gradient(135deg, #fa709a 0%, #fee140 100%)`,
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              color: 'white',
-                              fontSize: 24,
-                              fontWeight: 'bold',
-                            }}
-                          >
-                            {item.name}
-                          </div>
-                        }
-                      >
-                        <div style={{ marginTop: 12 }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
-                            <Title level={4} style={{ margin: 0 }}>
-                              {item.name}
-                            </Title>
-                            <Progress
-                              type="circle"
-                              percent={Math.round(item.confidence * 100)}
-                              width={50}
-                              strokeColor="#fa709a"
-                            />
-                          </div>
-
-                          <div style={{ marginBottom: 12 }}>
-                            {item.tags.map((tag) => (
-                              <Tag key={tag} color="orange">
-                                {tag}
-                              </Tag>
-                            ))}
-                          </div>
-
-                          <div
-                            style={{
-                              background: '#fff7e6',
-                              padding: '8px 12px',
-                              borderRadius: 4,
-                              marginBottom: 12,
-                            }}
-                          >
-                            <InfoCircleOutlined style={{ color: '#fa709a', marginRight: 4 }} />
-                            <Text type="secondary" style={{ fontSize: 12 }}>
-                              {item.reason}
-                            </Text>
-                          </div>
-
-                          <Space>
-                            <Button
-                              type="primary"
-                              icon={<HeartOutlined />}
-                              onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 5, itemType: 'hotel' })}
-                            >
-                              喜欢
-                            </Button>
-                            <Button
-                              icon={<DislikeOutlined />}
-                              onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 2, itemType: 'hotel' })}
-                            >
-                              不感兴趣
-                            </Button>
-                          </Space>
-                        </div>
-                      </Card>
-                    </Col>
-                  ))}
-                </Row>
-              )}
-            </Spin>
-          </TabPane>
-        </Tabs>
+                              <Space>
+                                <Button
+                                  type="primary"
+                                  icon={<HeartOutlined />}
+                                  onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 5, itemType: 'hotel' })}
+                                >
+                                  喜欢
+                                </Button>
+                                <Button
+                                  icon={<DislikeOutlined />}
+                                  onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 2, itemType: 'hotel' })}
+                                >
+                                  不感兴趣
+                                </Button>
+                              </Space>
+                            </div>
+                          </Card>
+                        </Col>
+                      ))}
+                    </Row>
+                  )}
+                </Spin>
+              ),
+            },
+          ]}
+        />
       </Card>
     </div>
   );

@@ -27,11 +27,10 @@ import {
   InfoCircleOutlined,
 } from '@ant-design/icons';
 import { useQuery } from '@tanstack/react-query';
-import axios from 'axios';
+import { request } from '../../services/api';
 import ReactECharts from 'echarts-for-react';
 
 const { Title, Text, Paragraph } = Typography;
-const { TabPane } = Tabs;
 
 // 类型定义
 interface PredictionData {
@@ -120,6 +119,50 @@ const TrendTag = ({ trend }: { trend: string }) => {
   return <Tag color="default">平稳</Tag>;
 };
 
+// API调用函数
+const getTrafficPrediction = async (params: {
+  city?: string;
+  days: number;
+}): Promise<PredictionResponse> => {
+  return request({
+    method: 'GET',
+    url: '/api/v1/government/predictions/traffic',
+    params,
+  });
+};
+
+const getRevenuePrediction = async (params: {
+  city?: string;
+  days: number;
+}): Promise<PredictionResponse> => {
+  return request({
+    method: 'GET',
+    url: '/api/v1/government/predictions/revenue',
+    params,
+  });
+};
+
+const getTrends = async (params: {
+  city?: string;
+}): Promise<TrendResponse> => {
+  return request({
+    method: 'GET',
+    url: '/api/v1/government/predictions/trends',
+    params,
+  });
+};
+
+const getAnomalies = async (params: {
+  city?: string;
+  threshold: number;
+}): Promise<AnomalyResponse> => {
+  return request({
+    method: 'GET',
+    url: '/api/v1/government/predictions/anomalies',
+    params,
+  });
+};
+
 export default function GovernmentPrediction() {
   const [city, setCity] = useState<string | undefined>();
   const [days, setDays] = useState(7);
@@ -133,10 +176,7 @@ export default function GovernmentPrediction() {
   } = useQuery({
     queryKey: ['predictions', 'traffic', city, days],
     queryFn: async () => {
-      const response = await axios.get<PredictionResponse>(`/api/v1/government/predictions/traffic`, {
-        params: { city, days },
-      });
-      return response.data;
+      return getTrafficPrediction({ city, days });
     },
     enabled: activeTab === 'traffic',
   });
@@ -149,10 +189,7 @@ export default function GovernmentPrediction() {
   } = useQuery({
     queryKey: ['predictions', 'revenue', city, days],
     queryFn: async () => {
-      const response = await axios.get<PredictionResponse>(`/api/v1/government/predictions/revenue`, {
-        params: { city, days },
-      });
-      return response.data;
+      return getRevenuePrediction({ city, days });
     },
     enabled: activeTab === 'revenue',
   });
@@ -161,10 +198,7 @@ export default function GovernmentPrediction() {
   const { data: trendsData, isLoading: trendsLoading, refetch: refetchTrends } = useQuery({
     queryKey: ['predictions', 'trends', city],
     queryFn: async () => {
-      const response = await axios.get<TrendResponse>(`/api/v1/government/predictions/trends`, {
-        params: { city },
-      });
-      return response.data;
+      return getTrends({ city });
     },
     enabled: activeTab === 'trends',
   });
@@ -173,10 +207,7 @@ export default function GovernmentPrediction() {
   const { data: anomaliesData, isLoading: anomaliesLoading, refetch: refetchAnomalies } = useQuery({
     queryKey: ['predictions', 'anomalies', city],
     queryFn: async () => {
-      const response = await axios.get<AnomalyResponse>(`/api/v1/government/predictions/anomalies`, {
-        params: { city, threshold: 2.0 },
-      });
-      return response.data;
+      return getAnomalies({ city, threshold: 2.0 });
     },
     enabled: activeTab === 'anomalies',
   });
@@ -429,171 +460,188 @@ export default function GovernmentPrediction() {
         </Card>
 
         {/* 内容标签页 */}
-        <Tabs activeKey={activeTab} onChange={setActiveTab}>
-          {/* 客流量预测 */}
-          <TabPane tab="客流量预测" key="traffic">
-            <Spin spinning={isLoading}>
-              {currentData && (
-                <>
-                  <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
-                    <Col span={6}>
-                      <Card>
-                        <Statistic
-                          title="预测区域"
-                          value={currentData.city}
-                          valueStyle={{ color: '#1890ff' }}
-                        />
-                      </Card>
-                    </Col>
-                    <Col span={6}>
-                      <Card>
-                        <Statistic
-                          title="预测天数"
-                          value={currentData.days}
-                          suffix="天"
-                          valueStyle={{ color: '#52c41a' }}
-                        />
-                      </Card>
-                    </Col>
-                    <Col span={6}>
-                      <Card>
-                        <Statistic
-                          title="预测总量"
-                          value={Math.round(currentData.total)}
-                          valueStyle={{ color: '#722ed1' }}
-                        />
-                      </Card>
-                    </Col>
-                    <Col span={6}>
-                      <Card>
-                        <Statistic
-                          title="日均客流"
-                          value={Math.round(currentData.average)}
-                          valueStyle={{ color: '#fa8c16' }}
-                        />
-                      </Card>
-                    </Col>
-                  </Row>
+        <Tabs
+          activeKey={activeTab}
+          onChange={setActiveTab}
+          items={[
+            // 客流量预测
+            {
+              key: 'traffic',
+              label: '客流量预测',
+              children: (
+                <Spin spinning={isLoading}>
+                  {currentData && (
+                    <>
+                      <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
+                        <Col span={6}>
+                          <Card>
+                            <Statistic
+                              title="预测区域"
+                              value={currentData.city}
+                              valueStyle={{ color: '#1890ff' }}
+                            />
+                          </Card>
+                        </Col>
+                        <Col span={6}>
+                          <Card>
+                            <Statistic
+                              title="预测天数"
+                              value={currentData.days}
+                              suffix="天"
+                              valueStyle={{ color: '#52c41a' }}
+                            />
+                          </Card>
+                        </Col>
+                        <Col span={6}>
+                          <Card>
+                            <Statistic
+                              title="预测总量"
+                              value={Math.round(currentData.total)}
+                              valueStyle={{ color: '#722ed1' }}
+                            />
+                          </Card>
+                        </Col>
+                        <Col span={6}>
+                          <Card>
+                            <Statistic
+                              title="日均客流"
+                              value={Math.round(currentData.average)}
+                              valueStyle={{ color: '#fa8c16' }}
+                            />
+                          </Card>
+                        </Col>
+                      </Row>
 
-                  <Card title="趋势分析" style={{ marginBottom: 16 }}>
-                    <Space size="large">
-                      <div>
-                        <Text type="secondary">趋势方向：</Text>
-                        <TrendIcon trend={currentData.trend} />
-                        <TrendTag trend={currentData.trend} />
-                      </div>
-                    </Space>
-                  </Card>
-
-                  <Card title="预测图表">
-                    <ReactECharts option={trafficChartOption} style={{ height: 400 }} />
-                  </Card>
-                </>
-              )}
-            </Spin>
-          </TabPane>
-
-          {/* 收入预测 */}
-          <TabPane tab="收入预测" key="revenue">
-            <Spin spinning={isLoading}>
-              {currentData && (
-                <>
-                  <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
-                    <Col span={8}>
-                      <Card>
-                        <Statistic
-                          title="预测区域"
-                          value={currentData.city}
-                          valueStyle={{ color: '#1890ff' }}
-                        />
+                      <Card title="趋势分析" style={{ marginBottom: 16 }}>
+                        <Space size="large">
+                          <div>
+                            <Text type="secondary">趋势方向：</Text>
+                            <TrendIcon trend={currentData.trend} />
+                            <TrendTag trend={currentData.trend} />
+                          </div>
+                        </Space>
                       </Card>
-                    </Col>
-                    <Col span={8}>
-                      <Card>
-                        <Statistic
-                          title="预测总收入"
-                          value={Math.round(currentData.total)}
-                          prefix="¥"
-                          valueStyle={{ color: '#52c41a' }}
-                        />
-                      </Card>
-                    </Col>
-                    <Col span={8}>
-                      <Card>
-                        <Statistic
-                          title="日均收入"
-                          value={Math.round(currentData.average)}
-                          prefix="¥"
-                          valueStyle={{ color: '#fa8c16' }}
-                        />
-                      </Card>
-                    </Col>
-                  </Row>
 
+                      <Card title="预测图表">
+                        <ReactECharts option={trafficChartOption} style={{ height: 400 }} />
+                      </Card>
+                    </>
+                  )}
+                </Spin>
+              ),
+            },
+            // 收入预测
+            {
+              key: 'revenue',
+              label: '收入预测',
+              children: (
+                <Spin spinning={isLoading}>
+                  {currentData && (
+                    <>
+                      <Row gutter={[16, 16]} style={{ marginBottom: 24 }}>
+                        <Col span={8}>
+                          <Card>
+                            <Statistic
+                              title="预测区域"
+                              value={currentData.city}
+                              valueStyle={{ color: '#1890ff' }}
+                            />
+                          </Card>
+                        </Col>
+                        <Col span={8}>
+                          <Card>
+                            <Statistic
+                              title="预测总收入"
+                              value={Math.round(currentData.total)}
+                              prefix="¥"
+                              valueStyle={{ color: '#52c41a' }}
+                            />
+                          </Card>
+                        </Col>
+                        <Col span={8}>
+                          <Card>
+                            <Statistic
+                              title="日均收入"
+                              value={Math.round(currentData.average)}
+                              prefix="¥"
+                              valueStyle={{ color: '#fa8c16' }}
+                            />
+                          </Card>
+                        </Col>
+                      </Row>
+
+                      <Alert
+                        message="收入预测说明"
+                        description="收入预测基于客流量预测和人均消费模型计算，考虑季节性和周末效应。"
+                        type="info"
+                        showIcon
+                        style={{ marginBottom: 16 }}
+                      />
+
+                      <Card title="收入预测趋势">
+                        <ReactECharts option={trafficChartOption} style={{ height: 400 }} />
+                      </Card>
+                    </>
+                  )}
+                </Spin>
+              ),
+            },
+            // 趋势分析
+            {
+              key: 'trends',
+              label: '趋势分析',
+              children: (
+                <Spin spinning={isLoading}>
                   <Alert
-                    message="收入预测说明"
-                    description="收入预测基于客流量预测和人均消费模型计算，考虑季节性和周末效应。"
+                    message="趋势分析说明"
+                    description="基于最近30天的历史数据，分析各城市客流量和收入的趋势方向和增长率。"
                     type="info"
                     showIcon
                     style={{ marginBottom: 16 }}
                   />
 
-                  <Card title="收入预测趋势">
-                    <ReactECharts option={trafficChartOption} style={{ height: 400 }} />
+                  <Card>
+                    <Table
+                      columns={trendColumns}
+                      dataSource={trendDataSource}
+                      pagination={false}
+                      size="middle"
+                    />
                   </Card>
-                </>
-              )}
-            </Spin>
-          </TabPane>
-
-          {/* 趋势分析 */}
-          <TabPane tab="趋势分析" key="trends">
-            <Spin spinning={isLoading}>
-              <Alert
-                message="趋势分析说明"
-                description="基于最近30天的历史数据，分析各城市客流量和收入的趋势方向和增长率。"
-                type="info"
-                showIcon
-                style={{ marginBottom: 16 }}
-              />
-
-              <Card>
-                <Table
-                  columns={trendColumns}
-                  dataSource={trendDataSource}
-                  pagination={false}
-                  size="middle"
-                />
-              </Card>
-            </Spin>
-          </TabPane>
-
-          {/* 异常检测 */}
-          <TabPane tab="异常检测" key="anomalies">
-            <Spin spinning={isLoading}>
-              <Alert
-                message="异常检测说明"
-                description="使用Z-score方法检测客流异常值，阈值设为2.0（即偏离期望值2个标准差以上）。"
-                type="warning"
-                showIcon
-                style={{ marginBottom: 16 }}
-              />
-
-              <Card>
-                {anomalyDataSource.length === 0 ? (
-                  <Alert message="未检测到异常值" type="success" showIcon />
-                ) : (
-                  <Table
-                    columns={anomalyColumns}
-                    dataSource={anomalyDataSource}
-                    pagination={{ pageSize: 10 }}
-                    size="middle"
+                </Spin>
+              ),
+            },
+            // 异常检测
+            {
+              key: 'anomalies',
+              label: '异常检测',
+              children: (
+                <Spin spinning={isLoading}>
+                  <Alert
+                    message="异常检测说明"
+                    description="使用Z-score方法检测客流异常值，阈值设为2.0（即偏离期望值2个标准差以上）。"
+                    type="warning"
+                    showIcon
+                    style={{ marginBottom: 16 }}
                   />
-                )}
-              </Card>
-            </Spin>
-          </TabPane>
-        </Tabs>
+
+                  <Card>
+                    {anomalyDataSource.length === 0 ? (
+                      <Alert message="未检测到异常值" type="success" showIcon />
+                    ) : (
+                      <Table
+                        columns={anomalyColumns}
+                        dataSource={anomalyDataSource}
+                        pagination={{ pageSize: 10 }}
+                        size="middle"
+                      />
+                    )}
+                  </Card>
+                </Spin>
+              ),
+            },
+          ]}
+        />
       </Card>
     </div>
   );

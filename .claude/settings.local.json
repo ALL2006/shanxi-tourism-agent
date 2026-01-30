@@ -20,7 +20,8 @@
       "Bash(cmd /c \"cd /d d:\\\\Shanxi_Tourism_Agent_DataEngine && start_tourist_app.bat\")",
       "Bash(cmd:*)",
       "Bash(git show:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ]
   }
 }

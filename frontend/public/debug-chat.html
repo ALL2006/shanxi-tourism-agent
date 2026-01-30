@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>调试真实聊天API</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #1890ff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #40a9ff;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        .status-mock {
+            background: #fff7e6;
+            border: 1px solid #ffd591;
+        }
+        .status-real {
+            background: #f6ffed;
+            border: 1px solid #b7eb8f;
+        }
+        .result {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        h1 {
+            margin: 0;
+            font-size: 20px;
+        }
+        .data-source-toggle {
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <h1>🧪 真实聊天API调试工具</h1>
+            <div class="data-source-toggle">
+                <button onclick="setDataSource('mock')" id="btn-mock">切换到Mock</button>
+                <button onclick="setDataSource('real')" id="btn-real">切换到Real</button>
+            </div>
+        </div>
+        <div id="status" class="status status-mock">
+            当前数据源: <strong>mock</strong>
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="messageInput" placeholder="输入您的问题..." value="请介绍一下山西的平遥古城">
+            <button onclick="testChat()">🚀 发送</button>
+        </div>
+
+        <div id="result" class="result">等待测试...</div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+
+        // 检查并同步localStorage
+        function checkDataSource() {
+            const source = localStorage.getItem('dataSource') || 'mock';
+            updateStatus(source);
+        }
+
+        // 更新状态显示
+        function updateStatus(source) {
+            const statusEl = document.getElementById('status');
+            const btnMock = document.getElementById('btn-mock');
+            const btnReal = document.getElementById('btn-real');
+
+            if (source === 'real') {
+                statusEl.className = 'status status-real';
+                statusEl.innerHTML = '当前数据源: <strong style="color: #52c41a;">✅ real (真实LLM)</strong>';
+                btnReal.style.background = '#52c41a';
+                btnMock.style.background = '#1890ff';
+            } else {
+                statusEl.className = 'status status-mock';
+                statusEl.innerHTML = '当前数据源: <strong style="color: #faad14;">mock (模拟数据)</strong>';
+                btnMock.style.background = '#faad14';
+                btnReal.style.background = '#1890ff';
+            }
+        }
+
+        // 设置数据源
+        function setDataSource(source) {
+            localStorage.setItem('dataSource', source);
+            updateStatus(source);
+            log('数据源已切换到: ' + source);
+            log('请点击"发送"按钮测试API');
+        }
+
+        // 测试聊天API
+        async function testChat() {
+            const message = document.getElementById('messageInput').value;
+            const resultEl = document.getElementById('result');
+            const currentSource = localStorage.getItem('dataSource') || 'mock';
+
+            log('========== 开始测试 ==========');
+            log('请求URL: ' + API_BASE + '/api/v1/tourist/chat');
+            log('请求数据源: ' + currentSource);
+            log('消息内容: ' + message);
+            log('等待响应...\n');
+
+            const startTime = Date.now();
+
+            try {
+                const response = await fetch(API_BASE + '/api/v1/tourist/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        role: 'tourist',
+                        session_id: 'debug_test_' + Date.now()
+                    })
+                });
+
+                const elapsed = Date.now() - startTime;
+                const data = await response.json();
+
+                log('✅ 响应成功! 耗时: ' + (elapsed/1000).toFixed(2) + '秒\n');
+                log('========== 响应数据 ==========');
+                log(JSON.stringify(data, null, 2));
+
+                // 验证数据源
+                log('\n========== 验证结果 ==========');
+                if (data.meta && data.meta.data_source) {
+                    const actualSource = data.meta.data_source;
+                    const isReal = actualSource === 'real';
+                    log('预期数据源: real');
+                    log('实际数据源: ' + actualSource);
+                    log('验证结果: ' + (isReal ? '✅✅✅ 确认使用真实LLM!' : '❌ 使用了Mock数据!'));
+                }
+
+                // 显示回复内容
+                if (data.data && data.data.reply) {
+                    log('\n========== 回复内容 ==========');
+                    log('回复长度: ' + data.data.reply.length + ' 字符');
+                    log('前150字预览:\n' + data.data.reply.substring(0, 150) + '...');
+
+                    // 显示建议问题
+                    if (data.data.suggestions && data.data.suggestions.length > 0) {
+                        log('\n建议问题: ' + data.data.suggestions.join(', '));
+                    }
+                }
+
+            } catch (error) {
+                log('❌ 请求失败: ' + error.message);
+            }
+        }
+
+        // 日志输出
+        function log(message) {
+            const resultEl = document.getElementById('result');
+            resultEl.textContent += message + '\n';
+            resultEl.scrollTop = resultEl.scrollHeight;
+        }
+
+        // 页面加载时检查数据源
+        window.addEventListener('load', () => {
+            checkDataSource();
+            log('调试工具已就绪');
+            log('请先切换数据源到"real"，然后点击"发送"按钮测试');
+            log('=========================================\n');
+        });
+    </script>
+</body>
+</html>
