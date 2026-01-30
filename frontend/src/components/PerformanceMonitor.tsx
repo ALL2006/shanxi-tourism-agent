@@ -8,7 +8,7 @@ import { Card, Statistic, Row, Col, Tag, Switch, Button, Space, Collapse } from 
 import {
   ApiOutlined,
   ClockCircleOutlined,
-  MemoryOutlined,
+  DatabaseOutlined,
   DashboardOutlined,
 } from '@ant-design/icons';
 import { usePerformanceMonitor, getPageLoadMetrics, getResourceMetrics } from '../hooks/usePerformanceMonitor';
@@ -179,7 +179,7 @@ export function PerformanceMonitorPanel({
                         value={metrics.memoryUsage}
                         suffix="MB"
                         valueStyle={{ fontSize: '14px' }}
-                        prefix={<MemoryOutlined />}
+                        prefix={<DatabaseOutlined />}
                       />
                       {memoryStatus && (
                         <Tag color={memoryStatus.color} style={{ marginLeft: 8 }}>

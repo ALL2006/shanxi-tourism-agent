@@ -7,7 +7,7 @@ import {
   MessageOutlined,
   AppstoreOutlined,
   CalendarOutlined,
-  HotelOutlined,
+  HomeOutlined,
   ThunderboltOutlined,
 } from '@ant-design/icons';
 import TouristChat from './TouristChat';
@@ -54,7 +54,7 @@ export default function TouristPage() {
       key: 'hotels',
       label: (
         <span>
-          <HotelOutlined />
+          <HomeOutlined />
           酒店预订
         </span>
       ),

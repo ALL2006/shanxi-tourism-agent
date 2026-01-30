@@ -9,6 +9,9 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     """应用配置类"""
 
+    # HuggingFace配置
+    HF_ENDPOINT: str = "https://hf-mirror.com"  # 国内镜像站点
+
     # 数据源配置
     DATA_SOURCE: Literal["mock", "real"] = "mock"
 

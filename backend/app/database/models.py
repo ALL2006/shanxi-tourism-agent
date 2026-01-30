@@ -20,7 +20,7 @@ class Session(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
     expires_at = Column(DateTime(timezone=True), nullable=True)  # 会话过期时间
-    metadata = Column(JSON, nullable=True)  # 会话元数据
+    session_metadata = Column(JSON, nullable=True)  # 会话元数据
 
     def __repr__(self):
         return f"<Session(id={self.id}, user_type={self.user_type})>"
@@ -35,7 +35,7 @@ class Message(Base):
     role = Column(String, nullable=False)  # user, assistant, system
     content = Column(Text, nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
-    metadata = Column(JSON, nullable=True)  # 消息元数据（tokens, model等）
+    message_metadata = Column(JSON, nullable=True)  # 消息元数据（tokens, model等）
 
     # 索引
     __table_args__ = (
@@ -76,7 +76,7 @@ class KnowledgeDocument(Base):
     category = Column(String, nullable=True, index=True)  # 景点、美食、文化等
     tags = Column(JSON, nullable=True)  # 标签列表
     source = Column(String, nullable=True)  # 数据来源
-    metadata = Column(JSON, nullable=True)  # 额外元数据
+    document_metadata = Column(JSON, nullable=True)  # 额外元数据
     vector_db_id = Column(String, nullable=True)  # 向量数据库中的ID
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)

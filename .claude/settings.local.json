@@ -18,7 +18,9 @@
       "Bash(set PYTHONPATH=\"d:\\\\Shanxi_Tourism_Agent_DataEngine:*)",
       "Bash(start_tourist_app.bat:*)",
       "Bash(cmd /c \"cd /d d:\\\\Shanxi_Tourism_Agent_DataEngine && start_tourist_app.bat\")",
-      "Bash(cmd:*)"
+      "Bash(cmd:*)",
+      "Bash(git show:*)",
+      "Bash(git add:*)"
     ]
   }
 }

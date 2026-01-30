@@ -20,8 +20,8 @@ import {
 } from 'antd';
 import {
   LineChartOutlined,
-  TrendingUpOutlined,
-  TrendingDownOutlined,
+  RiseOutlined,
+  FallOutlined,
   MinusOutlined,
   ReloadOutlined,
   InfoCircleOutlined,
@@ -108,8 +108,8 @@ const CITY_OPTIONS = [
 
 // 趋势图标
 const TrendIcon = ({ trend }: { trend: string }) => {
-  if (trend === 'up') return <TrendingUpOutlined style={{ color: '#52c41a', fontSize: 20 }} />;
-  if (trend === 'down') return <TrendingDownOutlined style={{ color: '#ff4d4f', fontSize: 20 }} />;
+  if (trend === 'up') return <RiseOutlined style={{ color: '#52c41a', fontSize: 20 }} />;
+  if (trend === 'down') return <FallOutlined style={{ color: '#ff4d4f', fontSize: 20 }} />;
   return <MinusOutlined style={{ color: '#8c8c8c', fontSize: 20 }} />;
 };
 

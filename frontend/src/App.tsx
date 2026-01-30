@@ -1,7 +1,7 @@
 /**
  * 山西文旅智能体 - 主应用组件
  */
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { ConfigProvider, theme, Layout, Menu, Button, Space, Badge } from 'antd';
 import {
   UserOutlined,

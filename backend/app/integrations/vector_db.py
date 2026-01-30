@@ -7,6 +7,15 @@ import logging
 from typing import List, Dict, Optional, Any
 from pathlib import Path
 
+# ========== HuggingFace 连接配置 ==========
+# 方案1: 使用国内镜像站点（推荐）
+os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
+
+# 方案2: 禁用SSL验证（如果镜像方案仍然失败）
+# 取消下面注释可禁用SSL验证（不推荐用于生产环境）
+# import ssl
+# ssl._create_default_https_context = ssl._create_unverified_context
+
 import chromadb
 from chromadb.config import Settings
 from sentence_transformers import SentenceTransformer

@@ -53,9 +53,13 @@ export const useAppStore = create<AppState>()(
       setSessionId: (sessionId) => set({ sessionId }),
       clearSession: () => set({ sessionId: null }),
       initSession: () => {
-        const { sessionId } = get();
-        if (!sessionId) {
-          set({ sessionId: `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}` });
+        try {
+          const { sessionId } = get();
+          if (!sessionId) {
+            set({ sessionId: `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}` });
+          }
+        } catch (e) {
+          console.error('Session init error:', e);
         }
       },
     }),
@@ -65,6 +69,30 @@ export const useAppStore = create<AppState>()(
         sessionId: state.sessionId,
         currentRole: state.currentRole,
       }), // 只持久化部分字段
+      storage: typeof window !== 'undefined' ? {
+        getItem: (name) => {
+          try {
+            const str = localStorage.getItem(name);
+            return str ? JSON.parse(str) : null;
+          } catch {
+            return null;
+          }
+        },
+        setItem: (name, value) => {
+          try {
+            localStorage.setItem(name, JSON.stringify(value));
+          } catch (e) {
+            console.error('LocalStorage setItem error:', e);
+          }
+        },
+        removeItem: (name) => {
+          try {
+            localStorage.removeItem(name);
+          } catch (e) {
+            console.error('LocalStorage removeItem error:', e);
+          }
+        },
+      } : undefined,
     }
   )
 );
