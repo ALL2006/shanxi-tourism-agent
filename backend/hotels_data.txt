@@ -1,0 +1,116 @@
+Generated 70 hotels for 11 cities in Shanxi
+
+Sample data:
+[
+  {
+    "id": "太原迎泽6530",
+    "name": "太原湖滨国际大酒店",
+    "city": "太原",
+    "district": "迎泽区",
+    "address": "太原市迎泽区",
+    "star_rating": 5,
+    "hotel_type": "高档型",
+    "description": "位于迎泽区的高档型，交通便利，设施齐全，服务周到，是您商务出行和旅游的理想选择。",
+    "price_per_night": 580,
+    "price_range": "400-600",
+    "amenities": [
+      "免费WiFi",
+      "停车场",
+      "餐厅",
+      "24小时热水",
+      "空调",
+      "电视"
+    ],
+    "room_types": [
+      {
+        "type": "标准间",
+        "price": 580,
+        "area": "25-30平米"
+      },
+      {
+        "type": "大床房",
+        "price": 696,
+        "area": "30-35平米"
+      },
+      {
+        "type": "豪华套房",
+        "price": 1044,
+        "area": "45-55平米"
+      }
+    ],
+    "check_in_time": "14:00",
+    "check_out_time": "12:00",
+    "rating": 4.2,
+    "review_count": 280,
+    "image_url": "/images/hotels/太原迎泽6530.jpg",
+    "phone": "0350-6366530",
+    "tags": [
+      "交通便利",
+      "性价比高",
+      "服务周到",
+      "环境优美"
+    ]
+  },
+  {
+    "id": "太原杏花2781",
+    "name": "太原并州饭店",
+    "city": "太原",
+    "district": "杏花岭区",
+    "address": "太原市杏花岭区",
+    "star_rating": 4,
+    "hotel_type": "高档型",
+    "description": "位于杏花岭区的高档型，交通便利，设施齐全，服务周到，是您商务出行和旅游的理想选择。",
+    "price_per_night": 420,
+    "price_range": "400-600",
+    "amenities": [
+      "免费WiFi",
+      "停车场",
+      "餐厅",
+      "24小时热水",
+      "空调",
+      "电视"
+    ],
+    "room_types": [
+      {
+        "type": "标准间",
+        "price": 420,
+        "area": "25-30平米"
+      },
+      {
+        "type": "大床房",
+        "price": 504,
+        "area": "30-35平米"
+      },
+      {
+        "type": "豪华套房",
+        "price": 756,
+        "area": "45-55平米"
+      }
+    ],
+    "check_in_time": "14:00",
+    "check_out_time": "12:00",
+    "rating": 4.2,
+    "review_count": 281,
+    "image_url": "/images/hotels/太原杏花2781.jpg",
+    "phone": "0350-3332781",
+    "tags": [
+      "交通便利",
+      "性价比高",
+      "服务周到",
+      "环境优美"
+    ]
+  }
+]
+
+Hotels per city:
+  临汾: 6 hotels
+  吕梁: 6 hotels
+  大同: 6 hotels
+  太原: 8 hotels
+  忻州: 7 hotels
+  晋中: 8 hotels
+  晋城: 6 hotels
+  朔州: 5 hotels
+  运城: 7 hotels
+  长治: 6 hotels
+  阳泉: 5 hotels
