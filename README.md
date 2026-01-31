@@ -400,6 +400,22 @@ cd backend
 pytest
 ```
 
+**测试文件结构**：
+```
+backend/tests/
+├── conftest.py                          # pytest配置和fixtures
+├── test_main.py                         # 主应用测试
+├── test_tourist_api.py                  # 游客端API测试
+├── test_enterprise_api.py               # 企业端API测试
+├── test_government_api.py               # 政府端API测试
+├── test_llm_client.py                   # LLM客户端测试
+├── test_api_integration.py              # API集成测试
+├── test_mock_service_comprehensive.py   # Mock服务综合测试
+├── test_qweather.py                     # 和风天气API测试
+├── test_session_async.py                # 异步会话API测试
+└── test_session_integration.py          # 会话集成测试
+```
+
 **前端测试**：
 ```bash
 cd frontend
@@ -464,7 +480,7 @@ npm run test
 
 ---
 
-**最后更新**：2026-01-26
+**最后更新**：2026-01-31
 **当前版本**：v3.0
 **项目状态**：✅ 已完成（100%）
 **国赛就绪度**：✅ 可直接用于国赛展示
