@@ -64,15 +64,15 @@ class RealtimeService:
             if predictions and len(predictions) > 0:
                 predicted_visitors = predictions[0].get("predicted", 0)
 
-        # 生成实时数据
+        # 生成实时数据 (使用驼峰命名以匹配前端)
         data = {
             "timestamp": datetime.now().isoformat(),
-            "total_visitors": int(predicted_visitors * (0.9 + (datetime.now().second % 10) / 100)),
-            "predicted_visitors": int(predicted_visitors),
+            "totalVisitors": int(predicted_visitors * (0.9 + (datetime.now().second % 10) / 100)),
+            "predictedVisitors": int(predicted_visitors),
             "revenue": int(predicted_visitors * 150),  # 假设每人消费150元
             "alerts": await self._get_active_alerts(),
-            "heatmap_data": await self._get_heatmap_snapshot(),
-            "city_data": await self._get_city_data_snapshot(),
+            "heatmapData": await self._get_heatmap_snapshot(),
+            "cityData": await self._get_city_data_snapshot(),
         }
 
         return data
@@ -97,7 +97,7 @@ class RealtimeService:
                 "category": "客流",
                 "title": "早高峰客流预警",
                 "message": "预计未来1小时客流将大幅增加，请做好接待准备",
-                "affected_cities": ["太原", "大同"],
+                "affectedCities": ["太原", "大同"],
             })
 
         if 12 <= current_hour <= 14:
@@ -107,7 +107,7 @@ class RealtimeService:
                 "category": "景区",
                 "title": "景区容量预警",
                 "message": "部分热门景区接近最大承载量，建议引导游客分流",
-                "affected_cities": ["平遥", "五台山"],
+                "affectedCities": ["平遥", "五台山"],
             })
 
         if current_hour >= 18:
@@ -117,7 +117,7 @@ class RealtimeService:
                 "category": "天气",
                 "title": "夜间天气提醒",
                 "message": "夜间气温下降，请注意防寒保暖",
-                "affected_cities": ["全省"],
+                "affectedCities": ["全省"],
             })
 
         return alerts

@@ -1,21 +1,28 @@
 /**
- * WebSocket连接管理Hook
+ * WebSocket 连接管理 Hook
+ *
+ * 功能：
+ * - 自动重连（指数退避）
+ * - 心跳检测
+ * - 回调函数管理（解决闭包问题）
+ * - 环境变量动态配置 URL
  */
-import { useEffect, useRef, useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { WebSocketStatus, DashboardRealtimeData } from '../types/3d';
+import { WS_ENDPOINTS, WS_CONFIG } from '../services/websocket';
 
 export interface UseWebSocketOptions {
-  /** WebSocket服务器地址 */
+  /** WebSocket URL，默认使用环境变量配置 */
   url?: string;
-  /** 自动连接 */
+  /** 是否自动连接 */
   autoConnect?: boolean;
-  /** 重连间隔（毫秒） */
+  /** 手动重连间隔（毫秒） */
   reconnectInterval?: number;
   /** 心跳间隔（毫秒） */
   heartbeatInterval?: number;
   /** 消息回调 */
   onMessage?: (data: DashboardRealtimeData) => void;
-  /** 连接状态变化回调 */
+  /** 状态变化回调 */
   onStatusChange?: (status: WebSocketStatus) => void;
   /** 错误回调 */
   onError?: (error: Error) => void;
@@ -32,84 +39,124 @@ export interface UseWebSocketReturn {
   connect: () => void;
   /** 手动断开 */
   disconnect: () => void;
-  /** 发送消息 */
+  /** 发送数据 */
   send: (data: unknown) => void;
+  /** 重连次数 */
+  reconnectCount: number;
 }
 
 /**
- * WebSocket管理Hook
+ * WebSocket 连接管理 Hook
  */
 export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketReturn {
   const {
-    url = 'ws://localhost:8000/api/v1/ws/dashboard',
+    url = WS_ENDPOINTS.DASHBOARD,
     autoConnect = true,
-    reconnectInterval = 3000,
-    heartbeatInterval = 30000,
+    reconnectInterval = WS_CONFIG.RECONNECT_INTERVAL,
+    heartbeatInterval = WS_CONFIG.HEARTBEAT_INTERVAL,
     onMessage,
     onStatusChange,
     onError,
   } = options;
 
-  const [status, setStatus] = useState<WebSocketStatus>('connecting');
+  // 状态管理
+  const [status, setStatus] = useState<WebSocketStatus>('disconnected');
   const [lastData, setLastData] = useState<DashboardRealtimeData | null>(null);
+  const [reconnectCount, setReconnectCount] = useState(0);
+
+  // 使用 ref 存储回调，避免闭包问题
+  const callbacksRef = useRef({
+    onMessage,
+    onStatusChange,
+    onError,
+  });
+
+  // 同步最新回调到 ref
+  useEffect(() => {
+    callbacksRef.current = { onMessage, onStatusChange, onError };
+  }, [onMessage, onStatusChange, onError]);
+
+  // WebSocket 实例和定时器引用
   const wsRef = useRef<WebSocket | null>(null);
-  const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const heartbeatTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const heartbeatTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // 更新连接状态
-  const updateStatus = useCallback((newStatus: WebSocketStatus) => {
-    setStatus(newStatus);
-    onStatusChange?.(newStatus);
-  }, [onStatusChange]);
-
-  // 清理定时器
+  // 清理所有定时器
   const clearTimers = useCallback(() => {
-    if (reconnectTimerRef.current) {
-      clearTimeout(reconnectTimerRef.current);
-      reconnectTimerRef.current = null;
+    if (reconnectTimeoutRef.current) {
+      clearTimeout(reconnectTimeoutRef.current);
+      reconnectTimeoutRef.current = null;
     }
-    if (heartbeatTimerRef.current) {
-      clearInterval(heartbeatTimerRef.current);
-      heartbeatTimerRef.current = null;
+    if (heartbeatTimeoutRef.current) {
+      clearTimeout(heartbeatTimeoutRef.current);
+      heartbeatTimeoutRef.current = null;
     }
   }, []);
 
-  // 连接WebSocket
+  // 启动心跳检测
+  const startHeartbeat = useCallback(() => {
+    clearTimers();
+    heartbeatTimeoutRef.current = setTimeout(() => {
+      if (wsRef.current?.readyState === WebSocket.OPEN) {
+        console.log('[WebSocket] 发送心跳');
+        wsRef.current.send(JSON.stringify({ type: 'ping' }));
+        // 递归调用，持续心跳
+        startHeartbeat();
+      }
+    }, heartbeatInterval);
+  }, [heartbeatInterval, clearTimers]);
+
+  // 计算重连延迟（指数退避）
+  const getReconnectDelay = useCallback((attempt: number): number => {
+    return Math.min(
+      reconnectInterval * Math.pow(2, attempt),
+      WS_CONFIG.MAX_RECONNECT_INTERVAL
+    );
+  }, [reconnectInterval]);
+
+  // 手动连接
   const connect = useCallback(() => {
-    if (wsRef.current?.readyState === WebSocket.OPEN) {
+    // 如果已经连接或在连接中，不重复连接
+    if (wsRef.current?.readyState === WebSocket.OPEN ||
+        wsRef.current?.readyState === WebSocket.CONNECTING) {
+      console.log('[WebSocket] 已存在连接，跳过');
       return;
     }
 
     clearTimers();
-    updateStatus('connecting');
+    setStatus('connecting');
+    callbacksRef.current.onStatusChange?.('connecting');
+
+    console.log('[WebSocket] 尝试连接:', url);
 
     try {
       const ws = new WebSocket(url);
       wsRef.current = ws;
 
       ws.onopen = () => {
-        updateStatus('connected');
-        clearTimers();
-
-        // 启动心跳
-        heartbeatTimerRef.current = setInterval(() => {
-          if (ws.readyState === WebSocket.OPEN) {
-            ws.send(JSON.stringify({ type: 'ping' }));
-          }
-        }, heartbeatInterval);
+        console.log('[WebSocket] 连接成功');
+        setStatus('connected');
+        setReconnectCount(0);
+        callbacksRef.current.onStatusChange?.('connected');
+        startHeartbeat();
       };
 
       ws.onmessage = (event) => {
         try {
           const message = JSON.parse(event.data);
 
-          // 处理不同类型的消息
+          // 处理欢迎消息
+          if (message.type === 'connected') {
+            console.log('[WebSocket] 收到欢迎消息:', message);
+            return;
+          }
+
+          // 处理仪表板数据更新
           if (message.type === 'dashboard_update') {
             const data = message.data as DashboardRealtimeData;
+            console.log('[WebSocket] 收到仪表板数据:', data);
             setLastData(data);
-            onMessage?.(data);
-          } else if (message.type === 'connected') {
-            console.log('[WebSocket] 连接确认:', message);
+            callbacksRef.current.onMessage?.(data);
           }
         } catch (error) {
           console.error('[WebSocket] 消息解析错误:', error);
@@ -118,43 +165,61 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
 
       ws.onerror = (event) => {
         console.error('[WebSocket] 连接错误:', event);
-        updateStatus('error');
-        onError?.(new Error('WebSocket连接错误'));
+        setStatus('error');
+        callbacksRef.current.onError?.(new Error('WebSocket连接错误'));
       };
 
       ws.onclose = (event) => {
-        updateStatus('disconnected');
-        clearTimers();
+        console.log('[WebSocket] 连接关闭:', {
+          code: event.code,
+          reason: event.reason,
+          wasClean: event.wasClean,
+        });
 
-        // 自动重连
-        if (autoConnect && !event.wasClean) {
-          reconnectTimerRef.current = setTimeout(() => {
+        // 非主动关闭时自动重连
+        if (event.code !== 1000) {
+          setStatus('disconnected');
+          callbacksRef.current.onStatusChange?.('disconnected');
+
+          const delay = getReconnectDelay(reconnectCount);
+          console.log(`[WebSocket] 将在 ${delay}ms 后重连 (第 ${reconnectCount + 1} 次)`);
+
+          setReconnectCount(prev => prev + 1);
+          reconnectTimeoutRef.current = setTimeout(() => {
             connect();
-          }, reconnectInterval);
+          }, delay);
+        } else {
+          setStatus('disconnected');
+          callbacksRef.current.onStatusChange?.('disconnected');
         }
-      };
-    } catch (error) {
-      updateStatus('error');
-      onError?.(error as Error);
-    }
-  }, [url, autoConnect, reconnectInterval, heartbeatInterval, updateStatus, onMessage, onError, clearTimers]);
 
-  // 断开连接
+        wsRef.current = null;
+      };
+
+    } catch (error) {
+      console.error('[WebSocket] 创建连接失败:', error);
+      setStatus('error');
+      callbacksRef.current.onError?.(error as Error);
+    }
+  }, [url, clearTimers, startHeartbeat, getReconnectDelay, reconnectCount]);
+
+  // 手动断开
   const disconnect = useCallback(() => {
     clearTimers();
     if (wsRef.current) {
-      wsRef.current.close();
+      console.log('[WebSocket] 主动断开连接');
+      wsRef.current.close(1000, '用户主动关闭');
       wsRef.current = null;
     }
-    updateStatus('disconnected');
-  }, [clearTimers, updateStatus]);
+    setReconnectCount(0);
+  }, [clearTimers]);
 
-  // 发送消息
+  // 发送数据
   const send = useCallback((data: unknown) => {
     if (wsRef.current?.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify(data));
     } else {
-      console.warn('[WebSocket] 未连接，无法发送消息');
+      console.warn('[WebSocket] 无法发送消息，连接未建立');
     }
   }, []);
 
@@ -167,7 +232,7 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
     return () => {
       disconnect();
     };
-  }, [autoConnect]); // 仅在autoConnect变化时重新连接
+  }, [autoConnect]); // 只依赖 autoConnect，避免无限重连
 
   return {
     status,
@@ -176,5 +241,6 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
     connect,
     disconnect,
     send,
+    reconnectCount,
   };
 }

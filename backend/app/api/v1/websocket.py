@@ -95,10 +95,11 @@ async def dashboard_websocket(websocket: WebSocket):
 
     try:
         # 发送欢迎消息
+        from datetime import datetime
         await manager.send_personal({
             "type": "connected",
             "message": "WebSocket连接已建立",
-            "timestamp": websocket.state.get("timestamp", ""),
+            "timestamp": datetime.now().isoformat(),
             "config": {
                 "update_interval": settings.WEBSOCKET_UPDATE_INTERVAL,
             }
@@ -171,14 +172,14 @@ async def heatmap_websocket(websocket: WebSocket):
 
         # 推送热力图数据
         async for dashboard_data in realtime_service.stream_dashboard_data():
-            heatmap_data = dashboard_data.get("heatmap_data", [])
+            heatmap_data = dashboard_data.get("heatmapData", [])
 
             message = {
                 "type": "heatmap_update",
                 "timestamp": dashboard_data["timestamp"],
                 "data": {
                     "points": heatmap_data,
-                    "total_visitors": dashboard_data["total_visitors"],
+                    "totalVisitors": dashboard_data["totalVisitors"],
                 }
             }
 

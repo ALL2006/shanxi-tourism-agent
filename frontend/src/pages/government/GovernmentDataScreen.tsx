@@ -31,24 +31,35 @@ import type { CityMarker3D, AttractionMarker3D, DashboardRealtimeData } from '..
 
 const { Title, Text } = Typography;
 
+// 构建 WebSocket URL
+const getDashboardWSURL = (): string => {
+  const baseURL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+  const url = new URL(baseURL);
+  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${protocol}//${url.host}/api/v1/ws/dashboard`;
+};
+
 export default function GovernmentDataScreen() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [selectedCity, setSelectedCity] = useState<CityMarker3D | null>(null);
 
-  // WebSocket连接
-  const { isConnected, lastData } = useWebSocket({
+  // 使用 WebSocket 连接获取实时数据
+  const { isConnected, lastData, reconnectCount } = useWebSocket({
     autoConnect: true,
+    url: getDashboardWSURL(),
     onMessage: (data) => {
-      useRealtimeStore.getState().updateDashboard(data);
+      console.log('[DataScreen] 收到实时数据:', data);
     },
     onStatusChange: (status) => {
-      useRealtimeStore.getState().setConnected(status === 'connected');
+      console.log('[DataScreen] WebSocket 状态变化:', status);
+    },
+    onError: (error) => {
+      console.error('[DataScreen] WebSocket 错误:', error);
     },
   });
 
-  // 从store获取数据
-  const dashboardData = useDashboardData();
-  const alerts = useAlerts();
+  const dashboardData = lastData;
+  const alerts = lastData?.alerts || [];
 
   // 全屏控制
   useEffect(() => {
@@ -226,11 +237,13 @@ export default function GovernmentDataScreen() {
             style={{ flex: 1, display: 'flex', flexDirection: 'column' }}
             bodyStyle={{ flex: 1, padding: 0, minHeight: 400 }}
           >
-            <Map3DViewer
-              cities={dashboardData?.cityData}
-              onCityClick={(city) => setSelectedCity(city)}
-              style={{ width: '100%', height: '100%' }}
-            />
+            <div style={{ width: '100%', height: '100%', minHeight: 400 }}>
+              <Map3DViewer
+                cities={dashboardData?.cityData || []}
+                onCityClick={(city) => setSelectedCity(city)}
+                className="dashboard-map-viewer"
+              />
+            </div>
           </Card>
         </Col>
 
@@ -323,6 +336,7 @@ export default function GovernmentDataScreen() {
       }}>
         <span>数据更新间隔: 5秒</span>
         <span>WebSocket状态: {isConnected ? '已连接' : '未连接'}</span>
+        <span>重连次数: {reconnectCount}</span>
         <span>最后更新: {formatTime(lastData?.timestamp || '')}</span>
       </div>
     </div>
