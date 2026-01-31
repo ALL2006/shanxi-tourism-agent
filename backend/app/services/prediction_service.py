@@ -128,7 +128,7 @@ class MovingAverageModel(PredictionModel):
             self.last_avg = sum(data) / len(data)
         self.trained = True
 
-    def predict(self, steps: int) -> List[float:
+    def predict(self, steps: int) -> List[float]:
         """使用移动平均预测"""
         if not self.trained:
             return []

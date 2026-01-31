@@ -181,11 +181,13 @@ function validateItineraryPlan(data: unknown): data is ItineraryPlan {
 
   // 检查必需字段
   if (typeof plan.days !== 'number') return false;
-  if (!Array.isArray(plan.plans)) return false;
+  // 兼容后端返回的 itinerary 和 plans 字段
+  const plansArray = plan.plans || plan.itinerary;
+  if (!Array.isArray(plansArray)) return false;
   if (!Array.isArray(plan.tips)) return false;
 
   // 检查 plans 数组是否为空
-  if (plan.plans.length === 0) return false;
+  if (plansArray.length === 0) return false;
 
   return true;
 }
@@ -231,15 +233,21 @@ export default function TouristItinerary() {
         throw new Error('服务器返回数据格式错误');
       }
 
+      // 兼容处理：统一 plans 字段（后端可能返回 itinerary 或 plans）
+      const responseData = { ...response.data };
+      if (responseData.itinerary && !responseData.plans) {
+        responseData.plans = responseData.itinerary;
+      }
+
       // 验证行程数据
-      if (!validateItineraryPlan(response.data)) {
+      if (!validateItineraryPlan(responseData)) {
         setErrorMessage('行程数据格式不正确，请重试');
         setShowPlanModal(true);
         return;
       }
 
       // 数据验证通过，保存结果
-      setPlanResult(response.data);
+      setPlanResult(responseData);
       setShowPlanModal(true);
       message.success('行程规划生成成功！');
 
@@ -714,46 +722,6 @@ export default function TouristItinerary() {
                 生成行程规划
               </Button>
 
-              {/* 示例方案 */}
-              <Divider>热门方案</Divider>
-              <Space orientation="vertical" size="small" style={{ width: '100%' }}>
-                <Button
-                  block
-                  onClick={() => {
-                    setPreferences({
-                      days: 3,
-                      startCity: '太原',
-                      preferences: ['古建筑', '历史'],
-                    });
-                  }}
-                >
-                  3天古建筑之旅
-                </Button>
-                <Button
-                  block
-                  onClick={() => {
-                    setPreferences({
-                      days: 4,
-                      startCity: '大同',
-                      preferences: ['世界遗产', '佛教', '古建筑'],
-                    });
-                  }}
-                >
-                  4天佛教文化之旅
-                </Button>
-                <Button
-                  block
-                  onClick={() => {
-                    setPreferences({
-                      days: 5,
-                      startCity: '太原',
-                      preferences: ['自然风光', '历史', '美食'],
-                    });
-                  }}
-                >
-                  5天晋北全景游
-                </Button>
-              </Space>
             </Space>
           </Card>
         </Col>
@@ -818,21 +786,29 @@ export default function TouristItinerary() {
                     title: '晋北佛教文化游',
                     description: '大同云冈石窟 → 悬空寺 → 五台山',
                     days: 3,
+                    city: '大同',
+                    preferences: ['世界遗产', '佛教', '古建筑'],
                   },
                   {
                     title: '晋商古建探秘游',
                     description: '平遥古城 → 乔家大院 → 王家大院',
                     days: 3,
+                    city: '晋中',
+                    preferences: ['古建筑', '历史', '民俗'],
                   },
                   {
                     title: '河东根祖文化游',
                     description: '运城关帝庙 → 永乐宫 → 壶口瀑布',
                     days: 2,
+                    city: '运城',
+                    preferences: ['历史', '民俗', '世界遗产'],
                   },
                   {
                     title: '晋阳历史寻踪游',
                     description: '晋祠 → 山西博物院 → 双塔寺',
                     days: 2,
+                    city: '太原',
+                    preferences: ['古建筑', '历史', '博物馆'],
                   },
                 ]}
                 renderItem={(item) => (
@@ -843,10 +819,10 @@ export default function TouristItinerary() {
                         onClick={() => {
                           setPreferences({
                             days: item.days,
-                            startCity: '太原',
-                            preferences: ['古建筑', '历史'],
+                            startCity: item.city,
+                            preferences: item.preferences,
                           });
-                          message.info(`已为您选择"${item.title}"路线模板`);
+                          message.success(`已应用"${item.title}"，请点击"生成行程规划"获取详细行程`);
                         }}
                       >
                         应用此方案
@@ -858,6 +834,7 @@ export default function TouristItinerary() {
                         <Space>
                           <Text strong>{item.title}</Text>
                           <Tag color="blue">{item.days}天</Tag>
+                          <Tag color="green">{item.city}</Tag>
                         </Space>
                       }
                       description={item.description}
