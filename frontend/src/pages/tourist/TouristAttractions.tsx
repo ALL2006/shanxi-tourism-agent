@@ -1,7 +1,7 @@
 /**
  * 游客端 - 景点推荐组件
  */
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import {
   Card,
   Row,
@@ -26,6 +26,7 @@ import {
   HeartFilled,
   StarOutlined,
 } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { getAttractions, getRecommendations } from '../../services/touristApi';
 import type { Attraction } from '../../types';
@@ -40,6 +41,7 @@ interface FilterState {
 }
 
 export default function TouristAttractions() {
+  const { t } = useTranslation();
   const [filter, setFilter] = useState<FilterState>({
     city: undefined,
     tags: undefined,
@@ -74,38 +76,38 @@ export default function TouristAttractions() {
   });
 
   // 城市选项
-  const cityOptions = [
-    { label: '全部城市', value: undefined },
-    { label: '太原', value: '太原' },
-    { label: '大同', value: '大同' },
-    { label: '晋中', value: '晋中' },
-    { label: '忻州', value: '忻州' },
-    { label: '运城', value: '运城' },
-    { label: '临汾', value: '临汾' },
-    { label: '晋城', value: '晋城' },
-    { label: '长治', value: '长治' },
-    { label: '朔州', value: '朔州' },
-  ];
+  const cityOptions = useMemo(() => [
+    { label: t('tourist.attractions.filters.allCities'), value: undefined },
+    { label: t('options.cities.taiyuan'), value: '太原' },
+    { label: t('options.cities.datong'), value: '大同' },
+    { label: t('options.cities.jinzhong'), value: '晋中' },
+    { label: t('options.cities.xinzhou'), value: '忻州' },
+    { label: t('options.cities.yuncheng'), value: '运城' },
+    { label: t('options.cities.linfen'), value: '临汾' },
+    { label: t('options.cities.jincheng'), value: '晋城' },
+    { label: t('options.cities.changzhi'), value: '长治' },
+    { label: t('options.cities.shuozhou'), value: '朔州' },
+  ], [t]);
 
   // 标签选项
-  const tagOptions = [
-    { label: '全部标签', value: undefined },
-    { label: '古建筑', value: '古建筑' },
-    { label: '世界遗产', value: '世界遗产' },
-    { label: '自然风光', value: '自然风光' },
-    { label: '历史', value: '历史' },
-    { label: '佛教', value: '佛教' },
-    { label: '道教', value: '道教' },
-    { label: '民俗', value: '民俗' },
-    { label: '晋商', value: '晋商' },
-    { label: '奇观', value: '奇观' },
-    { label: '石窟', value: '石窟' },
-    { label: '艺术', value: '艺术' },
-    { label: '园林', value: '园林' },
-    { label: '文学', value: '文学' },
-    { label: '博物馆', value: '博物馆' },
-    { label: '文化', value: '文化' },
-  ];
+  const tagOptions = useMemo(() => [
+    { label: t('tourist.attractions.filters.allTags'), value: undefined },
+    { label: t('options.attractionTags.ancientArchitecture'), value: '古建筑' },
+    { label: t('options.attractionTags.worldHeritage'), value: '世界遗产' },
+    { label: t('options.attractionTags.naturalScenery'), value: '自然风光' },
+    { label: t('options.attractionTags.history'), value: '历史' },
+    { label: t('options.attractionTags.buddhism'), value: '佛教' },
+    { label: t('options.attractionTags.taoism'), value: '道教' },
+    { label: t('options.attractionTags.folklore'), value: '民俗' },
+    { label: t('options.attractionTags.jinMerchant'), value: '晋商' },
+    { label: t('options.attractionTags.wonder'), value: '奇观' },
+    { label: t('options.attractionTags.grottoes'), value: '石窟' },
+    { label: t('options.attractionTags.art'), value: '艺术' },
+    { label: t('options.attractionTags.garden'), value: '园林' },
+    { label: t('options.attractionTags.literature'), value: '文学' },
+    { label: t('options.attractionTags.museum'), value: '博物馆' },
+    { label: t('options.attractionTags.culture'), value: '文化' },
+  ], [t]);
 
   // 处理城市筛选
   const handleCityChange = (city: string | undefined) => {
@@ -127,10 +129,10 @@ export default function TouristAttractions() {
     const newFavorites = new Set(favorites);
     if (newFavorites.has(id)) {
       newFavorites.delete(id);
-      message.success('已取消收藏');
+      message.success(t('tourist.attractions.favoriteRemoved'));
     } else {
       newFavorites.add(id);
-      message.success('已添加收藏');
+      message.success(t('tourist.attractions.favoriteAdded'));
     }
     setFavorites(newFavorites);
   };
@@ -240,7 +242,7 @@ export default function TouristAttractions() {
         <Row gutter={16} align="middle">
           <Col xs={24} sm={8} md={6}>
             <Select
-              placeholder="选择城市"
+              placeholder={t('tourist.attractions.filters.city')}
               value={filter.city}
               onChange={handleCityChange}
               options={cityOptions}
@@ -250,7 +252,7 @@ export default function TouristAttractions() {
           </Col>
           <Col xs={24} sm={8} md={6}>
             <Select
-              placeholder="选择标签"
+              placeholder={t('tourist.attractions.filters.tags')}
               value={filter.tags}
               onChange={handleTagsChange}
               options={tagOptions}
@@ -260,7 +262,7 @@ export default function TouristAttractions() {
           </Col>
           <Col xs={24} sm={8} md={12}>
             <Search
-              placeholder="搜索景点名称、描述"
+              placeholder={t('tourist.attractions.filters.search')}
               onSearch={handleSearch}
               enterButton={<SearchOutlined />}
               allowClear
@@ -276,13 +278,13 @@ export default function TouristAttractions() {
         items={[
           {
             key: 'all',
-            label: `全部景点 (${filteredAttractions.length})`,
+            label: `${t('tourist.attractions.tabs.all')} (${filteredAttractions.length})`,
             children: isLoading ? (
               <div style={{ textAlign: 'center', padding: 40 }}>
-                <Spin tip="加载中..." />
+                <Spin tip={t('common.loading')} />
               </div>
             ) : filteredAttractions.length === 0 ? (
-              <Empty description="暂无景点数据" />
+              <Empty description={t('tourist.attractions.noData')} />
             ) : (
               <Row gutter={[16, 16]}>
                 {filteredAttractions.map((attraction) =>
@@ -293,13 +295,13 @@ export default function TouristAttractions() {
           },
           {
             key: 'recommended',
-            label: `为您推荐 (${recommendations.length})`,
+            label: `${t('tourist.attractions.tabs.recommended')} (${recommendations.length})`,
             children: isLoadingRec ? (
               <div style={{ textAlign: 'center', padding: 40 }}>
-                <Spin tip="加载中..." />
+                <Spin tip={t('common.loading')} />
               </div>
             ) : recommendations.length === 0 ? (
-              <Empty description="暂无推荐数据，请选择偏好标签" />
+              <Empty description={t('tourist.recommendations.noPreferences')} />
             ) : (
               <Row gutter={[16, 16]}>
                 {recommendations.map((attraction) =>
@@ -310,9 +312,9 @@ export default function TouristAttractions() {
           },
           {
             key: 'favorites',
-            label: `我的收藏 (${favoriteAttractions.length})`,
+            label: `${t('tourist.attractions.tabs.favorites')} (${favoriteAttractions.length})`,
             children: favoriteAttractions.length === 0 ? (
-              <Empty description="还没有收藏景点" />
+              <Empty description={t('tourist.attractions.noFavorites')} />
             ) : (
               <Row gutter={[16, 16]}>
                 {favoriteAttractions.map((attraction) =>

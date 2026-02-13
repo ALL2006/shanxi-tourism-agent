@@ -4,9 +4,11 @@
 import React from 'react';
 import { Select, Tag, Space, Tooltip } from 'antd';
 import { DatabaseOutlined, InfoCircleOutlined } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import { useDataSourceStore, type DataSource } from '../stores/dataSourceStore';
 
 const DataSourceSwitcher: React.FC = () => {
+  const { t } = useTranslation();
   const { dataSource, setDataSource } = useDataSourceStore();
 
   const options = [
@@ -14,7 +16,7 @@ const DataSourceSwitcher: React.FC = () => {
       label: (
         <Space size={8}>
           <DatabaseOutlined />
-          <span>模拟数据</span>
+          <span>{t('dataSource.mock')}</span>
         </Space>
       ),
       value: 'mock' as DataSource,
@@ -23,7 +25,7 @@ const DataSourceSwitcher: React.FC = () => {
       label: (
         <Space size={8}>
           <DatabaseOutlined />
-          <span>真实数据</span>
+          <span>{t('dataSource.real')}</span>
         </Space>
       ),
       value: 'real' as DataSource,
@@ -32,18 +34,18 @@ const DataSourceSwitcher: React.FC = () => {
 
   const config = {
     mock: {
-      text: '演示模式',
+      text: t('dataSource.demoMode'),
       color: '#faad14',
       bgColor: '#fffbe6',
       borderColor: '#ffe58f',
-      tooltip: '使用模拟数据进行功能演示',
+      tooltip: t('dataSource.demoTooltip'),
     },
     real: {
-      text: '生产模式',
+      text: t('dataSource.productionMode'),
       color: '#52c41a',
       bgColor: '#f6ffed',
       borderColor: '#b7eb8f',
-      tooltip: '连接真实API获取实时数据',
+      tooltip: t('dataSource.productionTooltip'),
     },
   };
 
@@ -73,7 +75,7 @@ const DataSourceSwitcher: React.FC = () => {
           {currentConfig.text}
         </Tag>
       </Tooltip>
-      <Tooltip title="切换数据源后页面会自动刷新">
+      <Tooltip title={t('dataSource.switchTooltip')}>
         <InfoCircleOutlined style={{ color: '#8c8c8c', fontSize: 16 }} />
       </Tooltip>
     </Space>

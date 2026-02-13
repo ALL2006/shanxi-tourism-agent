@@ -1,0 +1,415 @@
+{
+  "app": {
+    "title": "Shanxi Tourism",
+    "sidebar": {
+      "tourist": "Tourist",
+      "enterprise": "Enterprise",
+      "government": "Government"
+    },
+    "pageTitles": {
+      "tourist": "Tourist Assistant",
+      "enterprise": "Business Analytics",
+      "government": "Government Command Center"
+    }
+  },
+  "common": {
+    "search": "Search",
+    "loading": "Loading...",
+    "noData": "No data available",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "detail": "Details",
+    "back": "Back"
+  },
+  "tourist": {
+    "tabs": {
+      "chat": "AI Chat",
+      "attractions": "Attractions",
+      "itinerary": "Itinerary",
+      "hotels": "Hotels",
+      "recommendations": "Recommendations"
+    },
+    "chat": {
+      "title": "Shanxi Smart Tourism Assistant",
+      "welcome": "Hello! I'm the Shanxi Smart Tourism Assistant. I can help you plan trips, recommend attractions, and provide travel consulting. How can I assist you?",
+      "online": "Online · At your service",
+      "suggestedQuestions": {
+        "title": "Quick Start:",
+        "q1": "Plan a 3-day Shanxi ancient architecture tour",
+        "q2": "Recommend some Shanxi specialty foods",
+        "q3": "How to arrange Pingyao Ancient City and Qiao Family Compound?",
+        "q4": "What World Heritage Sites are in Shanxi?"
+      },
+      "inputPlaceholder": "Enter your question... (Press Enter to send, Shift+Enter for new line)",
+      "send": "Send",
+      "thinking": "AI is thinking...",
+      "newChat": "New Chat",
+      "confirmClear": "Clear conversation history?",
+      "clearDescription": "Starting a new conversation after clearing",
+      "suggestions": "You may also want to know:",
+      "errors": {
+        "emptyMessage": "Please enter a message",
+        "sessionNotInit": "Session not initialized, please refresh the page",
+        "sendFailed": "Failed to send message, please try again",
+        "clearFailed": "Failed to clear session",
+        "clearRetryFailed": "Failed to clear session, please try again"
+      },
+      "sessionCleared": "Session has been reset"
+    },
+    "weather": {
+      "title": "Shanxi Weather",
+      "nextUpdate": "Next update",
+      "feelsLike": "Feels like",
+      "conditions": {
+        "sunny": "Sunny",
+        "cloudy": "Cloudy",
+        "overcast": "Overcast",
+        "rain": "Rain",
+        "snow": "Snow",
+        "fog": "Fog",
+        "haze": "Haze"
+      }
+    },
+    "attractions": {
+      "title": "Recommended Attractions",
+      "filters": {
+        "city": "Select City",
+        "allCities": "All Cities",
+        "tags": "Select Tags",
+        "allTags": "All Tags",
+        "search": "Search attraction name, description"
+      },
+      "tabs": {
+        "all": "All Attractions",
+        "recommended": "Recommended for You",
+        "favorites": "My Favorites"
+      },
+      "noData": "No attraction data available",
+      "noFavorites": "No favorite attractions yet",
+      "favoriteAdded": "Added to favorites",
+      "favoriteRemoved": "Removed from favorites"
+    },
+    "hotels": {
+      "title": "Hotel Booking",
+      "filters": {
+        "city": "Select City",
+        "type": "Hotel Type",
+        "priceRange": "Price Range",
+        "search": "Search hotel name, address",
+        "checkIn": "Check-in Date",
+        "checkOut": "Check-out Date",
+        "guests": "Number of Guests"
+      },
+      "types": {
+        "all": "All Types",
+        "economy": "Economy",
+        "comfort": "Comfort",
+        "highEnd": "High-end",
+        "luxury": "Luxury",
+        "inn": "Inn / Guesthouse"
+      },
+      "prices": {
+        "all": "All Prices",
+        "under200": "Under ¥200",
+        "200to400": "¥200-400",
+        "400to600": "¥400-600",
+        "above600": "Above ¥600"
+      },
+      "search": "Search Hotels",
+      "perNight": "/night",
+      "rating": "Rating",
+      "reviews": "reviews",
+      "viewDetail": "View Details",
+      "viewDetailFailed": "Failed to get hotel details",
+      "noData": "No hotel data available, click search to get hotel list",
+      "loading": "Loading...",
+      "detail": {
+        "hotelInfo": "Hotel Information",
+        "roomTypes": "Room Types",
+        "amenities": "Amenities",
+        "priceInfo": "Price Information",
+        "nearby": "Nearby Attractions",
+        "userReviews": "User Reviews",
+        "cleanliness": "Cleanliness",
+        "service": "Service",
+        "location": "Location",
+        "area": "Area"
+      },
+      "booking": {
+        "title": "Book Hotel",
+        "book": "Book",
+        "roomType": "Room Type",
+        "guestName": "Guest Name",
+        "guestNameRequired": "Please enter guest name",
+        "guestNamePlaceholder": "Enter guest name",
+        "guestPhone": "Contact Phone",
+        "guestPhoneRequired": "Please enter contact phone",
+        "guestPhonePattern": "Please enter a valid phone number",
+        "guestPhonePlaceholder": "Enter contact phone",
+        "specialRequests": "Special Requests",
+        "specialRequestsPlaceholder": "Enter special requests if any (optional)",
+        "confirmBooking": "Confirm Booking",
+        "selectDates": "Please select check-in and check-out dates first",
+        "checkAvailabilityFailed": "Failed to check availability",
+        "bookingSuccess": "Booking successful!",
+        "bookingFailed": "Booking failed, please try again",
+        "bookingSuccessTitle": "Booking Successful",
+        "bookingId": "Booking ID",
+        "bookingSuccessMessage": "Booking successful! Please save your booking ID for reference",
+        "hotel": "Hotel",
+        "address": "Address",
+        "phone": "Phone",
+        "checkIn": "Check-in",
+        "checkOut": "Check-out",
+        "totalNights": "{{nights}} nights total",
+        "roomAvailable": "Rooms available for this period",
+        "nights": "nights",
+        "totalPrice": "Total Price",
+        "specialRequests": "Special Requests",
+        "close": "Close"
+      }
+    },
+    "itinerary": {
+      "title": "Trip Planning",
+      "customizeTitle": "Customize Your Trip",
+      "daysLabel": "Trip Duration",
+      "startCityLabel": "Departure City",
+      "preferencesLabel": "Interests",
+      "preferencesPlaceholder": "Select your interests",
+      "preferencesSelected": "{{count}} preferences selected",
+      "generateButton": "Generate Itinerary",
+      "generating": "Generating...",
+      "assistantTitle": "Smart Itinerary Planner",
+      "assistantDesc1": "Tell me your trip duration, departure city, and interests, and I will generate a personalized Shanxi travel itinerary for you.",
+      "assistantDesc2": "Our AI assistant will consider factors such as attraction locations, visit duration, and transportation arrangements to create the most comfortable travel experience for you.",
+      "features": {
+        "flexibleTitle": "Flexible Arrangement",
+        "flexibleDesc": "Support 1-7 days free combination, flexible arrangement for each day",
+        "personalizedTitle": "Personalized Recommendations",
+        "personalizedDesc": "Recommend the most suitable attractions and food based on your interests",
+        "optimizedTitle": "Smart Optimization",
+        "optimizedDesc": "Automatically optimize route arrangements to avoid backtracking"
+      },
+      "hotRoutes": "Popular Routes",
+      "applyRoute": "Apply This Route",
+      "routeApplied": "Applied \"{{title}}\", click \"Generate Itinerary\" to get detailed itinerary",
+      "selectPreference": "Please select at least one preference",
+      "generateSuccess": "Itinerary generated successfully!",
+      "generateFailed": "Failed to generate itinerary, please try again",
+      "serverError": "Server returned invalid data format",
+      "dataFormatError": "Invalid itinerary data format, please try again",
+      "modalTitle": "Itinerary",
+      "tripTitle": "Your {{days}}-Day Shanxi Trip",
+      "noDataTitle": "No Itinerary Data",
+      "noDataDesc": "Unable to generate itinerary data, please try again.",
+      "unsupportedFormatTitle": "Unsupported Data Format",
+      "unsupportedFormatDesc": "The returned itinerary data format is not recognized, please contact the administrator.",
+      "close": "Close",
+      "save": "Save Itinerary",
+      "saved": "Itinerary saved to My Trips",
+      "overview": {
+        "startCity": "Departure: ",
+        "days": "Days: ",
+        "preferences": "Preferences: ",
+        "estimatedBudget": "Estimated Budget",
+        "perPerson": " CNY/person"
+      },
+      "day": "Day {{day}}",
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "accommodation": "Accommodation",
+      "transportation": "Transportation",
+      "recommended": "Recommended: ",
+      "attractions": "Attractions: ",
+      "foodRecommendations": "Food Recommendations: ",
+      "accommodationSuggestion": "Accommodation: ",
+      "budget": {
+        "title": "Budget Estimate (Per Person)",
+        "tickets": "Tickets",
+        "accommodation": "Accommodation",
+        "dining": "Dining",
+        "transportation": "Transportation"
+      },
+      "tips": "Travel Tips"
+    },
+    "recommendations": {
+      "title": "Smart Recommendations",
+      "description": "Based on your preferences and browsing history, we recommend the most suitable Shanxi tourist attractions, food, and hotels for you",
+      "filterPreferences": "Preference Tags: ",
+      "filterPreferencesPlaceholder": "Select tags you're interested in",
+      "filterCity": "City: ",
+      "filterCityPlaceholder": "Select city",
+      "filterBudget": "Budget: ",
+      "filterLimit": "Recommendation Count: ",
+      "getRecommendations": "Get Recommendations",
+      "attractionsTab": "Attraction Recommendations",
+      "foodTab": "Food Recommendations",
+      "hotelsTab": "Hotel Recommendations",
+      "confidenceTooltip": "Recommendation Confidence",
+      "clickToGetRecommendations": "Click the button above to get personalized recommendations",
+      "feedbackSuccess": "Thank you for your feedback!",
+      "like": "Like",
+      "notInterested": "Not Interested",
+      "perPerson": "/person",
+      "all": "All",
+      "budgetOptions": {
+        "low": "Economy",
+        "medium": "Comfort",
+        "high": "Luxury"
+      }
+    }
+  },
+  "enterprise": {
+    "dashboard": {
+      "title": "Business Dashboard",
+      "timeRanges": {
+        "last7Days": "Last 7 Days",
+        "last30Days": "Last 30 Days",
+        "last90Days": "Last 90 Days"
+      },
+      "refresh": "Refresh",
+      "metrics": {
+        "totalVisitors": "Total Visitors",
+        "todayVisitors": "Today's Visitors",
+        "forecastVisitors": "Forecast Visitors",
+        "alertCount": "Alert Count"
+      },
+      "charts": {
+        "visitorTrend": "Visitor Trend Analysis",
+        "popularSpots": "Popular Attractions Ranking",
+        "actual": "Actual",
+        "forecast": "Forecast"
+      },
+      "tables": {
+        "popularSpots": "Popular Attractions Details",
+        "rank": "Rank",
+        "name": "Attraction Name",
+        "visitors": "Visitors",
+        "trend": "Trend"
+      },
+      "suggestion": "Suggestion:"
+    }
+  },
+  "government": {
+    "dashboard": {
+      "title": "Government Command Center"
+    },
+    "heatmap": {
+      "title": "Visitor Distribution Heatmap"
+    },
+    "prediction": {
+      "title": "Visitor Forecast Analysis"
+    }
+  },
+  "dataSource": {
+    "title": "Data Source",
+    "mock": "Mock Data",
+    "real": "Live Data",
+    "demoMode": "Demo Mode",
+    "productionMode": "Production Mode",
+    "demoTooltip": "Using mock data for demonstration",
+    "productionTooltip": "Connected to live API for real-time data",
+    "switchTooltip": "Page will refresh after switching data source"
+  },
+  "language": {
+    "switcher": "Language",
+    "zh": "中文",
+    "en": "English"
+  },
+  "options": {
+    "cities": {
+      "taiyuan": "Taiyuan",
+      "taiyuanDesc": "Jinci Temple, Shanxi Museum, Twin Pagoda Temple",
+      "datong": "Datong",
+      "datongDesc": "Yungang Grottoes, Hanging Temple, Huayan Temple",
+      "jinzhong": "Jinzhong",
+      "jinzhongDesc": "Pingyao Ancient City, Qiao Family Compound, Wang Family Compound",
+      "xinzhou": "Xinzhou",
+      "xinzhouDesc": "Mount Wutai, Luya Mountain, Laoniuwan",
+      "yuncheng": "Yuncheng",
+      "yunchengDesc": "Guan Yu Temple, Yongle Palace, Guanque Tower",
+      "linfen": "Linfen",
+      "linfenDesc": "Hukou Waterfall, Hongtong Big Locust Tree, Yao Temple",
+      "jincheng": "Jincheng",
+      "jinchengDesc": "Prince Kung's Mansion, Jueshan, Wangmangling",
+      "changzhi": "Changzhi",
+      "changzhiDesc": "Taihang Grand Canyon, Tongtian Gorge, Huangya Cave",
+      "shuozhou": "Shuozhou",
+      "shuozhouDesc": "Yingxian Wooden Pagoda, Shahu Pass, Chongfu Temple",
+      "yangquan": "Yangquan",
+      "yangquanDesc": "Niangzi Pass, Cangshan, Cuifeng Mountain",
+      "lvliang": "Lvliang",
+      "lvliangDesc": "Qikou Ancient Town, Pangquangou, North Wudang Mountain",
+      "pingyao": "Pingyao",
+      "pingyaoDesc": "Pingyao Ancient City, Rishengchang, County Yamen"
+    },
+    "preferences": {
+      "ancientArchitecture": "Ancient Architecture",
+      "worldHeritage": "World Heritage",
+      "naturalScenery": "Natural Scenery",
+      "history": "History",
+      "buddhism": "Buddhism",
+      "taoism": "Taoism",
+      "folklore": "Folklore",
+      "food": "Food",
+      "redTourism": "Red Tourism",
+      "photography": "Photography",
+      "family": "Family Travel",
+      "study": "Study Tour",
+      "wellness": "Wellness & Resort",
+      "nightTour": "Night Tour",
+      "ecoTourism": "Eco Tourism",
+      "historyCulture": "History & Culture",
+      "nature": "Nature",
+      "scenic5A": "5A Scenic Area",
+      "heritage": "Heritage",
+      "culture": "Culture"
+    },
+    "days": {
+      "1": "1 Day",
+      "2": "2 Days",
+      "3": "3 Days",
+      "4": "4 Days",
+      "5": "5 Days",
+      "7": "7 Days"
+    },
+    "hotelTypes": {
+      "economy": "Economy",
+      "comfort": "Comfort",
+      "highEnd": "High-end",
+      "luxury": "Luxury",
+      "inn": "Inn / Guesthouse"
+    },
+    "attractionTags": {
+      "ancientArchitecture": "Ancient Architecture",
+      "worldHeritage": "World Heritage",
+      "naturalScenery": "Natural Scenery",
+      "history": "History",
+      "buddhism": "Buddhism",
+      "taoism": "Taoism",
+      "folklore": "Folklore",
+      "food": "Food",
+      "redTourism": "Red Tourism",
+      "photography": "Photography",
+      "family": "Family Travel",
+      "study": "Study Tour",
+      "wellness": "Wellness & Resort",
+      "nightTour": "Night Tour",
+      "ecoTourism": "Eco Tourism",
+      "jinMerchant": "Jin Merchants",
+      "wonder": "Natural Wonder",
+      "grottoes": "Grottoes",
+      "art": "Art",
+      "garden": "Garden",
+      "literature": "Literature",
+      "museum": "Museum",
+      "culture": "Culture"
+    }
+  }
+}

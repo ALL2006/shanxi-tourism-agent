@@ -12,10 +12,14 @@ import {
   ThunderboltOutlined,
 } from '@ant-design/icons';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import zhCN from 'antd/locale/zh_CN';
+import enUS from 'antd/locale/en_US';
 import { useAppStore } from './stores/appStore';
 import { useDataSourceStore } from './stores/dataSourceStore';
 import type { UserRole } from './types';
 import DataSourceSwitcher from './components/DataSourceSwitcher';
+import LanguageSwitcher from './components/LanguageSwitcher';
 
 // 页面组件
 import TouristPage from './pages/tourist';
@@ -35,16 +39,17 @@ const queryClient = new QueryClient({
   },
 });
 
-// 页面标题配置
-const PAGE_TITLES: Record<UserRole, { title: string; icon: React.ReactNode; color: string }> = {
-  tourist: { title: '游客智能助手', icon: <UserOutlined />, color: '#52c41a' },
-  enterprise: { title: '企业经营分析', icon: <ShopOutlined />, color: '#1890ff' },
-  government: { title: '政府决策指挥舱', icon: <BankOutlined />, color: '#722ed1' },
+// 页面图标和颜色配置
+const PAGE_CONFIG: Record<UserRole, { icon: React.ReactNode; color: string }> = {
+  tourist: { icon: <UserOutlined />, color: '#52c41a' },
+  enterprise: { icon: <ShopOutlined />, color: '#1890ff' },
+  government: { icon: <BankOutlined />, color: '#722ed1' },
 };
 
 function App() {
-  const { currentRole, setCurrentRole, sidebarCollapsed, toggleSidebar } = useAppStore();
+  const { currentRole, setCurrentRole, sidebarCollapsed, toggleSidebar, language } = useAppStore();
   const { dataSource } = useDataSourceStore();
+  const { t } = useTranslation();
 
   // 同步数据源状态到localStorage
   useEffect(() => {
@@ -56,17 +61,17 @@ function App() {
     {
       key: 'tourist',
       icon: <UserOutlined />,
-      label: '游客端',
+      label: t('app.sidebar.tourist'),
     },
     {
       key: 'enterprise',
       icon: <ShopOutlined />,
-      label: '企业端',
+      label: t('app.sidebar.enterprise'),
     },
     {
       key: 'government',
       icon: <BankOutlined />,
-      label: '政府端',
+      label: t('app.sidebar.government'),
     },
   ];
 
@@ -84,11 +89,16 @@ function App() {
     }
   };
 
-  const currentPage = PAGE_TITLES[currentRole];
+  const currentPage = {
+    title: t(`app.pageTitles.${currentRole}`),
+    icon: PAGE_CONFIG[currentRole].icon,
+    color: PAGE_CONFIG[currentRole].color
+  };
 
   return (
     <QueryClientProvider client={queryClient}>
       <ConfigProvider
+        locale={language === 'zh' ? zhCN : enUS}
         theme={{
           algorithm: theme.defaultAlgorithm,
           token: {
@@ -156,7 +166,7 @@ function App() {
                       letterSpacing: 0.5,
                     }}
                   >
-                    山西文旅
+                    {t('app.title')}
                   </span>
                 </Space>
               )}
@@ -228,6 +238,7 @@ function App() {
 
               <Space size={16} style={{ alignItems: 'center' }}>
                 <DataSourceSwitcher />
+                <LanguageSwitcher />
               </Space>
             </Header>
 

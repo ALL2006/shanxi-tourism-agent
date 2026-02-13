@@ -1,7 +1,7 @@
 /**
  * 游客端 - 酒店预订组件
  */
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import {
   Card,
   Row,
@@ -35,6 +35,7 @@ import {
   UserOutlined,
   CheckCircleOutlined,
 } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getHotels, getHotelDetail, checkHotelAvailability, bookHotel } from '../../services/touristApi';
 import type { Hotel, HotelDetail, BookingParams } from '../../types';
@@ -56,6 +57,7 @@ interface FilterState {
 }
 
 export default function TouristHotels() {
+  const { t } = useTranslation();
   const [filter, setFilter] = useState<FilterState>({
     city: undefined,
     check_in: undefined,
@@ -110,11 +112,11 @@ export default function TouristHotels() {
       if (data.data?.available) {
         setBookingModalVisible(true);
       } else {
-        message.warning(data.data?.message || '该时段暂无空房');
+        message.warning(data.data?.message || t('tourist.hotels.booking.available'));
       }
     },
     onError: () => {
-      message.error('查询可用性失败');
+      message.error(t('tourist.hotels.booking.checkAvailabilityFailed'));
     },
   });
 
@@ -124,42 +126,42 @@ export default function TouristHotels() {
       bookHotel(params.hotelId, params.bookingData),
     onSuccess: (data) => {
       setBookingResult(data.data);
-      message.success('预订成功！');
+      message.success(t('tourist.hotels.booking.bookingSuccess'));
       setBookingModalVisible(false);
       setDetailModalVisible(false);
       queryClient.invalidateQueries({ queryKey: ['hotels'] });
     },
     onError: () => {
-      message.error('预订失败');
+      message.error(t('tourist.hotels.booking.bookingFailed'));
     },
   });
 
   // 城市选项
-  const cityOptions = [
-    { label: '全部城市', value: undefined },
-    { label: '太原', value: '太原' },
-    { label: '晋中', value: '晋中' },
-    { label: '忻州', value: '忻州' },
-    { label: '大同', value: '大同' },
-  ];
+  const cityOptions = useMemo(() => [
+    { label: t('tourist.attractions.filters.allCities'), value: undefined },
+    { label: t('options.cities.taiyuan'), value: '太原' },
+    { label: t('options.cities.jinzhong'), value: '晋中' },
+    { label: t('options.cities.xinzhou'), value: '忻州' },
+    { label: t('options.cities.datong'), value: '大同' },
+  ], [t]);
 
   // 酒店类型选项
   const hotelTypeOptions = [
-    { label: '全部类型', value: undefined },
-    { label: '经济型', value: '经济型' },
-    { label: '舒适型', value: '舒适型' },
-    { label: '高档型', value: '高档型' },
-    { label: '豪华型', value: '豪华型' },
-    { label: '民俗客栈', value: '民俗客栈' },
+    { label: t('tourist.hotels.types.all'), value: undefined },
+    { label: t('tourist.hotels.types.economy'), value: '经济型' },
+    { label: t('tourist.hotels.types.comfort'), value: '舒适型' },
+    { label: t('tourist.hotels.types.highEnd'), value: '高档型' },
+    { label: t('tourist.hotels.types.luxury'), value: '豪华型' },
+    { label: t('tourist.hotels.types.inn'), value: '民俗客栈' },
   ];
 
   // 价格区间选项
   const priceRangeOptions = [
-    { label: '全部价格', value: undefined },
-    { label: '200元以下', value: '0-200' },
-    { label: '200-400元', value: '200-400' },
-    { label: '400-600元', value: '400-600' },
-    { label: '600元以上', value: '600-' },
+    { label: t('tourist.hotels.prices.all'), value: undefined },
+    { label: t('tourist.hotels.prices.under200'), value: '0-200' },
+    { label: t('tourist.hotels.prices.200to400'), value: '200-400' },
+    { label: t('tourist.hotels.prices.400to600'), value: '400-600' },
+    { label: t('tourist.hotels.prices.above600'), value: '600-' },
   ];
 
   // 处理搜索
@@ -188,14 +190,14 @@ export default function TouristHotels() {
       setSelectedHotel(detail.data);
       setDetailModalVisible(true);
     } catch (error) {
-      message.error('获取酒店详情失败');
+      message.error(t('tourist.hotels.viewDetailFailed'));
     }
   };
 
   // 预订酒店
   const handleBook = (roomType: string) => {
     if (!selectedHotel || !filter.check_in || !filter.check_out) {
-      message.warning('请先选择入住和退房日期');
+      message.warning(t('tourist.hotels.booking.selectDates'));
       return;
     }
 
@@ -280,7 +282,7 @@ export default function TouristHotels() {
                 fontSize: 12,
               }}
             >
-              ¥{hotel.price_per_night}/晚
+              ¥{hotel.price_per_night}{t('tourist.hotels.perNight')}
             </div>
           </div>
         }
@@ -304,7 +306,7 @@ export default function TouristHotels() {
               {hotel.rating}
             </Text>
             <Text type="secondary" style={{ fontSize: 12 }}>
-              ({hotel.review_count}条评价)
+              ({hotel.review_count}{t('tourist.hotels.reviews')})
             </Text>
           </Space>
         </div>
@@ -312,7 +314,7 @@ export default function TouristHotels() {
           <Tag color="blue">{hotel.hotel_type}</Tag>
           {' '.repeat(1)}
           <Tag color="gold">
-            <StarOutlined /> {hotel.star_rating}星
+            <StarOutlined /> {hotel.star_rating}{t('tourist.hotels.rating')}
           </Tag>
         </div>
         <div style={{ marginTop: 8 }}>
@@ -327,7 +329,7 @@ export default function TouristHotels() {
             ¥{hotel.price_per_night}
           </Text>
           <Button type="primary" size="small" onClick={() => handleViewDetail(hotel)}>
-            查看详情
+            {t('tourist.hotels.viewDetail')}
           </Button>
         </div>
       </Card>
@@ -343,7 +345,7 @@ export default function TouristHotels() {
         <Row gutter={[16, 16]} align="middle">
           <Col xs={24} sm={12} md={6}>
             <Select
-              placeholder="选择城市"
+              placeholder={t('tourist.hotels.filters.city')}
               value={filter.city}
               onChange={(city) => setFilter({ ...filter, city })}
               options={cityOptions}
@@ -353,7 +355,7 @@ export default function TouristHotels() {
           </Col>
           <Col xs={24} sm={12} md={6}>
             <Select
-              placeholder="酒店类型"
+              placeholder={t('tourist.hotels.filters.type')}
               value={filter.hotel_type}
               onChange={(hotel_type) => setFilter({ ...filter, hotel_type })}
               options={hotelTypeOptions}
@@ -363,7 +365,7 @@ export default function TouristHotels() {
           </Col>
           <Col xs={24} sm={12} md={6}>
             <Select
-              placeholder="价格区间"
+              placeholder={t('tourist.hotels.filters.priceRange')}
               onChange={handlePriceRangeChange}
               options={priceRangeOptions}
               style={{ width: '100%' }}
@@ -372,7 +374,7 @@ export default function TouristHotels() {
           </Col>
           <Col xs={24} sm={12} md={6}>
             <Search
-              placeholder="搜索酒店名称、地址"
+              placeholder={t('tourist.hotels.filters.search')}
               onSearch={(value) => {
                 setFilter({ ...filter, search: value });
                 handleSearch();
@@ -393,11 +395,11 @@ export default function TouristHotels() {
                     });
                   }
                 }}
-                placeholder={['入住日期', '退房日期']}
+                placeholder={[t('tourist.hotels.filters.checkIn'), t('tourist.hotels.filters.checkOut')]}
                 disabledDate={(current) => current && current < dayjs().startOf('day')}
               />
               <InputNumber
-                placeholder="客人数"
+                placeholder={t('tourist.hotels.filters.guests')}
                 min={1}
                 max={10}
                 value={filter.guests}
@@ -405,7 +407,7 @@ export default function TouristHotels() {
                 style={{ width: 100 }}
               />
               <Button type="primary" onClick={handleSearch}>
-                搜索酒店
+                {t('tourist.hotels.search')}
               </Button>
             </Space>
           </Col>
@@ -415,10 +417,10 @@ export default function TouristHotels() {
       {/* 酒店列表 */}
       {isLoading ? (
         <div style={{ textAlign: 'center', padding: 40 }}>
-          <Spin tip="加载中..." />
+          <Spin tip={t('common.loading')} />
         </div>
       ) : filteredHotels.length === 0 ? (
-        <Empty description="暂无酒店数据，请点击搜索按钮获取酒店列表" />
+        <Empty description={t('tourist.hotels.noData')} />
       ) : (
         <Row gutter={[16, 16]}>
           {filteredHotels.map((hotel) => renderHotelCard(hotel))}
@@ -447,51 +449,51 @@ export default function TouristHotels() {
 
             <Row gutter={16}>
               <Col span={16}>
-                <Title level={5}>酒店信息</Title>
+                <Title level={5}>{t('tourist.hotels.detail.hotelInfo')}</Title>
                 <Space direction="vertical" style={{ width: '100%' }}>
                   <Text><EnvironmentOutlined /> {selectedHotel.address}</Text>
                   <Text><PhoneOutlined /> {selectedHotel.phone}</Text>
                   <Space>
                     <Rate disabled defaultValue={selectedHotel.rating} style={{ fontSize: 14 }} />
-                    <Text>{selectedHotel.rating}分</Text>
-                    <Text type="secondary">({selectedHotel.review_count}条评价)</Text>
+                    <Text>{selectedHotel.rating}{t('tourist.hotels.rating')}</Text>
+                    <Text type="secondary">({selectedHotel.review_count}{t('tourist.hotels.reviews')})</Text>
                   </Space>
                   <div>
                     {selectedHotel.cleanliness && (
-                      <Text style={{ marginRight: 16 }}>卫生: {selectedHotel.cleanliness}</Text>
+                      <Text style={{ marginRight: 16 }}>{t('tourist.hotels.detail.cleanliness')}: {selectedHotel.cleanliness}</Text>
                     )}
                     {selectedHotel.service && (
-                      <Text style={{ marginRight: 16 }}>服务: {selectedHotel.service}</Text>
+                      <Text style={{ marginRight: 16 }}>{t('tourist.hotels.detail.service')}: {selectedHotel.service}</Text>
                     )}
                     {selectedHotel.location_score && (
-                      <Text>位置: {selectedHotel.location_score}</Text>
+                      <Text>{t('tourist.hotels.detail.location')}: {selectedHotel.location_score}</Text>
                     )}
                   </div>
                 </Space>
 
                 <Divider />
 
-                <Title level={5}>房型信息</Title>
+                <Title level={5}>{t('tourist.hotels.detail.roomTypes')}</Title>
                 <List
                   dataSource={selectedHotel.room_types}
                   renderItem={(room) => (
                     <List.Item
                       actions={[
                         <Text type="danger" style={{ fontSize: 18, fontWeight: 'bold' }}>
-                          ¥{room.price}/晚
+                          ¥{room.price}{t('tourist.hotels.perNight')}
                         </Text>,
                         <Button
                           type="primary"
                           onClick={() => handleBook(room.type)}
                           disabled={!filter.check_in || !filter.check_out}
                         >
-                          预订
+                          {t('tourist.hotels.booking.book')}
                         </Button>,
                       ]}
                     >
                       <List.Item.Meta
                         title={room.type}
-                        description={`面积: ${room.area} | 入住: ${selectedHotel.check_in_time} | 退房: ${selectedHotel.check_out_time}`}
+                        description={`${t('tourist.hotels.detail.area')}: ${room.area} | ${t('tourist.hotels.booking.checkIn')}: ${selectedHotel.check_in_time} | ${t('tourist.hotels.booking.checkOut')}: ${selectedHotel.check_out_time}`}
                       />
                     </List.Item>
                   )}
@@ -499,7 +501,7 @@ export default function TouristHotels() {
 
                 <Divider />
 
-                <Title level={5}>设施服务</Title>
+                <Title level={5}>{t('tourist.hotels.detail.amenities')}</Title>
                 <Space wrap>
                   {selectedHotel.amenities.map((amenity) => (
                     <Tag key={amenity} icon={amenity.includes('WiFi') ? <WifiOutlined /> : amenity.includes('停车') ? <CarOutlined /> : undefined}>
@@ -511,18 +513,18 @@ export default function TouristHotels() {
 
               <Col span={8}>
                 <Card size="small" style={{ marginBottom: 16 }}>
-                  <Title level={5}>价格信息</Title>
+                  <Title level={5}>{t('tourist.hotels.detail.priceInfo')}</Title>
                   <Text type="danger" style={{ fontSize: 24, fontWeight: 'bold' }}>
                     ¥{selectedHotel.price_per_night}
                   </Text>
-                  <Text type="secondary">/晚</Text>
+                  <Text type="secondary">{t('tourist.hotels.perNight')}</Text>
                   <br />
                   <Text type="secondary">{selectedHotel.price_range}</Text>
                 </Card>
 
                 {selectedHotel.nearby_attractions && selectedHotel.nearby_attractions.length > 0 && (
                   <Card size="small" style={{ marginBottom: 16 }}>
-                    <Title level={5}>附近景点</Title>
+                    <Title level={5}>{t('tourist.hotels.detail.nearby')}</Title>
                     <List
                       size="small"
                       dataSource={selectedHotel.nearby_attractions}
@@ -540,7 +542,7 @@ export default function TouristHotels() {
 
                 {selectedHotel.reviews && selectedHotel.reviews.length > 0 && (
                   <Card size="small">
-                    <Title level={5}>用户评价</Title>
+                    <Title level={5}>{t('tourist.hotels.detail.userReviews')}</Title>
                     <List
                       size="small"
                       dataSource={selectedHotel.reviews.slice(0, 3)}
@@ -574,7 +576,7 @@ export default function TouristHotels() {
 
       {/* 预订表单弹窗 */}
       <Modal
-        title="预订酒店"
+        title={t('tourist.hotels.booking.title')}
         open={bookingModalVisible}
         onCancel={() => setBookingModalVisible(false)}
         footer={null}
@@ -585,14 +587,14 @@ export default function TouristHotels() {
             <Card size="small" style={{ marginBottom: 16, background: '#f6ffed', borderColor: '#b7eb8f' }}>
               <Space>
                 <CheckCircleOutlined style={{ color: '#52c41a', fontSize: 20 }} />
-                <Text>该时段有空房</Text>
+                <Text>{t('tourist.hotels.booking.roomAvailable')}</Text>
               </Space>
               <div style={{ marginTop: 8 }}>
-                <Text>入住: {availabilityResult.check_in}</Text>
+                <Text>{t('tourist.hotels.booking.checkIn')}: {availabilityResult.check_in}</Text>
                 <br />
-                <Text>退房: {availabilityResult.check_out}</Text>
+                <Text>{t('tourist.hotels.booking.checkOut')}: {availabilityResult.check_out}</Text>
                 <br />
-                <Text>共 {availabilityResult.nights} 晚</Text>
+                <Text>{t('tourist.hotels.booking.totalNights', { nights: availabilityResult.nights })}</Text>
               </div>
             </Card>
 
@@ -603,7 +605,7 @@ export default function TouristHotels() {
               initialValues={{ guests: filter.guests }}
             >
               <Form.Item
-                label="房型"
+                label={t('tourist.hotels.booking.roomType')}
                 name="room_type"
                 initialValue={selectedRoomType}
               >
@@ -611,29 +613,29 @@ export default function TouristHotels() {
               </Form.Item>
 
               <Form.Item
-                label="客人姓名"
+                label={t('tourist.hotels.booking.guestName')}
                 name="guest_name"
-                rules={[{ required: true, message: '请输入客人姓名' }]}
+                rules={[{ required: true, message: t('tourist.hotels.booking.guestNameRequired') }]}
               >
-                <Input prefix={<UserOutlined />} placeholder="请输入客人姓名" />
+                <Input prefix={<UserOutlined />} placeholder={t('tourist.hotels.booking.guestNamePlaceholder')} />
               </Form.Item>
 
               <Form.Item
-                label="联系电话"
+                label={t('tourist.hotels.booking.guestPhone')}
                 name="guest_phone"
                 rules={[
-                  { required: true, message: '请输入联系电话' },
-                  { pattern: /^1[3-9]\d{9}$/, message: '请输入有效的手机号码' },
+                  { required: true, message: t('tourist.hotels.booking.guestPhoneRequired') },
+                  { pattern: /^1[3-9]\d{9}$/, message: t('tourist.hotels.booking.guestPhonePattern') },
                 ]}
               >
-                <Input prefix={<PhoneOutlined />} placeholder="请输入联系电话" />
+                <Input prefix={<PhoneOutlined />} placeholder={t('tourist.hotels.booking.guestPhonePlaceholder')} />
               </Form.Item>
 
               <Form.Item
-                label="特殊要求"
+                label={t('tourist.hotels.booking.specialRequests')}
                 name="special_requests"
               >
-                <Input.TextArea rows={3} placeholder="如有特殊要求请填写（选填）" />
+                <Input.TextArea rows={3} placeholder={t('tourist.hotels.booking.specialRequestsPlaceholder')} />
               </Form.Item>
 
               <Form.Item>
@@ -643,7 +645,7 @@ export default function TouristHotels() {
                   block
                   loading={bookingMutation.isPending}
                 >
-                  确认预订
+                  {t('tourist.hotels.booking.confirmBooking')}
                 </Button>
               </Form.Item>
             </Form>
@@ -653,12 +655,12 @@ export default function TouristHotels() {
 
       {/* 预订成功弹窗 */}
       <Modal
-        title="预订成功"
+        title={t('tourist.hotels.booking.bookingSuccessTitle')}
         open={!!bookingResult}
         onCancel={() => setBookingResult(null)}
         footer={[
           <Button key="close" type="primary" onClick={() => setBookingResult(null)}>
-            关闭
+            {t('tourist.hotels.booking.close')}
           </Button>,
         ]}
       >
@@ -666,32 +668,32 @@ export default function TouristHotels() {
           <div>
             <Card style={{ background: '#f6ffed', borderColor: '#b7eb8f', marginBottom: 16 }}>
               <Space direction="vertical" style={{ width: '100%' }}>
-                <Text strong style={{ fontSize: 16 }}>预订号: {bookingResult.booking_id}</Text>
-                <Text type="success">预订成功！请保存预订号以便查询</Text>
+                <Text strong style={{ fontSize: 16 }}>{t('tourist.hotels.booking.bookingId')}: {bookingResult.booking_id}</Text>
+                <Text type="success">{t('tourist.hotels.booking.bookingSuccessMessage')}</Text>
               </Space>
             </Card>
 
             <Divider />
 
             <Space direction="vertical" style={{ width: '100%' }}>
-              <Text><EnvironmentOutlined /> 酒店: {bookingResult.hotel_name}</Text>
-              <Text>地址: {bookingResult.hotel_address}</Text>
-              <Text>电话: {bookingResult.hotel_phone}</Text>
-              <Text>房型: {bookingResult.room_type}</Text>
-              <Text><ClockCircleOutlined /> 入住: {bookingResult.check_in}</Text>
-              <Text><ClockCircleOutlined /> 退房: {bookingResult.check_out}</Text>
-              <Text>入住人: {bookingResult.guest_name}</Text>
-              <Text>联系电话: {bookingResult.guest_phone}</Text>
+              <Text><EnvironmentOutlined /> {t('tourist.hotels.booking.hotel')}: {bookingResult.hotel_name}</Text>
+              <Text>{t('tourist.hotels.booking.address')}: {bookingResult.hotel_address}</Text>
+              <Text>{t('tourist.hotels.booking.phone')}: {bookingResult.hotel_phone}</Text>
+              <Text>{t('tourist.hotels.booking.roomType')}: {bookingResult.room_type}</Text>
+              <Text><ClockCircleOutlined /> {t('tourist.hotels.booking.checkIn')}: {bookingResult.check_in}</Text>
+              <Text><ClockCircleOutlined /> {t('tourist.hotels.booking.checkOut')}: {bookingResult.check_out}</Text>
+              <Text>{t('tourist.hotels.booking.guestName')}: {bookingResult.guest_name}</Text>
+              <Text>{t('tourist.hotels.booking.guestPhone')}: {bookingResult.guest_phone}</Text>
               <Divider />
               <Text type="danger" style={{ fontSize: 18, fontWeight: 'bold' }}>
-                总价: ¥{bookingResult.total_price}
+                {t('tourist.hotels.booking.totalPrice')}: ¥{bookingResult.total_price}
               </Text>
             </Space>
 
             {bookingResult.special_requests && (
               <>
                 <Divider />
-                <Text type="secondary">特殊要求: {bookingResult.special_requests}</Text>
+                <Text type="secondary">{t('tourist.hotels.booking.specialRequests')}: {bookingResult.special_requests}</Text>
               </>
             )}
           </div>

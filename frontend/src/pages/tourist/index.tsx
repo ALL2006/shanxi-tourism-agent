@@ -10,6 +10,7 @@ import {
   HomeOutlined,
   ThunderboltOutlined,
 } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import TouristChat from './TouristChat';
 import TouristAttractions from './TouristAttractions';
 import TouristItinerary from './TouristItinerary';
@@ -17,6 +18,7 @@ import TouristHotels from './TouristHotels';
 import TouristRecommendations from './TouristRecommendations';
 
 export default function TouristPage() {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState('chat');
 
   const tabItems = [
@@ -25,7 +27,7 @@ export default function TouristPage() {
       label: (
         <span>
           <MessageOutlined />
-          智能对话
+          {t('tourist.tabs.chat')}
         </span>
       ),
       children: <TouristChat />,
@@ -35,7 +37,7 @@ export default function TouristPage() {
       label: (
         <span>
           <AppstoreOutlined />
-          景点推荐
+          {t('tourist.tabs.attractions')}
         </span>
       ),
       children: <TouristAttractions />,
@@ -45,7 +47,7 @@ export default function TouristPage() {
       label: (
         <span>
           <CalendarOutlined />
-          行程规划
+          {t('tourist.tabs.itinerary')}
         </span>
       ),
       children: <TouristItinerary />,
@@ -55,7 +57,7 @@ export default function TouristPage() {
       label: (
         <span>
           <HomeOutlined />
-          酒店预订
+          {t('tourist.tabs.hotels')}
         </span>
       ),
       children: <TouristHotels />,
@@ -65,7 +67,7 @@ export default function TouristPage() {
       label: (
         <span>
           <ThunderboltOutlined />
-          智能推荐
+          {t('tourist.tabs.recommendations')}
         </span>
       ),
       children: <TouristRecommendations />,

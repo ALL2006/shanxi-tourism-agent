@@ -1,7 +1,8 @@
 /**
  * 游客端 - 智能推荐页面
  */
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Card,
   Row,
@@ -98,6 +99,7 @@ const submitFeedback = async (
 };
 
 export default function TouristRecommendations() {
+  const { t } = useTranslation();
   const userId = getUserId();
   const queryClient = useQueryClient();
 
@@ -174,7 +176,7 @@ export default function TouristRecommendations() {
       });
     },
     onSuccess: () => {
-      message.success('感谢您的反馈！');
+      message.success(t('tourist.recommendations.feedbackSuccess'));
       queryClient.invalidateQueries({ queryKey: ['recommendations'] });
     },
   });
@@ -212,28 +214,28 @@ export default function TouristRecommendations() {
   };
 
   // 偏好选项
-  const preferenceOptions = [
-    { label: '历史文化', value: '历史' },
-    { label: '自然风光', value: '自然' },
-    { label: '美食', value: '美食' },
-    { label: '5A景区', value: '5A景区' },
-    { label: '文化遗产', value: '遗产' },
-    { label: '佛教文化', value: '文化' },
-  ];
+  const preferenceOptions = useMemo(() => [
+    { label: t('options.preferences.historyCulture'), value: '历史' },
+    { label: t('options.preferences.naturalScenery'), value: '自然' },
+    { label: t('options.preferences.food'), value: '美食' },
+    { label: t('options.preferences.scenic5A'), value: '5A景区' },
+    { label: t('options.preferences.heritage'), value: '遗产' },
+    { label: t('options.preferences.culture'), value: '文化' },
+  ], [t]);
 
   // 城市选项
-  const cityOptions = [
-    { label: '全部', value: undefined },
-    { label: '太原', value: '太原' },
-    { label: '大同', value: '大同' },
-    { label: '平遥', value: '平遥' },
-    { label: '晋中', value: '晋中' },
-    { label: '忻州', value: '忻州' },
-    { label: '临汾', value: '临汾' },
-    { label: '运城', value: '运城' },
-    { label: '晋城', value: '晋城' },
-    { label: '长治', value: '长治' },
-  ];
+  const cityOptions = useMemo(() => [
+    { label: t('tourist.recommendations.all'), value: undefined },
+    { label: t('options.cities.taiyuan'), value: '太原' },
+    { label: t('options.cities.datong'), value: '大同' },
+    { label: t('options.cities.pingyao'), value: '平遥' },
+    { label: t('options.cities.jinzhong'), value: '晋中' },
+    { label: t('options.cities.xinzhou'), value: '忻州' },
+    { label: t('options.cities.linfen'), value: '临汾' },
+    { label: t('options.cities.yuncheng'), value: '运城' },
+    { label: t('options.cities.jincheng'), value: '晋城' },
+    { label: t('options.cities.changzhi'), value: '长治' },
+  ], [t]);
 
   const items = getCurrentData();
   const loading = getCurrentLoading();
@@ -243,10 +245,10 @@ export default function TouristRecommendations() {
       <Card>
         <Title level={2}>
           <ThunderboltOutlined style={{ color: '#1890ff', marginRight: 12 }} />
-          智能推荐
+          {t('tourist.recommendations.title')}
         </Title>
         <Paragraph type="secondary">
-          基于您的偏好和浏览历史，为您推荐最适合的山西旅游景点、美食和酒店
+          {t('tourist.recommendations.description')}
         </Paragraph>
 
         <Divider />
@@ -255,11 +257,11 @@ export default function TouristRecommendations() {
         <Card size="small" style={{ marginBottom: 24, background: '#fafafa' }}>
           <Row gutter={[16, 16]} align="middle">
             <Col span={6}>
-              <Text strong>偏好标签：</Text>
+              <Text strong>{t('tourist.recommendations.filterPreferences')}</Text>
               <Select
                 mode="multiple"
                 style={{ width: '100%', marginTop: 8 }}
-                placeholder="选择您感兴趣的标签"
+                placeholder={t('tourist.recommendations.filterPreferencesPlaceholder')}
                 value={preferences}
                 onChange={setPreferences}
                 options={preferenceOptions}
@@ -267,30 +269,30 @@ export default function TouristRecommendations() {
               />
             </Col>
             <Col span={4}>
-              <Text strong>城市：</Text>
+              <Text strong>{t('tourist.recommendations.filterCity')}</Text>
               <Select
                 style={{ width: '100%', marginTop: 8 }}
-                placeholder="选择城市"
+                placeholder={t('tourist.recommendations.filterCityPlaceholder')}
                 value={location}
                 onChange={setLocation}
                 options={cityOptions}
               />
             </Col>
             <Col span={4}>
-              <Text strong>预算：</Text>
+              <Text strong>{t('tourist.recommendations.filterBudget')}</Text>
               <Select
                 style={{ width: '100%', marginTop: 8 }}
                 value={budget}
                 onChange={setBudget}
                 options={[
-                  { label: '经济型', value: 'low' },
-                  { label: '舒适型', value: 'medium' },
-                  { label: '豪华型', value: 'high' },
+                  { label: t('tourist.recommendations.budgetOptions.low'), value: 'low' },
+                  { label: t('tourist.recommendations.budgetOptions.medium'), value: 'medium' },
+                  { label: t('tourist.recommendations.budgetOptions.high'), value: 'high' },
                 ]}
               />
             </Col>
             <Col span={4}>
-              <Text strong>推荐数量：</Text>
+              <Text strong>{t('tourist.recommendations.filterLimit')}</Text>
               <Slider
                 min={5}
                 max={20}
@@ -311,7 +313,7 @@ export default function TouristRecommendations() {
                 }}
                 icon={<ThunderboltOutlined />}
               >
-                获取推荐
+                {t('tourist.recommendations.getRecommendations')}
               </Button>
             </Col>
           </Row>
@@ -324,11 +326,11 @@ export default function TouristRecommendations() {
           items={[
             {
               key: 'attractions',
-              label: '景点推荐',
+              label: t('tourist.recommendations.attractionsTab'),
               children: (
                 <Spin spinning={loading}>
                   {items.length === 0 && !loading ? (
-                    <Empty description="点击上方按钮获取个性化推荐" />
+                    <Empty description={t('tourist.recommendations.clickToGetRecommendations')} />
                   ) : (
                     <Row gutter={[16, 16]}>
                       {items.map((item) => (
@@ -357,7 +359,7 @@ export default function TouristRecommendations() {
                                 <Title level={4} style={{ margin: 0 }}>
                                   {item.name}
                                 </Title>
-                                <Tooltip title="推荐置信度">
+                                <Tooltip title={t('tourist.recommendations.confidenceTooltip')}>
                                   <Progress
                                     type="circle"
                                     percent={Math.round(item.confidence * 100)}
@@ -400,7 +402,7 @@ export default function TouristRecommendations() {
                                   <Text strong style={{ color: '#ff4d4f', fontSize: 18 }}>
                                     ¥{item.price}
                                   </Text>
-                                  <Text type="secondary"> /人</Text>
+                                  <Text type="secondary"> {t('tourist.recommendations.perPerson')}</Text>
                                 </div>
                               )}
 
@@ -409,13 +411,13 @@ export default function TouristRecommendations() {
                                   icon={<LikeOutlined />}
                                   onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 5, itemType: getCurrentType() })}
                                 >
-                                  喜欢
+                                  {t('tourist.recommendations.like')}
                                 </Button>
                                 <Button
                                   icon={<DislikeOutlined />}
                                   onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 2, itemType: getCurrentType() })}
                                 >
-                                  不感兴趣
+                                  {t('tourist.recommendations.notInterested')}
                                 </Button>
                               </Space>
                             </div>
@@ -429,11 +431,11 @@ export default function TouristRecommendations() {
             },
             {
               key: 'food',
-              label: '美食推荐',
+              label: t('tourist.recommendations.foodTab'),
               children: (
                 <Spin spinning={loading}>
                   {items.length === 0 && !loading ? (
-                    <Empty description="点击上方按钮获取个性化推荐" />
+                    <Empty description={t('tourist.recommendations.clickToGetRecommendations')} />
                   ) : (
                     <Row gutter={[16, 16]}>
                       {items.map((item) => (
@@ -498,13 +500,13 @@ export default function TouristRecommendations() {
                                   icon={<LikeOutlined />}
                                   onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 5, itemType: 'food' })}
                                 >
-                                  喜欢
+                                  {t('tourist.recommendations.like')}
                                 </Button>
                                 <Button
                                   icon={<DislikeOutlined />}
                                   onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 2, itemType: 'food' })}
                                 >
-                                  不感兴趣
+                                  {t('tourist.recommendations.notInterested')}
                                 </Button>
                               </Space>
                             </div>
@@ -518,11 +520,11 @@ export default function TouristRecommendations() {
             },
             {
               key: 'hotels',
-              label: '酒店推荐',
+              label: t('tourist.recommendations.hotelsTab'),
               children: (
                 <Spin spinning={loading}>
                   {items.length === 0 && !loading ? (
-                    <Empty description="点击上方按钮获取个性化推荐" />
+                    <Empty description={t('tourist.recommendations.clickToGetRecommendations')} />
                   ) : (
                     <Row gutter={[16, 16]}>
                       {items.map((item) => (
@@ -587,13 +589,13 @@ export default function TouristRecommendations() {
                                   icon={<HeartOutlined />}
                                   onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 5, itemType: 'hotel' })}
                                 >
-                                  喜欢
+                                  {t('tourist.recommendations.like')}
                                 </Button>
                                 <Button
                                   icon={<DislikeOutlined />}
                                   onClick={() => feedbackMutation.mutate({ itemId: item.id, rating: 2, itemType: 'hotel' })}
                                 >
-                                  不感兴趣
+                                  {t('tourist.recommendations.notInterested')}
                                 </Button>
                               </Space>
                             </div>

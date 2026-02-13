@@ -4,6 +4,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { UserRole } from '../types';
+import i18n from '../i18n/config';
 
 interface AppState {
   // 当前用户角色
@@ -27,6 +28,10 @@ interface AppState {
   setSessionId: (sessionId: string) => void;
   clearSession: () => void;
   initSession: () => void;
+
+  // 语言设置
+  language: 'zh' | 'en';
+  setLanguage: (lang: 'zh' | 'en') => void;
 }
 
 export const useAppStore = create<AppState>()(
@@ -62,12 +67,21 @@ export const useAppStore = create<AppState>()(
           console.error('Session init error:', e);
         }
       },
+
+      // 语言设置
+      language: 'zh',
+      setLanguage: (lang) => {
+        set({ language: lang });
+        // 同步到i18n
+        i18n.changeLanguage(lang);
+      },
     }),
     {
       name: 'shanxi-tourism-storage', // localStorage key
       partialize: (state) => ({
         sessionId: state.sessionId,
         currentRole: state.currentRole,
+        language: state.language,
       }), // 只持久化部分字段
       storage: typeof window !== 'undefined' ? {
         getItem: (name) => {

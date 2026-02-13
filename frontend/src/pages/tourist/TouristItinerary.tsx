@@ -1,7 +1,8 @@
 /**
  * 游客端 - 行程规划组件
  */
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Card,
   Row,
@@ -87,49 +88,26 @@ interface StandardItineraryDay {
 }
 
 // ============================================================================
-// 常量配置
+// 偏好图标配置
 // ============================================================================
 
-const PREFERENCE_OPTIONS = [
-  { label: '古建筑', value: '古建筑', icon: '🏛️' },
-  { label: '世界遗产', value: '世界遗产', icon: '🌍' },
-  { label: '自然风光', value: '自然风光', icon: '🏔️' },
-  { label: '历史', value: '历史', icon: '📜' },
-  { label: '佛教', value: '佛教', icon: '🙏' },
-  { label: '道教', value: '道教', icon: '☯️' },
-  { label: '民俗', value: '民俗', icon: '🎭' },
-  { label: '美食', value: '美食', icon: '🍜' },
-  { label: '红色旅游', value: '红色旅游', icon: '🚩' },
-  { label: '摄影采风', value: '摄影采风', icon: '📸' },
-  { label: '亲子游', value: '亲子游', icon: '👨‍👩‍👧‍👦' },
-  { label: '研学旅行', value: '研学旅行', icon: '🎓' },
-  { label: '康养度假', value: '康养度假', icon: '🌿' },
-  { label: '夜游', value: '夜游', icon: '🌃' },
-  { label: '生态旅游', value: '生态旅游', icon: '🌲' },
-];
-
-const CITY_OPTIONS = [
-  { label: '太原', value: '太原', desc: '晋祠、山西博物院、双塔寺' },
-  { label: '大同', value: '大同', desc: '云冈石窟、悬空寺、华严寺' },
-  { label: '晋中', value: '晋中', desc: '平遥古城、乔家大院、王家大院' },
-  { label: '忻州', value: '忻州', desc: '五台山、芦芽山、老牛湾' },
-  { label: '运城', value: '运城', desc: '关帝庙、永乐宫、鹳雀楼' },
-  { label: '临汾', value: '临汾', desc: '壶口瀑布、洪洞大槐树、尧庙' },
-  { label: '晋城', value: '晋城', desc: '皇城相府、珏山、王莽岭' },
-  { label: '长治', value: '长治', desc: '太行山大峡谷、通天峡、黄崖洞' },
-  { label: '朔州', value: '朔州', desc: '应县木塔、杀虎口、崇福寺' },
-  { label: '阳泉', value: '阳泉', desc: '娘子关、藏山、翠枫山' },
-  { label: '吕梁', value: '吕梁', desc: '碛口古镇、庞泉沟、北武当山' },
-];
-
-const DAY_OPTIONS = [
-  { label: '1天', value: 1 },
-  { label: '2天', value: 2 },
-  { label: '3天', value: 3 },
-  { label: '4天', value: 4 },
-  { label: '5天', value: 5 },
-  { label: '7天', value: 7 },
-];
+const PREFERENCE_ICONS: Record<string, string> = {
+  ancientArchitecture: '🏛️',
+  worldHeritage: '🌍',
+  naturalScenery: '🏔️',
+  history: '📜',
+  buddhism: '🙏',
+  taoism: '☯️',
+  folklore: '🎭',
+  food: '🍜',
+  redTourism: '🚩',
+  photography: '📸',
+  family: '👨‍👩‍👧‍👦',
+  study: '🎓',
+  wellness: '🌿',
+  nightTour: '🌃',
+  ecoTourism: '🌲',
+};
 
 // ============================================================================
 // 辅助函数
@@ -197,6 +175,50 @@ function validateItineraryPlan(data: unknown): data is ItineraryPlan {
 // ============================================================================
 
 export default function TouristItinerary() {
+  const { t } = useTranslation();
+
+  // 使用 useMemo 缓存选项配置
+  const PREFERENCE_OPTIONS = useMemo(() => [
+    { label: t('options.preferences.ancientArchitecture'), value: '古建筑', icon: PREFERENCE_ICONS.ancientArchitecture },
+    { label: t('options.preferences.worldHeritage'), value: '世界遗产', icon: PREFERENCE_ICONS.worldHeritage },
+    { label: t('options.preferences.naturalScenery'), value: '自然风光', icon: PREFERENCE_ICONS.naturalScenery },
+    { label: t('options.preferences.history'), value: '历史', icon: PREFERENCE_ICONS.history },
+    { label: t('options.preferences.buddhism'), value: '佛教', icon: PREFERENCE_ICONS.buddhism },
+    { label: t('options.preferences.taoism'), value: '道教', icon: PREFERENCE_ICONS.taoism },
+    { label: t('options.preferences.folklore'), value: '民俗', icon: PREFERENCE_ICONS.folklore },
+    { label: t('options.preferences.food'), value: '美食', icon: PREFERENCE_ICONS.food },
+    { label: t('options.preferences.redTourism'), value: '红色旅游', icon: PREFERENCE_ICONS.redTourism },
+    { label: t('options.preferences.photography'), value: '摄影采风', icon: PREFERENCE_ICONS.photography },
+    { label: t('options.preferences.family'), value: '亲子游', icon: PREFERENCE_ICONS.family },
+    { label: t('options.preferences.study'), value: '研学旅行', icon: PREFERENCE_ICONS.study },
+    { label: t('options.preferences.wellness'), value: '康养度假', icon: PREFERENCE_ICONS.wellness },
+    { label: t('options.preferences.nightTour'), value: '夜游', icon: PREFERENCE_ICONS.nightTour },
+    { label: t('options.preferences.ecoTourism'), value: '生态旅游', icon: PREFERENCE_ICONS.ecoTourism },
+  ], [t]);
+
+  const CITY_OPTIONS = useMemo(() => [
+    { label: t('options.cities.taiyuan'), value: '太原', desc: t('options.cities.taiyuanDesc') },
+    { label: t('options.cities.datong'), value: '大同', desc: t('options.cities.datongDesc') },
+    { label: t('options.cities.jinzhong'), value: '晋中', desc: t('options.cities.jinzhongDesc') },
+    { label: t('options.cities.xinzhou'), value: '忻州', desc: t('options.cities.xinzhouDesc') },
+    { label: t('options.cities.yuncheng'), value: '运城', desc: t('options.cities.yunchengDesc') },
+    { label: t('options.cities.linfen'), value: '临汾', desc: t('options.cities.linfenDesc') },
+    { label: t('options.cities.jincheng'), value: '晋城', desc: t('options.cities.jinchengDesc') },
+    { label: t('options.cities.changzhi'), value: '长治', desc: t('options.cities.changzhiDesc') },
+    { label: t('options.cities.shuozhou'), value: '朔州', desc: t('options.cities.shuozhouDesc') },
+    { label: t('options.cities.yangquan'), value: '阳泉', desc: t('options.cities.yangquanDesc') },
+    { label: t('options.cities.lvliang'), value: '吕梁', desc: t('options.cities.lvliangDesc') },
+  ], [t]);
+
+  const DAY_OPTIONS = useMemo(() => [
+    { label: t('options.days.1'), value: 1 },
+    { label: t('options.days.2'), value: 2 },
+    { label: t('options.days.3'), value: 3 },
+    { label: t('options.days.4'), value: 4 },
+    { label: t('options.days.5'), value: 5 },
+    { label: t('options.days.7'), value: 7 },
+  ], [t]);
+
   const [preferences, setPreferences] = useState<PreferencesState>({
     days: 3,
     startCity: '太原',
@@ -214,7 +236,7 @@ export default function TouristItinerary() {
 
     // 验证输入
     if (!preferences.preferences || preferences.preferences.length === 0) {
-      message.warning('请至少选择一个偏好标签');
+      message.warning(t('tourist.itinerary.selectPreference'));
       return;
     }
 
@@ -230,7 +252,7 @@ export default function TouristItinerary() {
 
       // 验证响应结构
       if (!response.success || !response.data) {
-        throw new Error('服务器返回数据格式错误');
+        throw new Error(t('tourist.itinerary.serverError'));
       }
 
       // 兼容处理：统一 plans 字段（后端可能返回 itinerary 或 plans）
@@ -241,7 +263,7 @@ export default function TouristItinerary() {
 
       // 验证行程数据
       if (!validateItineraryPlan(responseData)) {
-        setErrorMessage('行程数据格式不正确，请重试');
+        setErrorMessage(t('tourist.itinerary.dataFormatError'));
         setShowPlanModal(true);
         return;
       }
@@ -249,11 +271,11 @@ export default function TouristItinerary() {
       // 数据验证通过，保存结果
       setPlanResult(responseData);
       setShowPlanModal(true);
-      message.success('行程规划生成成功！');
+      message.success(t('tourist.itinerary.generateSuccess'));
 
     } catch (error) {
       console.error('行程规划生成失败:', error);
-      const errorMsg = error instanceof Error ? error.message : '生成行程规划失败，请重试';
+      const errorMsg = error instanceof Error ? error.message : t('tourist.itinerary.generateFailed');
       message.error(errorMsg);
       setErrorMessage(errorMsg);
     } finally {
@@ -263,7 +285,7 @@ export default function TouristItinerary() {
 
   // 保存行程
   const handleSaveItinerary = () => {
-    message.success('行程已保存到我的行程');
+    message.success(t('tourist.itinerary.saved'));
     setShowPlanModal(false);
   };
 
@@ -286,9 +308,9 @@ export default function TouristItinerary() {
         <Alert
           message={
             <Space orientation="vertical" size="small" style={{ width: '100%' }}>
-              <Text><strong>出发地：</strong>{preferences.startCity}</Text>
-              <Text><strong>天数：</strong>{planResult?.days ?? preferences.days}天</Text>
-              <Text><strong>偏好：</strong>{preferences.preferences.join('、')}</Text>
+              <Text><strong>{t('tourist.itinerary.overview.startCity')}</strong>{preferences.startCity}</Text>
+              <Text><strong>{t('tourist.itinerary.overview.days')}</strong>{planResult?.days ?? preferences.days}天</Text>
+              <Text><strong>{t('tourist.itinerary.overview.preferences')}</strong>{preferences.preferences.join('、')}</Text>
             </Space>
           }
           type="info"
@@ -299,10 +321,10 @@ export default function TouristItinerary() {
           <Card key={day.day} size="small" style={{ marginBottom: 16 }}>
             <Space orientation="vertical" size="small" style={{ width: '100%' }}>
               <div>
-                <Text strong>📅 第{day.day}天 - {day.city}</Text>
+                <Text strong>📅 {t('tourist.itinerary.day', { day: day.day })} - {day.city}</Text>
               </div>
               <div>
-                <Text strong><DashboardOutlined /> 景点游览：</Text>
+                <Text strong><DashboardOutlined /> {t('tourist.itinerary.attractions')}</Text>
                 <div style={{ marginTop: 4 }}>
                   {Array.isArray(day.attractions) ? day.attractions.map((attraction, i) => (
                     <Tag key={i} color="blue" style={{ margin: '2px' }}>{attraction}</Tag>
@@ -310,7 +332,7 @@ export default function TouristItinerary() {
                 </div>
               </div>
               <div>
-                <Text strong><DashboardOutlined /> 美食推荐：</Text>
+                <Text strong><DashboardOutlined /> {t('tourist.itinerary.foodRecommendations')}</Text>
                 <div style={{ marginTop: 4 }}>
                   {Array.isArray(day.meals) ? day.meals.map((meal, i) => (
                     <Tag key={i} color="orange" style={{ margin: '2px' }}>{meal}</Tag>
@@ -318,13 +340,13 @@ export default function TouristItinerary() {
                 </div>
               </div>
               <div>
-                <Text strong><EnvironmentOutlined /> 住宿建议：</Text>
+                <Text strong><EnvironmentOutlined /> {t('tourist.itinerary.accommodationSuggestion')}</Text>
                 <Text style={{ marginLeft: 8 }}>{day.accommodation}</Text>
               </div>
             </Space>
           </Card>
         ))}
-        <Divider>出行提示</Divider>
+        <Divider>{t('tourist.itinerary.tips')}</Divider>
         <List
           dataSource={planResult?.tips ?? []}
           renderItem={(tip: string) => (
@@ -352,14 +374,14 @@ export default function TouristItinerary() {
           message={
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <Space orientation="vertical" size="small">
-                <Text><strong>出发地：</strong>{preferences.startCity}</Text>
-                <Text><strong>偏好：</strong>{preferences.preferences.join('、')}</Text>
+                <Text><strong>{t('tourist.itinerary.overview.startCity')}</strong>{preferences.startCity}</Text>
+                <Text><strong>{t('tourist.itinerary.overview.preferences')}</strong>{preferences.preferences.join('、')}</Text>
               </Space>
               {planResult?.budget && (
                 <Space orientation="vertical" size="small" style={{ textAlign: 'right' }}>
-                  <Text type="secondary" style={{ fontSize: 12 }}>预估总预算</Text>
+                  <Text type="secondary" style={{ fontSize: 12 }}>{t('tourist.itinerary.overview.estimatedBudget')}</Text>
                   <Text strong style={{ fontSize: 18, color: '#f5222d' }}>
-                    ¥{totalBudget}元/人
+                    ¥{totalBudget}{t('tourist.itinerary.overview.perPerson')}
                   </Text>
                 </Space>
               )}
@@ -383,7 +405,7 @@ export default function TouristItinerary() {
             style={{ marginBottom: 16 }}
             title={
               <Space>
-                <span style={{ fontSize: 16, fontWeight: 600 }}>第{day.day}天</span>
+                <span style={{ fontSize: 16, fontWeight: 600 }}>{t('tourist.itinerary.day', { day: day.day })}</span>
                 <Tag color="blue">{day.city}</Tag>
                 {day.route && <Text type="secondary" style={{ fontSize: 12 }}>🚗 {day.route}</Text>}
               </Space>
@@ -393,7 +415,7 @@ export default function TouristItinerary() {
               {/* 上午 */}
               <Col xs={24} md={12}>
                 <div style={{ background: '#e6f7ff', padding: 12, borderRadius: 8, borderLeft: '4px solid #1890ff' }}>
-                  <Text strong style={{ color: '#1890ff', display: 'block', marginBottom: 8 }}>🌅 上午</Text>
+                  <Text strong style={{ color: '#1890ff', display: 'block', marginBottom: 8 }}>🌅 {t('tourist.itinerary.morning')}</Text>
                   <Title level={5} style={{ marginBottom: 4 }}>{day.morning.attraction}</Title>
                   <Paragraph style={{ fontSize: 13, marginBottom: 4 }}>{day.morning.description}</Paragraph>
                   <Space size="small">
@@ -406,7 +428,7 @@ export default function TouristItinerary() {
               {/* 下午 */}
               <Col xs={24} md={12}>
                 <div style={{ background: '#fff7e6', padding: 12, borderRadius: 8, borderLeft: '4px solid #fa8c16' }}>
-                  <Text strong style={{ color: '#fa8c16', display: 'block', marginBottom: 8 }}>🌞 下午</Text>
+                  <Text strong style={{ color: '#fa8c16', display: 'block', marginBottom: 8 }}>🌞 {t('tourist.itinerary.afternoon')}</Text>
                   <Title level={5} style={{ marginBottom: 4 }}>{day.afternoon.attraction}</Title>
                   <Paragraph style={{ fontSize: 13, marginBottom: 4 }}>{day.afternoon.description}</Paragraph>
                   <Space size="small">
@@ -419,27 +441,27 @@ export default function TouristItinerary() {
               {/* 午餐 */}
               <Col xs={24} md={12}>
                 <div style={{ background: '#f6ffed', padding: 12, borderRadius: 8 }}>
-                  <Text strong style={{ color: '#52c41a', display: 'block', marginBottom: 4 }}>🍽️ 午餐</Text>
+                  <Text strong style={{ color: '#52c41a', display: 'block', marginBottom: 4 }}>🍽️ {t('tourist.itinerary.lunch')}</Text>
                   <Text style={{ fontSize: 13 }}>{day.lunch.restaurant}</Text>
                   <br />
-                  <Text type="secondary" style={{ fontSize: 12 }}>推荐：{day.lunch.specialty}</Text>
+                  <Text type="secondary" style={{ fontSize: 12 }}>{t('tourist.itinerary.recommended')}{day.lunch.specialty}</Text>
                 </div>
               </Col>
 
               {/* 晚餐 */}
               <Col xs={24} md={12}>
                 <div style={{ background: '#fff0f6', padding: 12, borderRadius: 8 }}>
-                  <Text strong style={{ color: '#eb2f96', display: 'block', marginBottom: 4 }}>🍽️ 晚餐</Text>
+                  <Text strong style={{ color: '#eb2f96', display: 'block', marginBottom: 4 }}>🍽️ {t('tourist.itinerary.dinner')}</Text>
                   <Text style={{ fontSize: 13 }}>{day.dinner.restaurant}</Text>
                   <br />
-                  <Text type="secondary" style={{ fontSize: 12 }}>推荐：{day.dinner.specialty}</Text>
+                  <Text type="secondary" style={{ fontSize: 12 }}>{t('tourist.itinerary.recommended')}{day.dinner.specialty}</Text>
                 </div>
               </Col>
 
               {/* 住宿 */}
               <Col xs={24} md={12}>
                 <div style={{ background: '#f9f0ff', padding: 12, borderRadius: 8 }}>
-                  <Text strong style={{ color: '#722ed1', display: 'block', marginBottom: 4 }}>🏨 住宿建议</Text>
+                  <Text strong style={{ color: '#722ed1', display: 'block', marginBottom: 4 }}>🏨 {t('tourist.itinerary.accommodation')}</Text>
                   <Text style={{ fontSize: 13 }}>{day.accommodation.area} - {day.accommodation.type}</Text>
                   <br />
                   <Text type="secondary" style={{ fontSize: 12 }}>💰 {day.accommodation.price_range}</Text>
@@ -449,7 +471,7 @@ export default function TouristItinerary() {
               {/* 交通 */}
               <Col xs={24} md={12}>
                 <div style={{ background: '#f0f5ff', padding: 12, borderRadius: 8 }}>
-                  <Text strong style={{ color: '#2f54eb', display: 'block', marginBottom: 4 }}>🚗 交通方式</Text>
+                  <Text strong style={{ color: '#2f54eb', display: 'block', marginBottom: 4 }}>🚗 {t('tourist.itinerary.transportation')}</Text>
                   <Text style={{ fontSize: 13 }}>{day.transportation.method}</Text>
                   <br />
                   <Text type="secondary" style={{ fontSize: 12 }}>📍 {day.transportation.distance} · ⏱️ {day.transportation.time}</Text>
@@ -462,12 +484,12 @@ export default function TouristItinerary() {
         {/* 预算明细 */}
         {planResult?.budget && (
           <>
-            <Divider>💰 预算预估（单人）</Divider>
+            <Divider>💰 {t('tourist.itinerary.budget.title')}</Divider>
             <Row gutter={16}>
               <Col xs={12} sm={6}>
                 <Card size="small">
                   <Statistic
-                    title="门票"
+                    title={t('tourist.itinerary.budget.tickets')}
                     value={extractBudgetNumber(planResult.budget.tickets)}
                     valueStyle={{ fontSize: 16, color: '#1890ff' }}
                   />
@@ -476,7 +498,7 @@ export default function TouristItinerary() {
               <Col xs={12} sm={6}>
                 <Card size="small">
                   <Statistic
-                    title="住宿"
+                    title={t('tourist.itinerary.budget.accommodation')}
                     value={extractBudgetNumber(planResult.budget.accommodation)}
                     valueStyle={{ fontSize: 16, color: '#52c41a' }}
                   />
@@ -485,7 +507,7 @@ export default function TouristItinerary() {
               <Col xs={12} sm={6}>
                 <Card size="small">
                   <Statistic
-                    title="餐饮"
+                    title={t('tourist.itinerary.budget.dining')}
                     value={extractBudgetNumber(planResult.budget.dining)}
                     valueStyle={{ fontSize: 16, color: '#faad14' }}
                   />
@@ -494,7 +516,7 @@ export default function TouristItinerary() {
               <Col xs={12} sm={6}>
                 <Card size="small">
                   <Statistic
-                    title="交通"
+                    title={t('tourist.itinerary.budget.transportation')}
                     value={extractBudgetNumber(planResult.budget.transportation)}
                     valueStyle={{ fontSize: 16, color: '#f5222d' }}
                   />
@@ -505,7 +527,7 @@ export default function TouristItinerary() {
         )}
 
         {/* 出行提示 */}
-        <Divider>💡 出行提示</Divider>
+        <Divider>💡 {t('tourist.itinerary.tips')}</Divider>
         <List
           dataSource={planResult?.tips ?? []}
           renderItem={(tip: string) => (
@@ -530,18 +552,18 @@ export default function TouristItinerary() {
           title={
             <Space>
               <CalendarOutlined />
-              <span>行程规划</span>
+              <span>{t('tourist.itinerary.modalTitle')}</span>
             </Space>
           }
           open={showPlanModal}
           onCancel={handleCloseModal}
           width={500}
           footer={[
-            <Button key="close" onClick={handleCloseModal}>关闭</Button>,
+            <Button key="close" onClick={handleCloseModal}>{t('tourist.itinerary.close')}</Button>,
           ]}
         >
           <Alert
-            message="生成失败"
+            message={t('tourist.itinerary.generateFailed')}
             description={errorMessage}
             type="error"
             showIcon
@@ -557,19 +579,19 @@ export default function TouristItinerary() {
           title={
             <Space>
               <CalendarOutlined />
-              <span>您的{preferences.days}天山西之旅</span>
+              <span>{t('tourist.itinerary.tripTitle', { days: preferences.days })}</span>
             </Space>
           }
           open={showPlanModal}
           onCancel={handleCloseModal}
           width={800}
           footer={[
-            <Button key="close" onClick={handleCloseModal}>关闭</Button>,
+            <Button key="close" onClick={handleCloseModal}>{t('tourist.itinerary.close')}</Button>,
           ]}
         >
           <Alert
-            message="暂无行程数据"
-            description="未能生成行程数据，请重试。"
+            message={t('tourist.itinerary.noDataTitle')}
+            description={t('tourist.itinerary.noDataDesc')}
             type="warning"
             showIcon
           />
@@ -589,19 +611,19 @@ export default function TouristItinerary() {
           title={
             <Space>
               <CalendarOutlined />
-              <span>您的{preferences.days}天山西之旅</span>
+              <span>{t('tourist.itinerary.tripTitle', { days: preferences.days })}</span>
             </Space>
           }
           open={showPlanModal}
           onCancel={handleCloseModal}
           width={800}
           footer={[
-            <Button key="close" onClick={handleCloseModal}>关闭</Button>,
+            <Button key="close" onClick={handleCloseModal}>{t('tourist.itinerary.close')}</Button>,
           ]}
         >
           <Alert
-            message="数据格式不支持"
-            description="返回的行程数据格式无法识别，请联系管理员。"
+            message={t('tourist.itinerary.unsupportedFormatTitle')}
+            description={t('tourist.itinerary.unsupportedFormatDesc')}
             type="error"
             showIcon
           />
@@ -615,16 +637,16 @@ export default function TouristItinerary() {
         title={
           <Space>
             <CalendarOutlined />
-            <span>您的{preferences.days}天山西之旅</span>
+            <span>{t('tourist.itinerary.tripTitle', { days: preferences.days })}</span>
           </Space>
         }
         open={showPlanModal}
         onCancel={handleCloseModal}
         width={isStandard ? 900 : 800}
         footer={[
-          <Button key="close" onClick={handleCloseModal}>关闭</Button>,
+          <Button key="close" onClick={handleCloseModal}>{t('tourist.itinerary.close')}</Button>,
           <Button key="save" type="primary" onClick={handleSaveItinerary}>
-            保存行程
+            {t('tourist.itinerary.save')}
           </Button>,
         ]}
         bodyStyle={{ maxHeight: '70vh', overflow: 'auto' }}
@@ -643,12 +665,12 @@ export default function TouristItinerary() {
       <Row gutter={24}>
         {/* 左侧：行程规划表单 */}
         <Col xs={24} lg={8}>
-          <Card title={<Title level={4}>定制您的行程</Title>}>
+          <Card title={<Title level={4}>{t('tourist.itinerary.customizeTitle')}</Title>}>
             <Space orientation="vertical" size="large" style={{ width: '100%' }}>
               {/* 选择天数 */}
               <div>
                 <Text strong style={{ display: 'block', marginBottom: 8 }}>
-                  <ClockCircleOutlined /> 游玩天数
+                  <ClockCircleOutlined /> {t('tourist.itinerary.daysLabel')}
                 </Text>
                 <Select
                   value={preferences.days}
@@ -662,7 +684,7 @@ export default function TouristItinerary() {
               {/* 选择出发城市 */}
               <div>
                 <Text strong style={{ display: 'block', marginBottom: 8 }}>
-                  <EnvironmentOutlined /> 出发城市
+                  <EnvironmentOutlined /> {t('tourist.itinerary.startCityLabel')}
                 </Text>
                 <Select
                   value={preferences.startCity}
@@ -685,13 +707,13 @@ export default function TouristItinerary() {
               {/* 选择偏好 */}
               <div>
                 <Text strong style={{ display: 'block', marginBottom: 8 }}>
-                  <DashboardOutlined /> 兴趣偏好
+                  <DashboardOutlined /> {t('tourist.itinerary.preferencesLabel')}
                 </Text>
                 <Select
                   mode="multiple"
                   value={preferences.preferences}
                   onChange={(prefs) => setPreferences({ ...preferences, preferences: prefs })}
-                  placeholder="请选择您的兴趣偏好"
+                  placeholder={t('tourist.itinerary.preferencesPlaceholder')}
                   style={{ width: '100%' }}
                   maxTagCount="responsive"
                   optionLabelProp="label"
@@ -706,7 +728,7 @@ export default function TouristItinerary() {
                   ))}
                 </Select>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  已选择 {preferences.preferences?.length ?? 0} 项偏好
+                  {t('tourist.itinerary.preferencesSelected', { count: preferences.preferences?.length ?? 0 })}
                 </Text>
               </div>
 
@@ -719,7 +741,7 @@ export default function TouristItinerary() {
                 onClick={handleGeneratePlan}
                 loading={isPlanning}
               >
-                生成行程规划
+                {t('tourist.itinerary.generateButton')}
               </Button>
 
             </Space>
@@ -731,13 +753,12 @@ export default function TouristItinerary() {
           <Space orientation="vertical" size="large" style={{ width: '100%' }}>
             {/* 欢迎卡片 */}
             <Card>
-              <Title level={3}>智能行程规划助手</Title>
+              <Title level={3}>{t('tourist.itinerary.assistantTitle')}</Title>
               <Paragraph>
-                告诉我您的游玩天数、出发城市和兴趣偏好，我将为您生成个性化的山西旅游行程规划。
+                {t('tourist.itinerary.assistantDesc1')}
               </Paragraph>
               <Paragraph>
-                我们的AI助手会综合考虑景点地理位置、游玩时间、交通安排等因素，
-                为您打造最舒适的旅行体验。
+                {t('tourist.itinerary.assistantDesc2')}
               </Paragraph>
             </Card>
 
@@ -747,9 +768,9 @@ export default function TouristItinerary() {
                 <Card hoverable>
                   <div style={{ textAlign: 'center' }}>
                     <CalendarOutlined style={{ fontSize: 32, color: '#1890ff' }} />
-                    <Title level={5}>灵活安排</Title>
+                    <Title level={5}>{t('tourist.itinerary.features.flexibleTitle')}</Title>
                     <Paragraph type="secondary">
-                      支持1-7天自由组合，灵活安排每一天的行程
+                      {t('tourist.itinerary.features.flexibleDesc')}
                     </Paragraph>
                   </div>
                 </Card>
@@ -758,9 +779,9 @@ export default function TouristItinerary() {
                 <Card hoverable>
                   <div style={{ textAlign: 'center' }}>
                     <DashboardOutlined style={{ fontSize: 32, color: '#52c41a' }} />
-                    <Title level={5}>个性化推荐</Title>
+                    <Title level={5}>{t('tourist.itinerary.features.personalizedTitle')}</Title>
                     <Paragraph type="secondary">
-                      根据您的兴趣偏好，推荐最合适的景点和美食
+                      {t('tourist.itinerary.features.personalizedDesc')}
                     </Paragraph>
                   </div>
                 </Card>
@@ -769,9 +790,9 @@ export default function TouristItinerary() {
                 <Card hoverable>
                   <div style={{ textAlign: 'center' }}>
                     <EnvironmentOutlined style={{ fontSize: 32, color: '#faad14' }} />
-                    <Title level={5}>智能优化</Title>
+                    <Title level={5}>{t('tourist.itinerary.features.optimizedTitle')}</Title>
                     <Paragraph type="secondary">
-                      自动优化路线安排，避免走回头路
+                      {t('tourist.itinerary.features.optimizedDesc')}
                     </Paragraph>
                   </div>
                 </Card>
@@ -779,7 +800,7 @@ export default function TouristItinerary() {
             </Row>
 
             {/* 热门路线推荐 */}
-            <Card title="热门路线推荐">
+            <Card title={t('tourist.itinerary.hotRoutes')}>
               <List
                 dataSource={[
                   {
@@ -822,10 +843,10 @@ export default function TouristItinerary() {
                             startCity: item.city,
                             preferences: item.preferences,
                           });
-                          message.success(`已应用"${item.title}"，请点击"生成行程规划"获取详细行程`);
+                          message.success(t('tourist.itinerary.routeApplied', { title: item.title }));
                         }}
                       >
-                        应用此方案
+                        {t('tourist.itinerary.applyRoute')}
                       </Button>,
                     ]}
                   >

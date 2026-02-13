@@ -1,0 +1,417 @@
+{
+  "app": {
+    "title": "山西文旅",
+    "sidebar": {
+      "tourist": "游客端",
+      "enterprise": "企业端",
+      "government": "政府端"
+    },
+    "pageTitles": {
+      "tourist": "游客智能助手",
+      "enterprise": "企业经营分析",
+      "government": "政府决策指挥舱"
+    }
+  },
+  "common": {
+    "search": "搜索",
+    "loading": "加载中...",
+    "noData": "暂无数据",
+    "confirm": "确认",
+    "cancel": "取消",
+    "submit": "提交",
+    "delete": "删除",
+    "edit": "编辑",
+    "view": "查看",
+    "detail": "详情",
+    "back": "返回"
+  },
+  "tourist": {
+    "tabs": {
+      "chat": "智能对话",
+      "attractions": "景点推荐",
+      "itinerary": "行程规划",
+      "hotels": "酒店预订",
+      "recommendations": "智能推荐"
+    },
+    "chat": {
+      "title": "山西智慧文旅助手",
+      "welcome": "您好！我是山西智慧文旅助手。我可以帮您规划行程、推荐景点、提供旅游咨询。请问有什么可以帮助您的？",
+      "online": "在线 · 随时为您服务",
+      "suggestedQuestions": {
+        "title": "快速开始：",
+        "q1": "帮我规划一个3天的山西古建筑之旅",
+        "q2": "推荐一些山西的特色美食",
+        "q3": "平遥古城和乔家大院怎么安排？",
+        "q4": "山西有哪些世界文化遗产？"
+      },
+      "inputPlaceholder": "输入您的问题...（按Enter发送，Shift+Enter换行）",
+      "send": "发送",
+      "thinking": "AI正在思考...",
+      "newChat": "新对话",
+      "confirmClear": "确认清除对话历史？",
+      "clearDescription": "清除后将重新开始新的对话",
+      "suggestions": "您可能还想了解：",
+      "errors": {
+        "emptyMessage": "请输入消息内容",
+        "sessionNotInit": "会话未初始化，请刷新页面重试",
+        "sendFailed": "发送消息失败，请重试",
+        "clearFailed": "清除会话失败",
+        "clearRetryFailed": "清除会话失败，请重试"
+      },
+      "sessionCleared": "会话已重置"
+    },
+    "weather": {
+      "title": "山西天气",
+      "nextUpdate": "下次更新",
+      "feelsLike": "体感",
+      "conditions": {
+        "sunny": "晴",
+        "cloudy": "多云",
+        "overcast": "阴",
+        "rain": "雨",
+        "snow": "雪",
+        "fog": "雾",
+        "haze": "霾"
+      }
+    },
+    "attractions": {
+      "title": "景点推荐",
+      "filters": {
+        "city": "选择城市",
+        "allCities": "全部城市",
+        "tags": "选择标签",
+        "allTags": "全部标签",
+        "search": "搜索景点名称、描述"
+      },
+      "tabs": {
+        "all": "全部景点",
+        "recommended": "为您推荐",
+        "favorites": "我的收藏"
+      },
+      "noData": "暂无景点数据",
+      "noFavorites": "还没有收藏景点",
+      "favoriteAdded": "已添加收藏",
+      "favoriteRemoved": "已取消收藏"
+    },
+    "hotels": {
+      "title": "酒店预订",
+      "filters": {
+        "city": "选择城市",
+        "type": "酒店类型",
+        "priceRange": "价格区间",
+        "search": "搜索酒店名称、地址",
+        "checkIn": "入住日期",
+        "checkOut": "退房日期",
+        "guests": "客人数"
+      },
+      "types": {
+        "all": "全部类型",
+        "economy": "经济型",
+        "comfort": "舒适型",
+        "highEnd": "高档型",
+        "luxury": "豪华型",
+        "inn": "民俗客栈"
+      },
+      "prices": {
+        "all": "全部价格",
+        "under200": "200元以下",
+        "200to400": "200-400元",
+        "400to600": "400-600元",
+        "above600": "600元以上"
+      },
+      "search": "搜索酒店",
+      "perNight": "/晚",
+      "rating": "分",
+      "reviews": "条评价",
+      "viewDetail": "查看详情",
+      "viewDetailFailed": "获取酒店详情失败",
+      "noData": "暂无酒店数据，请点击搜索按钮获取酒店列表",
+      "loading": "加载中...",
+      "detail": {
+        "hotelInfo": "酒店信息",
+        "roomTypes": "房型信息",
+        "amenities": "设施服务",
+        "priceInfo": "价格信息",
+        "nearby": "附近景点",
+        "userReviews": "用户评价",
+        "cleanliness": "卫生",
+        "service": "服务",
+        "location": "位置",
+        "area": "面积"
+      },
+      "booking": {
+        "title": "预订酒店",
+        "book": "预订",
+        "roomType": "房型",
+        "guestName": "客人姓名",
+        "guestNameRequired": "请输入客人姓名",
+        "guestNamePlaceholder": "请输入客人姓名",
+        "guestPhone": "联系电话",
+        "guestPhoneRequired": "请输入联系电话",
+        "guestPhonePattern": "请输入有效的手机号码",
+        "guestPhonePlaceholder": "请输入联系电话",
+        "specialRequests": "特殊要求",
+        "specialRequestsPlaceholder": "如有特殊要求请填写（选填）",
+        "confirmBooking": "确认预订",
+        "selectDates": "请先选择入住和退房日期",
+        "checkAvailabilityFailed": "查询可用性失败",
+        "bookingSuccess": "预订成功！",
+        "bookingFailed": "预订失败，请重试",
+        "bookingSuccessTitle": "预订成功",
+        "bookingId": "预订号",
+        "bookingSuccessMessage": "预订成功！请保存预订号以便查询",
+        "hotel": "酒店",
+        "address": "地址",
+        "phone": "电话",
+        "checkIn": "入住",
+        "checkOut": "退房",
+        "totalNights": "共 {{nights}} 晚",
+        "roomAvailable": "该时段有空房",
+        "nights": "晚",
+        "guestName": "入住人",
+        "guestPhone": "联系电话",
+        "totalPrice": "总价",
+        "specialRequests": "特殊要求",
+        "close": "关闭"
+      }
+    },
+    "itinerary": {
+      "title": "行程规划",
+      "customizeTitle": "定制您的行程",
+      "daysLabel": "游玩天数",
+      "startCityLabel": "出发城市",
+      "preferencesLabel": "兴趣偏好",
+      "preferencesPlaceholder": "请选择您的兴趣偏好",
+      "preferencesSelected": "已选择 {{count}} 项偏好",
+      "generateButton": "生成行程规划",
+      "generating": "生成中...",
+      "assistantTitle": "智能行程规划助手",
+      "assistantDesc1": "告诉我您的游玩天数、出发城市和兴趣偏好，我将为您生成个性化的山西旅游行程规划。",
+      "assistantDesc2": "我们的AI助手会综合考虑景点地理位置、游玩时间、交通安排等因素，为您打造最舒适的旅行体验。",
+      "features": {
+        "flexibleTitle": "灵活安排",
+        "flexibleDesc": "支持1-7天自由组合，灵活安排每一天的行程",
+        "personalizedTitle": "个性化推荐",
+        "personalizedDesc": "根据您的兴趣偏好，推荐最合适的景点和美食",
+        "optimizedTitle": "智能优化",
+        "optimizedDesc": "自动优化路线安排，避免走回头路"
+      },
+      "hotRoutes": "热门路线推荐",
+      "applyRoute": "应用此方案",
+      "routeApplied": "已应用\"{{title}}\"，请点击\"生成行程规划\"获取详细行程",
+      "selectPreference": "请至少选择一个偏好标签",
+      "generateSuccess": "行程规划生成成功！",
+      "generateFailed": "生成行程规划失败，请重试",
+      "serverError": "服务器返回数据格式错误",
+      "dataFormatError": "行程数据格式不正确，请重试",
+      "modalTitle": "行程规划",
+      "tripTitle": "您的{{days}}天山西之旅",
+      "noDataTitle": "暂无行程数据",
+      "noDataDesc": "未能生成行程数据，请重试。",
+      "unsupportedFormatTitle": "数据格式不支持",
+      "unsupportedFormatDesc": "返回的行程数据格式无法识别，请联系管理员。",
+      "close": "关闭",
+      "save": "保存行程",
+      "saved": "行程已保存到我的行程",
+      "overview": {
+        "startCity": "出发地：",
+        "days": "天数：",
+        "preferences": "偏好：",
+        "estimatedBudget": "预估总预算",
+        "perPerson": "元/人"
+      },
+      "day": "第{{day}}天",
+      "morning": "上午",
+      "afternoon": "下午",
+      "lunch": "午餐",
+      "dinner": "晚餐",
+      "accommodation": "住宿建议",
+      "transportation": "交通方式",
+      "recommended": "推荐：",
+      "attractions": "景点游览：",
+      "foodRecommendations": "美食推荐：",
+      "accommodationSuggestion": "住宿建议：",
+      "budget": {
+        "title": "预算预估（单人）",
+        "tickets": "门票",
+        "accommodation": "住宿",
+        "dining": "餐饮",
+        "transportation": "交通"
+      },
+      "tips": "出行提示"
+    },
+    "recommendations": {
+      "title": "智能推荐",
+      "description": "基于您的偏好和浏览历史，为您推荐最适合的山西旅游景点、美食和酒店",
+      "filterPreferences": "偏好标签：",
+      "filterPreferencesPlaceholder": "选择您感兴趣的标签",
+      "filterCity": "城市：",
+      "filterCityPlaceholder": "选择城市",
+      "filterBudget": "预算：",
+      "filterLimit": "推荐数量：",
+      "getRecommendations": "获取推荐",
+      "attractionsTab": "景点推荐",
+      "foodTab": "美食推荐",
+      "hotelsTab": "酒店推荐",
+      "confidenceTooltip": "推荐置信度",
+      "clickToGetRecommendations": "点击上方按钮获取个性化推荐",
+      "feedbackSuccess": "感谢您的反馈！",
+      "like": "喜欢",
+      "notInterested": "不感兴趣",
+      "perPerson": "/人",
+      "all": "全部",
+      "budgetOptions": {
+        "low": "经济型",
+        "medium": "舒适型",
+        "high": "豪华型"
+      }
+    }
+  },
+  "enterprise": {
+    "dashboard": {
+      "title": "企业数据看板",
+      "timeRanges": {
+        "last7Days": "最近7天",
+        "last30Days": "最近30天",
+        "last90Days": "最近90天"
+      },
+      "refresh": "刷新",
+      "metrics": {
+        "totalVisitors": "总客流量",
+        "todayVisitors": "今日客流",
+        "forecastVisitors": "预测客流",
+        "alertCount": "预警数量"
+      },
+      "charts": {
+        "visitorTrend": "客流趋势分析",
+        "popularSpots": "热门景点排行",
+        "actual": "实际客流",
+        "forecast": "预测客流"
+      },
+      "tables": {
+        "popularSpots": "热门景点详情",
+        "rank": "排名",
+        "name": "景点名称",
+        "visitors": "客流量",
+        "trend": "趋势"
+      },
+      "suggestion": "建议："
+    }
+  },
+  "government": {
+    "dashboard": {
+      "title": "政府决策指挥舱"
+    },
+    "heatmap": {
+      "title": "游客分布热力图"
+    },
+    "prediction": {
+      "title": "客流预测分析"
+    }
+  },
+  "dataSource": {
+    "title": "数据源",
+    "mock": "模拟数据",
+    "real": "真实数据",
+    "demoMode": "演示模式",
+    "productionMode": "生产模式",
+    "demoTooltip": "使用模拟数据进行功能演示",
+    "productionTooltip": "连接真实API获取实时数据",
+    "switchTooltip": "切换数据源后页面会自动刷新"
+  },
+  "language": {
+    "switcher": "语言",
+    "zh": "中文",
+    "en": "English"
+  },
+  "options": {
+    "cities": {
+      "taiyuan": "太原",
+      "taiyuanDesc": "晋祠、山西博物院、双塔寺",
+      "datong": "大同",
+      "datongDesc": "云冈石窟、悬空寺、华严寺",
+      "jinzhong": "晋中",
+      "jinzhongDesc": "平遥古城、乔家大院、王家大院",
+      "xinzhou": "忻州",
+      "xinzhouDesc": "五台山、芦芽山、老牛湾",
+      "yuncheng": "运城",
+      "yunchengDesc": "关帝庙、永乐宫、鹳雀楼",
+      "linfen": "临汾",
+      "linfenDesc": "壶口瀑布、洪洞大槐树、尧庙",
+      "jincheng": "晋城",
+      "jinchengDesc": "皇城相府、珏山、王莽岭",
+      "changzhi": "长治",
+      "changzhiDesc": "太行山大峡谷、通天峡、黄崖洞",
+      "shuozhou": "朔州",
+      "shuozhouDesc": "应县木塔、杀虎口、崇福寺",
+      "yangquan": "阳泉",
+      "yangquanDesc": "娘子关、藏山、翠枫山",
+      "lvliang": "吕梁",
+      "lvliangDesc": "碛口古镇、庞泉沟、北武当山",
+      "pingyao": "平遥",
+      "pingyaoDesc": "平遥古城、日升昌、县衙"
+    },
+    "preferences": {
+      "ancientArchitecture": "古建筑",
+      "worldHeritage": "世界遗产",
+      "naturalScenery": "自然风光",
+      "history": "历史",
+      "buddhism": "佛教",
+      "taoism": "道教",
+      "folklore": "民俗",
+      "food": "美食",
+      "redTourism": "红色旅游",
+      "photography": "摄影采风",
+      "family": "亲子游",
+      "study": "研学旅行",
+      "wellness": "康养度假",
+      "nightTour": "夜游",
+      "ecoTourism": "生态旅游",
+      "historyCulture": "历史文化",
+      "nature": "自然",
+      "scenic5A": "5A景区",
+      "heritage": "文化遗产",
+      "culture": "文化"
+    },
+    "days": {
+      "1": "1天",
+      "2": "2天",
+      "3": "3天",
+      "4": "4天",
+      "5": "5天",
+      "7": "7天"
+    },
+    "hotelTypes": {
+      "economy": "经济型",
+      "comfort": "舒适型",
+      "highEnd": "高档型",
+      "luxury": "豪华型",
+      "inn": "民俗客栈"
+    },
+    "attractionTags": {
+      "ancientArchitecture": "古建筑",
+      "worldHeritage": "世界遗产",
+      "naturalScenery": "自然风光",
+      "history": "历史",
+      "buddhism": "佛教",
+      "taoism": "道教",
+      "folklore": "民俗",
+      "food": "美食",
+      "redTourism": "红色旅游",
+      "photography": "摄影采风",
+      "family": "亲子游",
+      "study": "研学旅行",
+      "wellness": "康养度假",
+      "nightTour": "夜游",
+      "ecoTourism": "生态旅游",
+      "jinMerchant": "晋商",
+      "wonder": "奇观",
+      "grottoes": "石窟",
+      "art": "艺术",
+      "garden": "园林",
+      "literature": "文学",
+      "museum": "博物馆",
+      "culture": "文化"
+    }
+  }
+}

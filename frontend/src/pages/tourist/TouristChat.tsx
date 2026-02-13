@@ -27,6 +27,7 @@ import {
   WarningOutlined
 } from '@ant-design/icons';
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { touristChat, getRealtimeInfo } from '../../services/touristApi';
 import { useAppStore } from '../../stores/appStore';
 import type { ChatMessage, WeatherAlert } from '../../types';
@@ -35,20 +36,22 @@ import WeatherAlertCard from '../../components/WeatherAlertCard';
 const { TextArea } = Input;
 const { Text, Paragraph } = Typography;
 
-// 建议问题配置
-const SUGGESTED_QUESTIONS = [
-  { text: '帮我规划一个3天的山西古建筑之旅', icon: '📅', color: '#1890ff' },
-  { text: '推荐一些山西的特色美食', icon: '🍜', color: '#fa541c' },
-  { text: '平遥古城和乔家大院怎么安排？', icon: '🏛️', color: '#722ed1' },
-  { text: '山西有哪些世界文化遗产？', icon: '🌍', color: '#52c41a' },
-] as const;
-
 export default function TouristChat() {
+  const { t } = useTranslation();
   const { sessionId, initSession, clearSession } = useAppStore();
+
+  // 建议问题配置
+  const SUGGESTED_QUESTIONS = [
+    { text: t('tourist.chat.suggestedQuestions.q1'), icon: '📅', color: '#1890ff' },
+    { text: t('tourist.chat.suggestedQuestions.q2'), icon: '🍜', color: '#fa541c' },
+    { text: t('tourist.chat.suggestedQuestions.q3'), icon: '🏛️', color: '#722ed1' },
+    { text: t('tourist.chat.suggestedQuestions.q4'), icon: '🌍', color: '#52c41a' },
+  ];
+
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      content: '您好！我是山西智慧文旅助手。我可以帮您规划行程、推荐景点、提供旅游咨询。请问有什么可以帮助您的？',
+      content: t('tourist.chat.welcome'),
     },
   ]);
   const [inputValue, setInputValue] = useState('');
@@ -115,12 +118,12 @@ export default function TouristChat() {
   // 发送消息
   const handleSend = useCallback(async () => {
     if (!inputValue.trim()) {
-      message.warning('请输入消息内容');
+      message.warning(t('tourist.chat.errors.emptyMessage'));
       return;
     }
 
     if (!sessionId) {
-      message.error('会话未初始化，请刷新页面重试');
+      message.error(t('tourist.chat.errors.sessionNotInit'));
       return;
     }
 
@@ -149,12 +152,12 @@ export default function TouristChat() {
         setMessages((prev) => [...prev, assistantMessage]);
       }
     } catch (error) {
-      message.error('发送消息失败，请重试');
+      message.error(t('tourist.chat.errors.sendFailed'));
       console.error('Chat error:', error);
     } finally {
       setIsLoading(false);
     }
-  }, [inputValue, sessionId]);
+  }, [inputValue, sessionId, t]);
 
   // 点击建议问题
   const handleSuggestedQuestion = useCallback((question: string) => {
@@ -177,22 +180,23 @@ export default function TouristChat() {
         setMessages([
           {
             role: 'assistant',
-            content: '您好！我是山西智慧文旅助手。我可以帮您规划行程、推荐景点、提供旅游咨询。请问有什么可以帮助您的？',
+            content: t('tourist.chat.welcome'),
           },
         ]);
-        message.success('会话已重置');
+        message.success(t('tourist.chat.sessionCleared'));
       } else {
-        message.error('清除会话失败');
+        message.error(t('tourist.chat.errors.clearFailed'));
       }
     } catch (error) {
       console.error('Clear session error:', error);
-      message.error('清除会话失败，请重试');
+      message.error(t('tourist.chat.errors.clearRetryFailed'));
     }
-  }, [sessionId, clearSession, initSession]);
+  }, [sessionId, clearSession, initSession, t]);
 
   // 渲染消息
   const renderMessage = useCallback((msg: ChatMessage, index: number) => {
     const isUser = msg.role === 'user';
+    const { t } = useTranslation();
 
     return (
       <div
@@ -257,7 +261,7 @@ export default function TouristChat() {
                       marginBottom: 6,
                     }}
                   >
-                    <BulbOutlined /> 您可能还想了解：
+                    <BulbOutlined /> {t('tourist.chat.suggestions')}
                   </Text>
                   <Space wrap size={6}>
                     {msg.suggestions.map((suggestion, i) => (
@@ -294,10 +298,11 @@ export default function TouristChat() {
         </div>
       </div>
     );
-  }, [handleSuggestedQuestion]);
+  }, [handleSuggestedQuestion, t]);
 
   // 渲染天气卡片
   const renderWeatherCard = () => {
+    const { t } = useTranslation();
     if (!realtimeData?.data?.weather?.cities) return null;
 
     const cities = realtimeData.data.weather.cities;
@@ -332,9 +337,9 @@ export default function TouristChat() {
         title={
           <Space size={8}>
             <CloudOutlined style={{ color: '#1890ff', fontSize: 14 }} />
-            <Text strong style={{ fontSize: 13 }}>山西天气</Text>
+            <Text strong style={{ fontSize: 13 }}>{t('tourist.weather.title')}</Text>
             <Text type="secondary" style={{ fontSize: 11 }}>
-              下次更新 {getNextRefreshDisplay()}
+              {t('tourist.weather.nextUpdate')} {getNextRefreshDisplay()}
             </Text>
           </Space>
         }
@@ -369,7 +374,7 @@ export default function TouristChat() {
                   {weather.temp_min}~{weather.temp_max}
                 </Text>
                 <Text type="secondary" style={{ fontSize: 9, display: 'block' }}>
-                  体感 {weather.feels_like}
+                  {t('tourist.weather.feelsLike')} {weather.feels_like}
                 </Text>
                 <Text type="secondary" style={{ fontSize: 10 }}>
                   {weather.condition}
@@ -448,19 +453,19 @@ export default function TouristChat() {
               />
               <div>
                 <div style={{ fontWeight: 600, fontSize: 14, color: '#262626' }}>
-                  山西智慧文旅助手
+                  {t('tourist.chat.title')}
                 </div>
                 <Text type="secondary" style={{ fontSize: 11 }}>
-                  在线 · 随时为您服务
+                  {t('tourist.chat.online')}
                 </Text>
               </div>
             </Space>
             <Popconfirm
-              title="确认清除对话历史？"
-              description="清除后将重新开始新的对话"
+              title={t('tourist.chat.confirmClear')}
+              description={t('tourist.chat.clearDescription')}
               onConfirm={handleClearSession}
-              okText="确认"
-              cancelText="取消"
+              okText={t('common.confirm')}
+              cancelText={t('common.cancel')}
             >
               <Button
                 type="text"
@@ -468,7 +473,7 @@ export default function TouristChat() {
                 size="small"
                 style={{ color: '#8c8c8c', fontSize: 12 }}
               >
-                新对话
+                {t('tourist.chat.newChat')}
               </Button>
             </Popconfirm>
           </Space>
@@ -487,7 +492,7 @@ export default function TouristChat() {
           {isLoading && (
             <div style={{ textAlign: 'center', padding: 24 }}>
               <Spin
-                tip="AI正在思考..."
+                tip={t('tourist.chat.thinking')}
                 size="large"
               >
                 <div style={{ height: 100 }} />
@@ -510,7 +515,7 @@ export default function TouristChat() {
               type="secondary"
               style={{ fontSize: 11, display: 'block', marginBottom: 8 }}
             >
-              💡 快速开始：
+              💡 {t('tourist.chat.suggestedQuestions.title')}
             </Text>
             <Row gutter={[6, 6]}>
               {SUGGESTED_QUESTIONS.map((q, i) => (
@@ -553,7 +558,7 @@ export default function TouristChat() {
                   handleSend();
                 }
               }}
-              placeholder="输入您的问题...（按Enter发送，Shift+Enter换行）"
+              placeholder={t('tourist.chat.inputPlaceholder')}
               autoSize={{ minRows: 1, maxRows: 3 }}
               disabled={isLoading}
               style={{ resize: 'none', fontSize: 13 }}
@@ -568,7 +573,7 @@ export default function TouristChat() {
                 boxShadow: '0 2px 8px rgba(24, 144, 255, 0.3)',
               }}
             >
-              发送
+              {t('tourist.chat.send')}
             </Button>
           </Space.Compact>
         </div>
